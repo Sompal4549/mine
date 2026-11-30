@@ -7,6 +7,15 @@
   },
   "collections": [
     {
+      "id": "lightweight-daily",
+      "name": "Lightweight & Daily Wear Essentials",
+      "subtitle": "Chains, Nose Pins & Pure Silver Payal",
+      "description": "Featherlight 22K daily gold chains, sparkling diamond nose pins, and 92.5 pure silver payals designed for everyday elegance, comfort, and affordable luxury.",
+      "image": "/images/gallery/gal-silver-payal.jpg",
+      "tag": "Daily Wear & Gifting",
+      "itemsCount": "50+ Light Designs"
+    },
+    {
       "id": "heritage-bridal",
       "name": "The Heritage Bridal Collection",
       "subtitle": "Royalty for Your Most Cherished Day",

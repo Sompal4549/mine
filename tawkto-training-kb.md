@@ -115,7 +115,20 @@ If jewellery breaks right before a wedding, party, or important function:
 
 ---
 
-## 5. Purity & Hallmarking
+## 5. Collections & Lightweight Everyday Essentials
+
+- **Lightweight Everyday Gold & Silver:**
+  - **Silver Payal (Chandi ki Payal):** 92.5 Hallmark pure sterling silver daily-wear payal with delicate tinkling ghungroos and skin-friendly anti-tarnish finish.
+  - **Gold Nose Pins (Laung / Nathiya):** Featherlight (under 1g–2g) 22K gold nose pins with sparkling floral solitaire diamonds, screw-backs and push-pins.
+  - **Daily Wear Chains:** Sleek 22K hallmarked gold chains (4g–10g) in sturdy box, rope and curb links; plus 92.5 Italian silver chains.
+  - **Lightweight Tops & Pendants:** Daily wear earrings, ear tops, and minimal lotus pendants with delicate chains.
+- **Royal Heritage Bridal Sets:** Chokers, haars, matching jhumkas, maang tikkas, and hathphools.
+- **Antique Kadas & Bangles:** Solid 22K hand-embossed elephant head and floral kadas.
+- **Regional Ancestral Jewellery:** Hansuli, Dholna, and regional Bihar heirloom designs.
+
+---
+
+## 6. Purity & Hallmarking
 
 - **100% BIS Hallmarked** jewellery with official government purity seal
 - **HUID code** (6-digit) stamped on every piece

@@ -11,6 +11,22 @@
       "label": "All"
     },
     {
+      "id": "lightweight",
+      "label": "Lightweight / Daily Wear"
+    },
+    {
+      "id": "silver",
+      "label": "Silver & Payal"
+    },
+    {
+      "id": "chains",
+      "label": "Gold & Silver Chains"
+    },
+    {
+      "id": "nosepins",
+      "label": "Gold Nose Pins"
+    },
+    {
       "id": "necklaces",
       "label": "Necklaces"
     },
@@ -40,6 +56,54 @@
     }
   ],
   "items": [
+    {
+      "id": "gal-silver-payal",
+      "title": "Delicate 92.5 Pure Silver Payal (Chandi Ki Payal)",
+      "category": "silver",
+      "tags": [
+        "silver",
+        "lightweight",
+        "custom"
+      ],
+      "image": "/images/gallery/gal-silver-payal.jpg",
+      "description": "Lightweight 92.5 hallmark pure silver daily wear payal with fine filigree link pattern and subtle sweet-sounding ghungroo bells."
+    },
+    {
+      "id": "gal-gold-nosepin",
+      "title": "Sparkling Diamond & 22K Gold Nose Pin (Laung / Nathiya)",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "lightweight",
+        "custom"
+      ],
+      "image": "/images/gallery/gal-gold-nosepin.jpg",
+      "description": "Featherlight (under 1g) handcrafted 22K gold nose pin set with brilliant-cut floral diamond solitaire. Comfortable everyday screw-back fitting."
+    },
+    {
+      "id": "gal-gold-chain",
+      "title": "Sleek 22K Hallmarked Gold Daily Wear Chain",
+      "category": "chains",
+      "tags": [
+        "chains",
+        "lightweight",
+        "custom"
+      ],
+      "image": "/images/gallery/gal-gold-chain.jpg",
+      "description": "Lightweight 22K gold daily wear chain (6g–10g) in sturdy box-link design with durable lobster clasp for everyday comfort."
+    },
+    {
+      "id": "gal-silver-chain-payal",
+      "title": "Italian 92.5 Silver Sleek Chain & Minimal Payal Set",
+      "category": "silver",
+      "tags": [
+        "silver",
+        "chains",
+        "lightweight"
+      ],
+      "image": "/images/gallery/gal-silver-chain-payal.jpg",
+      "description": "Contemporary lightweight sterling silver daily wear chain and modern payal set with anti-tarnish rhodium shine."
+    },
     {
       "id": "gal-1",
       "title": "Royal Gold Choker with Ruby Cabochons",
