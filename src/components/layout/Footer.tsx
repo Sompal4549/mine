@@ -7,7 +7,7 @@ import navData from "@/data/navigation.json";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#4A101B] text-[#FFF8ED] border-t-2 border-[#C18A32]/40 relative overflow-hidden">
+    <footer className="bg-[#4A101B] text-[#ffffff] border-t-2 border-[#C18A32]/40 relative overflow-hidden">
       {/* Subtle Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#C18A32_1px,transparent_1px)] [background-size:16px_16px]" />
 
@@ -16,22 +16,28 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
           {/* Column 1: Brand Info & Heritage (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="bg-[#FFF8ED] p-3 rounded-xl inline-block shadow-sm">
+            <div className="bg-[#ffffff] p-3 rounded-xl inline-block shadow-sm">
               <LotusLogo />
             </div>
-            <p className="text-sm text-[#F5EBDD]/85 leading-relaxed pr-4">
+            <p className="text-sm text-[#f4f4f5]/85 leading-relaxed pr-4">
               Established in 1966 by <span className="text-[#D8A84E] font-semibold">Shri Swamy Nath Sah</span> in Shitalpur, Ekma (Saran, Bihar). For 60 years and three generations, we have crafted rare traditional gold designs, exquisite bridal jewellery, and provided trusted repair craftsmanship.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
-              <div className="flex items-center gap-1.5 text-xs text-[#D8A84E] font-semibold bg-[#650D1B] px-3 py-1.5 rounded-full border border-[#C18A32]/40">
+              <Link
+                href="/trust-centre#purity-hallmark"
+                className="flex items-center gap-1.5 text-xs text-[#D8A84E] font-semibold bg-[#650D1B] px-3 py-1.5 rounded-full border border-[#C18A32]/40 hover:border-[#D8A84E] transition-colors"
+              >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D8A84E]" />
-                <span>100% BIS Hallmarked</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-[#D8A84E] font-semibold bg-[#650D1B] px-3 py-1.5 rounded-full border border-[#C18A32]/40">
+                <span>BIS Hallmark Awareness</span>
+              </Link>
+              <Link
+                href="/about"
+                className="flex items-center gap-1.5 text-xs text-[#D8A84E] font-semibold bg-[#650D1B] px-3 py-1.5 rounded-full border border-[#C18A32]/40 hover:border-[#D8A84E] transition-colors"
+              >
                 <Award className="w-3.5 h-3.5 text-[#D8A84E]" />
                 <span>60 Years Legacy</span>
-              </div>
+              </Link>
             </div>
           </div>
 
@@ -40,7 +46,7 @@ export default function Footer() {
             <h4 className="font-serif text-lg font-bold text-[#D8A84E] tracking-wide border-b border-[#C18A32]/30 pb-2">
               Quick Links
             </h4>
-            <ul className="space-y-2 text-sm text-[#F5EBDD]/80">
+            <ul className="space-y-2 text-sm text-[#f4f4f5]/80">
               {navData.footerLinks.quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
@@ -59,7 +65,7 @@ export default function Footer() {
             <h4 className="font-serif text-lg font-bold text-[#D8A84E] tracking-wide border-b border-[#C18A32]/30 pb-2">
               Our Services
             </h4>
-            <ul className="space-y-2 text-sm text-[#F5EBDD]/80">
+            <ul className="space-y-2 text-sm text-[#f4f4f5]/80">
               {navData.footerLinks.services.map((service) => (
                 <li key={service.label}>
                   <Link
@@ -78,7 +84,7 @@ export default function Footer() {
             <h4 className="font-serif text-lg font-bold text-[#D8A84E] tracking-wide border-b border-[#C18A32]/30 pb-2">
               Get In Touch
             </h4>
-            <div className="space-y-3 text-sm text-[#F5EBDD]/80">
+            <div className="space-y-3 text-sm text-[#f4f4f5]/80">
               <div className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[#D8A84E] flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-1 text-xs sm:text-sm">
@@ -139,7 +145,7 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                   <span>Delhi NCR • Chhapra • Siwan</span>
                 </div>
-                <p className="text-[11px] text-[#F5EBDD]/60 pl-5">
+                <p className="text-[11px] text-[#f4f4f5]/60 pl-5">
                   Roots: Shitalpur, Ekma, Saran, Bihar
                 </p>
               </div>
@@ -150,14 +156,18 @@ export default function Footer() {
         <OrnamentalDivider className="my-5 text-[#C18A32]/50" />
 
         {/* Bottom Bar: Copyright & Terms */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5EBDD]/70 text-center sm:text-left">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f4f4f5]/70 text-center sm:text-left">
           <p>
             © 1966 – {new Date().getFullYear()} <span className="text-[#D8A84E] font-semibold">Shri Swami Jewellers</span>. All rights reserved. Legacy founded by Shri Swamy Nath Sah.
           </p>
           <div className="flex items-center gap-4 text-[11px]">
-            <span>100% Purity Guarantee</span>
+            <Link href="/trust-centre#pricing" className="hover:text-[#D8A84E] transition-colors">
+              Transparent Pricing
+            </Link>
             <span>•</span>
-            <span>BIS Hallmarking with HUID</span>
+            <Link href="/trust-centre#purity-hallmark" className="hover:text-[#D8A84E] transition-colors">
+              Hallmark Awareness
+            </Link>
             <span>•</span>
             <span>Handcrafted In India</span>
           </div>

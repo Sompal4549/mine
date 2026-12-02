@@ -78,12 +78,12 @@ export default function GalleryLightbox({
         </div>
 
         {/* Caption */}
-        <div className="text-center mt-4 text-[#FFF8ED]">
+        <div className="text-center mt-4 text-[#ffffff]">
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#D8A84E]">
             {current.title}
           </h3>
           {current.description && (
-            <p className="text-xs sm:text-sm text-[#F5EBDD]/80 mt-1 max-w-lg">
+            <p className="text-xs sm:text-sm text-[#f4f4f5]/80 mt-1 max-w-lg">
               {current.description}
             </p>
           )}

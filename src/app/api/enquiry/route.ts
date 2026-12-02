@@ -1,9 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { saveEnquirySubmission, getEnquirySubmissions } from "@/lib/submissions";
 import { sendEnquiryNotification, sendEnquiryConfirmation } from "@/lib/mailer";
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
+import { isAdminAuthorized } from "@/lib/admin-auth";
+
+const RATE_LIMIT = { limit: 8, windowMs: 60_000 }; // 8 enquiries per minute per IP
+const MAX_IMAGE_PREVIEW_BYTES = 1_400_000; // base64 length cap ≈ 1MB raw image
 
 export async function POST(request: NextRequest) {
   try {
+    const rate = checkRateLimit(`enquiry:${clientIp(request.headers)}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
+    if (!rate.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Too many requests. Please wait ${rate.retryAfterSeconds} seconds before trying again.`,
+        },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
     const body = await request.json();
     const { name, email, phone, service, message, imagePreview } = body;
 
@@ -47,13 +63,35 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Reference image preview: only small data-URL images are accepted.
+    let safeImagePreview: string | null = null;
+    if (imagePreview) {
+      if (typeof imagePreview !== "string") {
+        return NextResponse.json(
+          { success: false, error: "Invalid image upload." },
+          { status: 400 }
+        );
+      }
+      const dataUrlMatch = imagePreview.match(/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/);
+      if (!dataUrlMatch || imagePreview.length > MAX_IMAGE_PREVIEW_BYTES) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Image must be a PNG, JPEG or WebP under 1MB.",
+          },
+          { status: 400 }
+        );
+      }
+      safeImagePreview = imagePreview;
+    }
+
     const submission = await saveEnquirySubmission({
       name: name.trim(),
       email: email ? email.trim().toLowerCase() : undefined,
       phone: phone.trim(),
       service: service || "Custom Jewellery Design",
       message: message.trim(),
-      imagePreview: imagePreview || null,
+      imagePreview: safeImagePreview,
     });
 
     try {
@@ -102,7 +140,10 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!isAdminAuthorized(request)) {
+    return NextResponse.json({ success: false, error: "Not found." }, { status: 404 });
+  }
   try {
     const submissions = await getEnquirySubmissions();
     return NextResponse.json({

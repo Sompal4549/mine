@@ -95,7 +95,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FAF4E8] text-[#241B19] antialiased selection:bg-[#C18A32] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-[#fafaf9] text-[#241B19] antialiased selection:bg-[#C18A32] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

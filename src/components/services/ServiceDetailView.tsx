@@ -72,17 +72,17 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
   const getRepairProcessIcon = (idx: number) => {
     switch (idx) {
       case 0:
-        return <Camera className="w-5 h-5 text-[#FFF8ED]" />;
+        return <Camera className="w-5 h-5 text-[#ffffff]" />;
       case 1:
-        return <Search className="w-5 h-5 text-[#FFF8ED]" />;
+        return <Search className="w-5 h-5 text-[#ffffff]" />;
       case 2:
-        return <CrossedToolsIcon className="w-5 h-5 text-[#FFF8ED]" />;
+        return <CrossedToolsIcon className="w-5 h-5 text-[#ffffff]" />;
       case 3:
-        return <ShieldCheck className="w-5 h-5 text-[#FFF8ED]" />;
+        return <ShieldCheck className="w-5 h-5 text-[#ffffff]" />;
       case 4:
-        return <Gift className="w-5 h-5 text-[#FFF8ED]" />;
+        return <Gift className="w-5 h-5 text-[#ffffff]" />;
       default:
-        return <Camera className="w-5 h-5 text-[#FFF8ED]" />;
+        return <Camera className="w-5 h-5 text-[#ffffff]" />;
     }
   };
 
@@ -130,9 +130,9 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
   };
 
   return (
-    <div className="w-full text-[#241B19] bg-[#FAF4E8]">
+    <div className="w-full text-[#241B19] bg-[#fafaf9]">
       {/* 1. SERVICE HERO SECTION (FULL WIDTH BANNER) */}
-      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#FAF4E8] border-b border-[#E7D6C1] overflow-hidden flex items-center">
+      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
         {/* Full-width banner background image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -143,7 +143,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
             className="object-cover object-right"
           />
           {/* Soft left gradient for mobile and small screens */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF4E8] via-[#FAF4E8]/95 sm:via-[#FAF4E8]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
         </div>
 
         {/* Content overlaid on the left */}
@@ -172,7 +172,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 2A: CUSTOM JEWELLERY DESIGN SPECIFIC SECTION */}
       {isCustomDesign && (
-        <section className="w-full py-6 bg-[#FAF4E8]">
+        <section className="w-full py-6 bg-[#fafaf9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left (6 cols): Copy & 4 checks */}
             <div className="lg:col-span-6 space-y-4 text-left">
@@ -196,7 +196,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
               <div className="pt-2">
                 <button
                   onClick={() => setEnquiryOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF8ED] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all active:scale-95 group"
+                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all active:scale-95 group"
                 >
                   <Pencil className="w-4 h-4 text-[#D8A84E]" />
                   <span>{data.ctaButtonText}</span>
@@ -224,7 +224,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 2B: JEWELLERY REPAIR SPECIFIC SECTION (OFFERINGS + BEFORE/AFTER SLIDER) */}
       {isRepair && (
-        <section className="w-full py-6 bg-[#FAF4E8]">
+        <section className="w-full py-6 bg-[#fafaf9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left (6 cols): 6 circular repair offerings */}
             <div className="lg:col-span-6 space-y-5 text-left">
@@ -242,9 +242,9 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                 {data.repairOfferings.map((item: any) => (
                   <div
                     key={item.title}
-                    className="bg-[#FFF9F0] p-3 rounded-xl border border-[#D8A84E]/40 shadow-xs text-center space-y-1.5 flex flex-col items-center"
+                    className="bg-[#ffffff] p-3 rounded-xl border border-[#D8A84E]/40 shadow-xs text-center space-y-1.5 flex flex-col items-center"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#FAF4E8] border border-[#C18A32] flex items-center justify-center text-[#C18A32]">
+                    <div className="w-10 h-10 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#C18A32]">
                       {getRepairOfferingIcon(item.title)}
                     </div>
                     <span className="font-serif text-xs font-bold text-[#4A101B] leading-tight block">
@@ -257,7 +257,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
               <div>
                 <button
                   onClick={() => setEnquiryOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF8ED] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all active:scale-95"
                 >
                   <span>{data.ctaButtonText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 2C: JEWELLERY CUSTOMIZATION SPECIFIC SECTION (4 PILLARS) */}
       {isCustomization && (
-        <section className="w-full py-6 bg-[#FAF4E8]">
+        <section className="w-full py-6 bg-[#fafaf9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
             <div className="text-center">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
@@ -304,9 +304,9 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                 return (
                   <div
                     key={pillar.title}
-                    className="bg-[#FFF9F0] p-5 rounded-2xl border border-[#D8A84E]/40 shadow-xs flex flex-col items-center space-y-2"
+                    className="bg-[#ffffff] p-5 rounded-2xl border border-[#D8A84E]/40 shadow-xs flex flex-col items-center space-y-2"
                   >
-                    <div className="w-12 h-12 rounded-full bg-[#FAF4E8] border-2 border-dashed border-[#C18A32] flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border-2 border-dashed border-[#C18A32] flex items-center justify-center">
                       {icons[idx]}
                     </div>
                     <h3 className="font-serif text-base font-bold text-[#4A101B]">
@@ -325,7 +325,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 2D: TRADITIONAL MAKING SPECIFIC SECTION */}
       {isMaking && (
-        <section className="w-full py-6 bg-[#FAF4E8]">
+        <section className="w-full py-6 bg-[#fafaf9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 text-left">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
@@ -345,7 +345,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
               <div className="pt-2">
                 <button
                   onClick={() => setEnquiryOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF8ED] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all"
+                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all"
                 >
                   <Hammer className="w-4 h-4 text-[#D8A84E]" />
                   <span>{data.ctaButtonText}</span>
@@ -369,8 +369,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
       )}
 
       {/* 3. STEP-BY-STEP PROCESS SECTION */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 shadow-xs p-6 sm:p-8">
+      <section className="w-full py-6 bg-[#fafaf9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 shadow-xs p-6 sm:p-8">
           <div className="text-center mb-8">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
               {data.processTitle}
@@ -394,20 +394,20 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                         fill
                         className="object-cover group-hover:scale-105 transition-transform"
                       />
-                      <span className="absolute top-2 left-2 w-5 h-5 rounded-full bg-[#650D1B] text-[#FFF8ED] text-[10px] font-bold flex items-center justify-center">
+                      <span className="absolute top-2 left-2 w-5 h-5 rounded-full bg-[#650D1B] text-[#ffffff] text-[10px] font-bold flex items-center justify-center">
                         {step.step}
                       </span>
                     </div>
                   ) : isRepair ? (
-                    <div className="w-12 h-12 rounded-full bg-[#650D1B] flex items-center justify-center text-[#FFF8ED] shadow-xs">
+                    <div className="w-12 h-12 rounded-full bg-[#650D1B] flex items-center justify-center text-[#ffffff] shadow-xs">
                       {getRepairProcessIcon(idx)}
                     </div>
                   ) : isCustomDesign ? (
-                    <div className="w-12 h-12 rounded-full bg-[#FAF4E8] border border-[#C18A32] flex items-center justify-center text-[#C18A32] shadow-xs">
+                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#C18A32] shadow-xs">
                       {getCustomDesignProcessIcon(idx)}
                     </div>
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-[#FAF4E8] border border-[#C18A32] flex items-center justify-center text-[#650D1B] shadow-xs">
+                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#650D1B] shadow-xs">
                       <span className="font-serif text-base font-bold">{step.step}</span>
                     </div>
                   )}
@@ -438,7 +438,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 4. GALLERY SECTION */}
       {data.galleryImages && data.galleryImages.length > 0 && (
-        <section className="w-full py-6 bg-[#FAF4E8]">
+        <section className="w-full py-6 bg-[#fafaf9]">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
             <div className="text-center">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
@@ -471,7 +471,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
-                    <span className="text-xs font-serif font-bold text-[#FFF8ED]">
+                    <span className="text-xs font-serif font-bold text-[#ffffff]">
                       {img.title}
                     </span>
                   </div>
@@ -484,14 +484,14 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 5. WHY CHOOSE SHRI SWAMI JEWELLERS PILLARS (FULL WIDTH MAROON BANNER) */}
       {data.whyChoosePillars && (
-        <section className="w-full bg-[#650D1B] text-[#FFF9F0] py-5 border-y border-[#C18A32]/40 shadow-inner">
+        <section className="w-full bg-[#650D1B] text-[#ffffff] py-5 border-y border-[#C18A32]/40 shadow-inner">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             <div className="text-center mb-6">
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FFF9F0]">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#ffffff]">
                 {data.whyChooseHeading}
               </h3>
               {data.whyChooseSubtitle && (
-                <p className="font-serif italic text-xs text-[#F5EBDD]/80 mt-1">
+                <p className="font-serif italic text-xs text-[#f4f4f5]/80 mt-1">
                   {data.whyChooseSubtitle}
                 </p>
               )}
@@ -504,9 +504,9 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                     {getWhyChooseIcon(p.title, p.icon)}
                   </div>
                   <div>
-                    <h4 className="font-serif text-sm font-bold text-[#FFF9F0]">{p.title}</h4>
+                    <h4 className="font-serif text-sm font-bold text-[#ffffff]">{p.title}</h4>
                     {p.description && (
-                      <p className="text-[11px] text-[#F5EBDD]/80 font-normal mt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-[#f4f4f5]/80 font-normal mt-0.5 leading-relaxed">
                         {p.description}
                       </p>
                     )}
@@ -520,7 +520,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 6. SERVICE FAQS ACCORDION */}
       {data.faqs && data.faqs.length > 0 && (
-        <section className="w-full py-6 bg-[#FAF4E8]">
+        <section className="w-full py-6 bg-[#fafaf9]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-4">
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B] text-center mb-4">
               Frequently Asked Questions
@@ -532,7 +532,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                 return (
                   <div
                     key={faq.question}
-                    className="bg-[#FFF9F0] rounded-xl border border-[#D8A84E]/40 shadow-xs overflow-hidden"
+                    className="bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 shadow-xs overflow-hidden"
                   >
                     <button
                       onClick={() => setActiveFaq(isOpen ? null : idx)}
@@ -545,7 +545,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-4 pb-4 text-xs text-[#65564E] leading-relaxed border-t border-[#E7D6C1] pt-3">
+                      <div className="px-4 pb-4 text-xs text-[#65564E] leading-relaxed border-t border-[#e7e5e4] pt-3">
                         {faq.answer}
                       </div>
                     )}
@@ -558,7 +558,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
       )}
 
       {/* 7. BOTTOM CTA BANNER (FULL WIDTH MAROON BANNER WITH BACKGROUND) */}
-      <section className="relative w-full overflow-hidden bg-[#650D1B] text-[#FFF9F0] py-5 sm:py-6 border-y border-[#C18A32]/40 shadow-md">
+      <section className="relative w-full overflow-hidden bg-[#650D1B] text-[#ffffff] py-5 sm:py-6 border-y border-[#C18A32]/40 shadow-md">
         {data.bottomCta?.bgBanner && (
           <div className="absolute inset-0 w-full h-full">
             <Image
@@ -573,10 +573,10 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         )}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-center md:text-left space-y-1">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FFF9F0] tracking-wide">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#ffffff] tracking-wide">
               {data.bottomCta.title}
             </h3>
-            <p className="text-xs sm:text-[14px] text-[#F5EBDD]/90 italic font-light">
+            <p className="text-xs sm:text-[14px] text-[#f4f4f5]/90 italic font-light">
               {data.bottomCta.subtitle}
             </p>
           </div>
@@ -588,7 +588,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#FFF9F0] hover:bg-[#F5EBDD] text-[#4A101B] font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-md border border-[#D8A84E]/40 transition-all flex-shrink-0"
+              className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-[#f4f4f5] text-[#4A101B] font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-md border border-[#D8A84E]/40 transition-all flex-shrink-0"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
               <span>{data.bottomCta.buttonText} →</span>
@@ -597,7 +597,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
             {data.bottomCta.subtext ? (
               <button
                 onClick={() => setEnquiryOpen(true)}
-                className="text-[11px] text-[#F5EBDD]/90 hover:underline tracking-tight"
+                className="text-[11px] text-[#f4f4f5]/90 hover:underline tracking-tight"
               >
                 {data.bottomCta.subtext}
               </button>

@@ -1,19 +1,35 @@
 import nodemailer from "nodemailer";
 
+/**
+ * Server-only env resolution. Prefers non-NEXT_PUBLIC names so secrets are
+ * never inlined into the client bundle. Legacy NEXT_PUBLIC_* names are read
+ * only as a fallback so existing deployments keep working until their env
+ * vars are renamed. Never reference these values from client-side code.
+ */
+function serverEnv(name: string, legacyName: string): string | undefined {
+  return process.env[name] ?? process.env[legacyName];
+}
+
+const smtpHost = serverEnv("SMTP_HOST", "NEXT_PUBLIC_SMTP_HOST");
+const smtpPort = serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT");
+const smtpSecure = serverEnv("SMTP_SECURE", "NEXT_PUBLIC_SMTP_SECURE");
+const smtpUser = serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
+const smtpPass = serverEnv("SMTP_PASS", "NEXT_PUBLIC_SMTP_PASS");
+
 const transporter = nodemailer.createTransport({
-  host: process.env.NEXT_PUBLIC_SMTP_HOST,
-  port: parseInt(process.env.NEXT_PUBLIC_SMTP_PORT || "587"),
-  secure: process.env.NEXT_PUBLIC_SMTP_SECURE === "true",
+  host: smtpHost,
+  port: parseInt(smtpPort || "587"),
+  secure: smtpSecure === "true",
   auth: {
-    user: process.env.NEXT_PUBLIC_SMTP_USER,
-    pass: process.env.NEXT_PUBLIC_SMTP_PASS,
+    user: smtpUser,
+    pass: smtpPass,
   },
 });
 
-const fromName = process.env.NEXT_PUBLIC_SMTP_FROM_NAME || "Shri Swami Jewellers";
-const fromEmail = process.env.NEXT_PUBLIC_SMTP_FROM_EMAIL || process.env.NEXT_PUBLIC_SMTP_USER;
-const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL || process.env.NEXT_PUBLIC_SMTP_USER;
-const adminMobile = process.env.NEXT_PUBLIC_ADMIN_MOBILE || "";
+const fromName = serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers";
+const fromEmail = serverEnv("SMTP_FROM_EMAIL", "NEXT_PUBLIC_SMTP_FROM_EMAIL") || smtpUser;
+const adminEmail = serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL") || smtpUser;
+const adminMobile = serverEnv("ADMIN_MOBILE", "NEXT_PUBLIC_ADMIN_MOBILE") || "";
 
 function waLink(phone: string, submissionId: string, prefix: string) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(
@@ -38,8 +54,8 @@ export async function sendContactNotification(data: {
   submissionId: string;
 }) {
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #faf4e8;">
-      <div style="background-color: #fff8ed; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fafaf9;">
+      <div style="background-color: #ffffff; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
         <h2 style="color: #650d1b; font-family: Georgia, serif; margin-bottom: 16px;">New Contact Form Submission</h2>
         
         <table style="width: 100%; border-collapse: collapse;">
@@ -97,8 +113,8 @@ export async function sendEnquiryNotification(data: {
   submissionId: string;
 }) {
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #faf4e8;">
-      <div style="background-color: #fff8ed; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fafaf9;">
+      <div style="background-color: #ffffff; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
         <h2 style="color: #650d1b; font-family: Georgia, serif; margin-bottom: 16px;">New Enquiry Submission</h2>
         
         <table style="width: 100%; border-collapse: collapse;">
@@ -163,8 +179,8 @@ export async function sendContactConfirmation(data: {
     to: data.email,
     subject: "We've received your message - Shri Swami Jewellers",
     html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #faf4e8;">
-        <div style="background-color: #fff8ed; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fafaf9;">
+        <div style="background-color: #ffffff; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
           <h2 style="color: #650d1b; font-family: Georgia, serif; margin-bottom: 16px;">Thank You, ${data.name}!</h2>
           <p style="color: #241b19;">We have received your message. Our team will contact you shortly.</p>
           ${data.phone ? `<p style="color: #65564e; font-size: 14px;">Your Phone: <strong>${data.phone}</strong></p>` : ""}
@@ -200,8 +216,8 @@ export async function sendEnquiryConfirmation(data: {
     to: data.email,
     subject: "We've received your enquiry - Shri Swami Jewellers",
     html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #faf4e8;">
-        <div style="background-color: #fff8ed; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fafaf9;">
+        <div style="background-color: #ffffff; border: 2px solid #c18a32; border-radius: 12px; padding: 24px;">
           <h2 style="color: #650d1b; font-family: Georgia, serif; margin-bottom: 16px;">Thank You, ${data.name}!</h2>
           <p style="color: #241b19;">Your enquiry for <strong>${data.service}</strong> has been received. Our master artisans will connect with you shortly.</p>
           ${data.phone ? `<p style="color: #65564e; font-size: 14px;">Your Phone: <strong>${data.phone}</strong></p>` : ""}

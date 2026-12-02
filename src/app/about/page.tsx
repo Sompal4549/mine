@@ -24,9 +24,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="w-full text-[#241B19] bg-[#FAF4E8]">
+    <div className="w-full text-[#241B19] bg-[#fafaf9]">
       {/* 1. HERO SECTION (FULL WIDTH BANNER BACKGROUND) */}
-      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#FAF4E8] border-b border-[#E7D6C1] overflow-hidden flex items-center">
+      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
         {/* Full-width banner background image matching screenshot exact */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -37,7 +37,7 @@ export default function AboutPage() {
             className="object-cover object-right"
           />
           {/* Left subtle gradient for small screens & text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF4E8] via-[#FAF4E8]/95 sm:via-[#FAF4E8]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
@@ -62,9 +62,9 @@ export default function AboutPage() {
       </section>
 
       {/* 2. OUR FOUNDER SECTION */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
+      <section className="w-full py-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
+          <div className="bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Grandfather Photo (4 cols) */}
               <div className="lg:col-span-4 flex justify-center">
@@ -113,9 +113,9 @@ export default function AboutPage() {
       </section>
 
       {/* 3. OUR JOURNEY (TIMELINE) */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
+      <section className="w-full py-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs space-y-4">
             <div className="text-center space-y-1">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
                 <span className="w-5 h-[1px] bg-[#C18A32]" />
@@ -140,7 +140,7 @@ export default function AboutPage() {
 
                 return (
                   <div key={item.period} className="relative z-10 flex flex-col items-center text-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-[#FAF4E8] border-2 border-[#C18A32] flex items-center justify-center shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border-2 border-[#C18A32] flex items-center justify-center shadow-sm">
                       {icons[idx]}
                     </div>
 
@@ -166,7 +166,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. WHAT MAKES US DIFFERENT */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
+      <section className="w-full py-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
           <div className="text-center space-y-1">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
@@ -192,9 +192,9 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="bg-[#FFF9F0] p-4 rounded-xl border border-[#D8A84E]/40 text-center flex flex-col items-center space-y-2 shadow-xs hover:shadow-md transition-shadow"
+                  className="bg-[#ffffff] p-4 rounded-xl border border-[#D8A84E]/40 text-center flex flex-col items-center space-y-2 shadow-xs hover:shadow-md transition-shadow"
                 >
-                  <div className="w-11 h-11 rounded-full bg-[#FAF4E8] border border-dashed border-[#C18A32] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-full bg-[#fafaf9] border border-dashed border-[#C18A32] flex items-center justify-center">
                     {icons[idx]}
                   </div>
                   <h3 className="font-serif text-sm font-bold text-[#4A101B]">
@@ -211,9 +211,9 @@ export default function AboutPage() {
       </section>
 
       {/* 5. OUR VISION (FULL WIDTH SECTION) */}
-      <section className="w-full py-6 bg-[#FAF4E8] border-t border-[#E7D6C1]">
+      <section className="w-full py-6 bg-[#fafaf9] border-t border-[#e7e5e4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#C18A32] shadow-sm">
                 <Image
@@ -225,7 +225,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#FAF4E8] p-6 sm:p-8 rounded-2xl border border-[#C18A32]/40 text-center space-y-3">
+            <div className="lg:col-span-7 bg-[#fafaf9] p-6 sm:p-8 rounded-2xl border border-[#C18A32]/40 text-center space-y-3">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
                 <span className="w-5 h-[1px] bg-[#C18A32]" />
                 <span>{aboutData.vision.sectionSubtitle}</span>

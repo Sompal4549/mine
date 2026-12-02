@@ -24,7 +24,7 @@ export default function TestimonialsPage() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-8">
       {/* Hero */}
-      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF3E8] to-[#FAF5ED] border-b border-[#E9DAC7]/40">
+      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#ffffff] via-[#fafaf9] to-[#fafaf9] border-b border-[#e7e5e4]/40">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 text-left">
@@ -63,7 +63,7 @@ export default function TestimonialsPage() {
           {testimonialsData.testimonials.map((item) => (
             <div
               key={item.id}
-              className="bg-[#FFF8ED] rounded-3xl border-2 border-[#C18A32]/35 p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4"
+              className="bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/35 p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -73,7 +73,7 @@ export default function TestimonialsPage() {
                       <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
                   </div>
-                  <span className="text-[11px] text-[#C18A32] font-semibold bg-[#F5EBDD] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] text-[#C18A32] font-semibold bg-[#f4f4f5] px-2.5 py-0.5 rounded-full">
                     {item.serviceUsed}
                   </span>
                 </div>
@@ -83,7 +83,7 @@ export default function TestimonialsPage() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#E9DAC7]/60 flex items-center justify-between text-xs">
+              <div className="pt-4 border-t border-[#e7e5e4]/60 flex items-center justify-between text-xs">
                 <div>
                   <h4 className="font-serif font-bold text-sm text-[#650D1B]">
                     {item.name}

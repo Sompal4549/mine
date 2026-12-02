@@ -17,6 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/testimonials",
     "/faqs",
     "/jewellery-care",
+    "/jewellery-guide",
+    "/jewellery-guide/gold-purity-guide",
+    "/jewellery-guide/gold-hallmark-guide",
+    "/jewellery-guide/diamond-guide",
+    "/trust-centre",
   ];
 
   return routes.map((route) => ({

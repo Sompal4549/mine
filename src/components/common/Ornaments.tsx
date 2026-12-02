@@ -118,7 +118,7 @@ export function FiligreeCorner({ className = "" }: { className?: string }) {
 export function GoldSealBadge({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`inline-flex flex-col items-center justify-center p-2 rounded-full border-2 border-[#D8A84E] bg-gradient-to-b from-[#FFFDF9] via-[#FAF3E8] to-[#F3E5D0] shadow-sm select-none ${className}`}
+      className={`inline-flex flex-col items-center justify-center p-2 rounded-full border-2 border-[#D8A84E] bg-gradient-to-b from-[#ffffff] via-[#fafaf9] to-[#e7e5e4] shadow-sm select-none ${className}`}
     >
       <div className="w-14 h-14 rounded-full border border-dashed border-[#C18A32] flex flex-col items-center justify-center text-center p-1">
         <span className="font-serif text-lg font-bold text-[#650D1B] leading-none">60</span>

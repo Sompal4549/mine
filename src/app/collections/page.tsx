@@ -25,7 +25,7 @@ export default function CollectionsPage() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-8">
       {/* Hero */}
-      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF3E8] to-[#FAF5ED] border-b border-[#E9DAC7]/40">
+      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#ffffff] via-[#fafaf9] to-[#fafaf9] border-b border-[#e7e5e4]/40">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 text-left">
@@ -64,7 +64,7 @@ export default function CollectionsPage() {
           {collectionsData.collections.map((col) => (
             <div
               key={col.id}
-              className="bg-[#FFF8ED] rounded-3xl border-2 border-[#C18A32]/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+              className="bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/10">
                 <Image
@@ -73,7 +73,7 @@ export default function CollectionsPage() {
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-4 left-4 bg-[#650D1B] text-[#FFF8ED] text-xs font-serif font-bold px-3 py-1 rounded-full shadow border border-[#C18A32]/50">
+                <span className="absolute top-4 left-4 bg-[#650D1B] text-[#ffffff] text-xs font-serif font-bold px-3 py-1 rounded-full shadow border border-[#C18A32]/50">
                   {col.tag}
                 </span>
                 <span className="absolute bottom-4 right-4 bg-black/75 text-white text-xs px-2.5 py-1 rounded-md">

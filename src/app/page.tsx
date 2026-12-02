@@ -16,6 +16,7 @@ import {
   Crown,
   Sliders,
   Handshake,
+  Activity,
 } from "lucide-react";
 import { LaurelWreathIcon, CrossedToolsIcon } from "@/components/common/CustomIcons";
 import homeData from "@/data/home.json";
@@ -44,9 +45,9 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="w-full text-[#241B19] bg-[#FAF4E8]">
+    <div className="w-full text-[#241B19] bg-[#fafaf9]">
       {/* 1. HERO SECTION (FULL WIDTH BANNER BACKGROUND) */}
-      <section className="relative w-full min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] bg-[#FAF4E8] border-b border-[#E7D6C1] overflow-hidden flex items-center">
+      <section className="relative w-full min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
         {/* Full-width banner background image matching screenshot exact */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -57,7 +58,7 @@ export default function HomePage() {
             className="object-cover object-right"
           />
           {/* Left subtle gradient for small screens & text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF4E8] via-[#FAF4E8]/95 sm:via-[#FAF4E8]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 lg:py-10">
@@ -97,7 +98,7 @@ export default function HomePage() {
             {/* Subheading with yellow highlight phrase */}
             <p className="text-sm sm:text-[15px] text-black leading-relaxed max-w-md font-normal">
               From timeless traditional patterns to unique custom creations — we{" "}
-              <span className="bg-[#F8D261] text-[#1A1311] font-semibold px-1 py-0.5 rounded-xs">
+              <span className="bg-[#F3E9D7] text-[#241B19] font-semibold px-1 py-0.5 rounded-xs">
                 craft designs that many big brands cannot
               </span>
               , with the same personal attention and craftsmanship as our grandfather did.
@@ -107,7 +108,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF9F0] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm hover:shadow transition-all group"
+                className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm hover:shadow transition-all group"
               >
                 <span>Explore Our Collection</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -115,7 +116,7 @@ export default function HomePage() {
 
               <Link
                 href="/services/custom-jewellery-design"
-                className="inline-flex items-center gap-2 bg-[#FFF9F0] hover:bg-[#F5EBDD] text-[#4A101B] border border-[#4A101B]/80 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
+                className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-[#f4f4f5] text-[#4A101B] border border-[#4A101B]/80 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition-all"
               >
                 <span>Request Custom Design</span>
               </Link>
@@ -124,10 +125,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. QUICK SERVICES TICKER STRIP (FULL WIDTH) */}
-      <section className="w-full bg-[#FFF8ED] border-b border-[#E7D6C1] py-3 select-none">
+      {/* 1.5 LIVE METAL RATES BANNER */}
+      <section className="w-full bg-[#fafaf9] border-b border-[#e7e5e4] py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E7D6C1]/70">
+          <Link
+            href="/live-metal-rates"
+            className="w-full group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 p-4 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-3 text-left">
+              <div className="w-10 h-10 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center flex-shrink-0">
+                <Activity className="w-5 h-5 text-[#650D1B]" />
+              </div>
+              <div>
+                <h3 className="font-serif text-base sm:text-lg font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
+                  Live Metal Rates
+                </h3>
+                <p className="text-xs text-[#65564E]">
+                  Check real-time gold, silver, platinum prices in INR
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#650D1B] bg-[#E6BE75] px-4 py-2 rounded-full group-hover:bg-[#D8A84E] transition-colors">
+              <span className="w-2 h-2 rounded-full bg-[#650D1B] animate-pulse" />
+              View Live Rates →
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 2. QUICK SERVICES TICKER STRIP (FULL WIDTH) */}
+      <section className="w-full bg-[#ffffff] border-b border-[#e7e5e4] py-3 select-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e5e4]/70">
             <Link
               href="/services/custom-jewellery-design"
               className="flex items-center justify-center gap-2 py-1 px-2 text-center hover:text-[#650D1B] transition-colors"
@@ -175,9 +204,9 @@ export default function HomePage() {
       </section>
 
       {/* 3. OUR HERITAGE SECTION */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
+      <section className="w-full py-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-0">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 py-4 sm:py-6 px-0 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 py-4 sm:py-6 px-0 shadow-xs">
             {/* Left Vintage Grandfather Photo (4 cols) */}
             <div className="lg:col-span-4 flex justify-center">
               <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[4/3]">
@@ -243,7 +272,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. OUR SERVICES (4 ARCHED CARDS) */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
+      <section className="w-full py-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
           <div className="text-center space-y-1">
             <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#650D1B] uppercase tracking-wider">
@@ -260,7 +289,7 @@ export default function HomePage() {
             {/* Service 1: Custom Jewellery Design */}
             <Link
               href="/services/custom-jewellery-design"
-              className="group bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
+              className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
                 <Image
@@ -272,7 +301,7 @@ export default function HomePage() {
               </div>
               <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="w-9 h-9 rounded-full bg-[#FAF4E8] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
+                  <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
                     <Diamond className="w-4 h-4 text-[#650D1B]" />
                   </div>
                   <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
@@ -288,7 +317,7 @@ export default function HomePage() {
             {/* Service 2: Jewellery Repair */}
             <Link
               href="/services/jewellery-repair"
-              className="group bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
+              className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
                 <Image
@@ -300,7 +329,7 @@ export default function HomePage() {
               </div>
               <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="w-9 h-9 rounded-full bg-[#FAF4E8] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
+                  <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
                     <CrossedToolsIcon className="w-4 h-4 text-[#650D1B]" />
                   </div>
                   <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
@@ -316,7 +345,7 @@ export default function HomePage() {
             {/* Service 3: Jewellery Customization */}
             <Link
               href="/services/jewellery-customization"
-              className="group bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
+              className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
                 <Image
@@ -328,7 +357,7 @@ export default function HomePage() {
               </div>
               <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="w-9 h-9 rounded-full bg-[#FAF4E8] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
+                  <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
                     <Sliders className="w-4 h-4 text-[#650D1B]" />
                   </div>
                   <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
@@ -344,7 +373,7 @@ export default function HomePage() {
             {/* Service 4: Traditional Jewellery Making */}
             <Link
               href="/services/jewellery-making"
-              className="group bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
+              className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
                 <Image
@@ -356,7 +385,7 @@ export default function HomePage() {
               </div>
               <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="w-9 h-9 rounded-full bg-[#FAF4E8] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
+                  <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
                     <Crown className="w-4 h-4 text-[#650D1B]" />
                   </div>
                   <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
@@ -373,20 +402,20 @@ export default function HomePage() {
       </section>
 
       {/* 5. TWO FEATURE CARDS (TRADITIONAL DESIGN + URGENT REPAIR) */}
-      <section className="w-full py-3 bg-[#FAF4E8]">
+      <section className="w-full py-3 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Banner 1: Traditional Design Recreation */}
-            <div className="relative bg-[#650D1B] text-[#FFF9F0] rounded-2xl border border-[#D8A84E] p-5 shadow-sm overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="relative bg-[#650D1B] text-[#ffffff] rounded-2xl border border-[#D8A84E] p-5 shadow-sm overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex-1 space-y-2 text-left">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FFF9F0]">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#ffffff]">
                   Can't Find Your Traditional Design?
                 </h3>
                 <div className="inline-block bg-[#E6BE75] text-[#4A101B] text-xs font-bold px-3 py-1 rounded-full shadow-xs">
                   We'll Create It for You.
                 </div>
 
-                <ul className="space-y-1 text-xs text-[#F5EBDD]/90 pt-1">
+                <ul className="space-y-1 text-xs text-[#f4f4f5]/90 pt-1">
                   <li className="flex items-center gap-1.5">
                     <CheckCircle className="w-3.5 h-3.5 text-[#D8A84E] flex-shrink-0" />
                     <span>Rare &amp; regional designs</span>
@@ -406,7 +435,7 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div className="relative w-28 h-28 flex-shrink-0 bg-[#FFF9F0] rounded-xl p-2 border border-[#C18A32]">
+              <div className="relative w-28 h-28 flex-shrink-0 bg-[#ffffff] rounded-xl p-2 border border-[#C18A32]">
                 <Image
                   src="/images/home/traditional-sketch.jpg"
                   alt="Jewellery Design Sketch"
@@ -417,7 +446,7 @@ export default function HomePage() {
             </div>
 
             {/* Banner 2: Urgent Repair */}
-            <div className="relative bg-[#FFF9F0] rounded-2xl border border-[#D8A84E] p-5 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+            <div className="relative bg-[#ffffff] rounded-2xl border border-[#D8A84E] p-5 shadow-sm flex flex-col sm:flex-row items-center gap-4">
               <div className="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">
                 NEW SERVICE
               </div>
@@ -435,15 +464,15 @@ export default function HomePage() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#F5EBDD] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#f4f4f5] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
                     <Clock className="w-2.5 h-2.5 text-[#C18A32]" />
                     <span>Quick Service</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#F5EBDD] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#f4f4f5] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
                     <MapPin className="w-2.5 h-2.5 text-[#C18A32]" />
                     <span>At Your Home</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#F5EBDD] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#f4f4f5] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
                     <Calendar className="w-2.5 h-2.5 text-[#C18A32]" />
                     <span>Same-Day Repair*</span>
                   </span>
@@ -464,12 +493,12 @@ export default function HomePage() {
       </section>
 
       {/* 6. WHY CHOOSE SHRI SWAMI JEWELLERS (FULL WIDTH MAROON BANNER) */}
-      <section className="w-full bg-[#650D1B] text-[#FFF9F0] py-5 border-y border-[#C18A32]/40 shadow-inner">
+      <section className="w-full bg-[#650D1B] text-[#ffffff] py-5 border-y border-[#C18A32]/40 shadow-inner">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Title Column (3 cols) */}
             <div className="lg:col-span-3 text-center lg:text-left border-b lg:border-b-0 lg:border-r border-[#C18A32]/40 pb-3 lg:pb-0 lg:pr-6 space-y-1">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#FFF9F0] leading-snug">
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#ffffff] leading-snug">
                 Why Choose<br />Shri Swami Jewellers?
               </h3>
               <div className="flex items-center justify-center lg:justify-start gap-1 py-1">
@@ -477,7 +506,7 @@ export default function HomePage() {
                 <Sparkles className="w-3 h-3 text-[#D8A84E]" />
                 <span className="w-6 h-px bg-[#D8A84E]" />
               </div>
-              <p className="text-[11px] text-[#F5EBDD]/80 italic">
+              <p className="text-[11px] text-[#f4f4f5]/80 italic">
                 Because your jewellery deserves the best care.
               </p>
             </div>
@@ -486,33 +515,33 @@ export default function HomePage() {
             <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center divide-x-0 sm:divide-x divide-[#C18A32]/25">
               <div className="flex flex-col items-center space-y-1">
                 <LaurelWreathIcon className="w-7 h-7 text-[#D8A84E]" text="60" subtext="Years" />
-                <p className="text-[11px] font-bold text-[#FFF9F0]">60 Years</p>
-                <p className="text-[10px] text-[#F5EBDD]/80">of Family Heritage</p>
+                <p className="text-[11px] font-bold text-[#ffffff]">60 Years</p>
+                <p className="text-[10px] text-[#f4f4f5]/80">of Family Heritage</p>
               </div>
               <div className="flex flex-col items-center space-y-1">
                 <Diamond className="w-5 h-5 text-[#D8A84E]" />
-                <p className="text-[11px] font-bold text-[#FFF9F0]">Traditional &amp;</p>
-                <p className="text-[10px] text-[#F5EBDD]/80">Rare Designs</p>
+                <p className="text-[11px] font-bold text-[#ffffff]">Traditional &amp;</p>
+                <p className="text-[10px] text-[#f4f4f5]/80">Rare Designs</p>
               </div>
               <div className="flex flex-col items-center space-y-1">
                 <CrossedToolsIcon className="w-5 h-5 text-[#D8A84E]" />
-                <p className="text-[11px] font-bold text-[#FFF9F0]">Skilled</p>
-                <p className="text-[10px] text-[#F5EBDD]/80">Craftsmanship</p>
+                <p className="text-[11px] font-bold text-[#ffffff]">Skilled</p>
+                <p className="text-[10px] text-[#f4f4f5]/80">Craftsmanship</p>
               </div>
               <div className="flex flex-col items-center space-y-1">
                 <Users className="w-5 h-5 text-[#D8A84E]" />
-                <p className="text-[11px] font-bold text-[#FFF9F0]">Personalized</p>
-                <p className="text-[10px] text-[#F5EBDD]/80">Service</p>
+                <p className="text-[11px] font-bold text-[#ffffff]">Personalized</p>
+                <p className="text-[10px] text-[#f4f4f5]/80">Service</p>
               </div>
               <div className="flex flex-col items-center space-y-1">
                 <Handshake className="w-5 h-5 text-[#D8A84E]" />
-                <p className="text-[11px] font-bold text-[#FFF9F0]">Trusted by</p>
-                <p className="text-[10px] text-[#F5EBDD]/80">Generations</p>
+                <p className="text-[11px] font-bold text-[#ffffff]">Trusted by</p>
+                <p className="text-[10px] text-[#f4f4f5]/80">Generations</p>
               </div>
               <div className="flex flex-col items-center space-y-1">
                 <HomeIcon className="w-5 h-5 text-[#D8A84E]" />
-                <p className="text-[11px] font-bold text-[#FFF9F0]">Home Repair</p>
-                <p className="text-[10px] text-[#F5EBDD]/80">Service</p>
+                <p className="text-[11px] font-bold text-[#ffffff]">Home Repair</p>
+                <p className="text-[10px] text-[#f4f4f5]/80">Service</p>
               </div>
             </div>
           </div>
@@ -520,9 +549,9 @@ export default function HomePage() {
       </section>
 
       {/* 7. OUR PRESENCE (SERVING CUSTOMERS ACROSS THREE REGIONS) */}
-      <section className="w-full py-6 bg-[#FAF4E8]">
+      <section className="w-full py-6 bg-[#fafaf9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FFF9F0] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
             {/* Left Indian Woman Bride Image (3 cols) */}
             <div className="lg:col-span-3 flex justify-center">
               <div className="relative w-full max-w-[220px] aspect-square rounded-2xl overflow-hidden border border-[#D8A84E]/50 shadow-md">
@@ -549,7 +578,7 @@ export default function HomePage() {
 
               {/* 3 Region Boxes */}
               <div className="grid grid-cols-3 gap-2 pt-1">
-                <div className="bg-[#FAF4E8] rounded-xl p-2.5 border border-[#E7D6C1] text-center">
+                <div className="bg-[#fafaf9] rounded-xl p-2.5 border border-[#e7e5e4] text-center">
                   <div className="flex items-center justify-center gap-1 text-xs font-bold text-[#4A101B]">
                     <MapPin className="w-3.5 h-3.5 text-[#C18A32]" />
                     <span>Delhi</span>
@@ -557,7 +586,7 @@ export default function HomePage() {
                   <p className="text-[10px] text-[#65564E] mt-0.5">NCR</p>
                 </div>
 
-                <div className="bg-[#FAF4E8] rounded-xl p-2.5 border border-[#E7D6C1] text-center">
+                <div className="bg-[#fafaf9] rounded-xl p-2.5 border border-[#e7e5e4] text-center">
                   <div className="flex items-center justify-center gap-1 text-xs font-bold text-[#4A101B]">
                     <MapPin className="w-3.5 h-3.5 text-[#C18A32]" />
                     <span>Chhapra</span>
@@ -565,7 +594,7 @@ export default function HomePage() {
                   <p className="text-[10px] text-[#65564E] mt-0.5">Bihar</p>
                 </div>
 
-                <div className="bg-[#FAF4E8] rounded-xl p-2.5 border border-[#E7D6C1] text-center">
+                <div className="bg-[#fafaf9] rounded-xl p-2.5 border border-[#e7e5e4] text-center">
                   <div className="flex items-center justify-center gap-1 text-xs font-bold text-[#4A101B]">
                     <MapPin className="w-3.5 h-3.5 text-[#C18A32]" />
                     <span>Siwan</span>
@@ -598,17 +627,17 @@ export default function HomePage() {
       </section>
 
       {/* 8. BOTTOM CTA BANNER (FULL WIDTH MAROON BANNER) */}
-      <section className="w-full bg-[#650D1B] text-[#FFF9F0] py-4 border-y border-[#C18A32]/40 shadow-md">
+      <section className="w-full bg-[#650D1B] text-[#ffffff] py-4 border-y border-[#C18A32]/40 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-center md:text-left">
-            <div className="w-10 h-10 rounded-full bg-[#FFF9F0]/10 border border-[#D8A84E] flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#ffffff]/10 border border-[#D8A84E] flex items-center justify-center flex-shrink-0">
               <Diamond className="w-5 h-5 text-[#D8A84E]" />
             </div>
             <div>
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#FFF9F0]">
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#ffffff]">
                 Have a Custom Design or Repair Need?
               </h3>
-              <p className="text-xs sm:text-[13px] text-[#F5EBDD]/85">
+              <p className="text-xs sm:text-[13px] text-[#f4f4f5]/85">
                 Let's create, repair or redesign it for you — at our store or at your home.
               </p>
             </div>

@@ -36,9 +36,9 @@ export default function GalleryView() {
   };
 
   return (
-    <div className="w-full text-[#241B19] bg-[#FAF4E8]">
+    <div className="w-full text-[#241B19] bg-[#fafaf9]">
       {/* 1. HERO SECTION (FULL WIDTH BANNER BACKGROUND) */}
-      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#FAF4E8] border-b border-[#E7D6C1] overflow-hidden flex items-center">
+      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
         {/* Full-width banner background image matching screenshot exact */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -49,7 +49,7 @@ export default function GalleryView() {
             className="object-cover object-right"
           />
           {/* Left subtle gradient for small screens & text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF4E8] via-[#FAF4E8]/95 sm:via-[#FAF4E8]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
@@ -80,13 +80,13 @@ export default function GalleryView() {
       <section className="px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
           <span className="hidden sm:block h-[1px] w-20 bg-[#C18A32]/50" />
-          <div className="inline-flex items-center p-1.5 bg-[#FFF8ED] rounded-2xl border border-[#C18A32]/40 shadow-sm">
+          <div className="inline-flex items-center p-1.5 bg-[#ffffff] rounded-2xl border border-[#C18A32]/40 shadow-sm">
             <button
               onClick={() => setActiveMediaTab("images")}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-serif text-sm font-bold transition-all ${
                 activeMediaTab === "images"
-                  ? "bg-[#650D1B] text-[#FFF8ED] shadow-sm"
-                  : "text-[#650D1B] hover:bg-[#F5EBDD]"
+                  ? "bg-[#650D1B] text-[#ffffff] shadow-sm"
+                  : "text-[#650D1B] hover:bg-[#f4f4f5]"
               }`}
             >
               <ImageIcon className="w-4 h-4" />
@@ -97,8 +97,8 @@ export default function GalleryView() {
               onClick={() => setActiveMediaTab("videos")}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-serif text-sm font-bold transition-all ${
                 activeMediaTab === "videos"
-                  ? "bg-[#650D1B] text-[#FFF8ED] shadow-sm"
-                  : "text-[#650D1B] hover:bg-[#F5EBDD]"
+                  ? "bg-[#650D1B] text-[#ffffff] shadow-sm"
+                  : "text-[#650D1B] hover:bg-[#f4f4f5]"
               }`}
             >
               <PlayCircle className="w-4 h-4" />
@@ -119,8 +119,8 @@ export default function GalleryView() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
                   activeCategory === cat.id
-                    ? "bg-[#650D1B] text-[#FFF8ED] shadow-md font-semibold"
-                    : "bg-[#FFF8ED] text-[#241B19] border border-[#C18A32]/35 hover:bg-[#F5EBDD]"
+                    ? "bg-[#650D1B] text-[#ffffff] shadow-md font-semibold"
+                    : "bg-[#ffffff] text-[#241B19] border border-[#C18A32]/35 hover:bg-[#f4f4f5]"
                 }`}
               >
                 {cat.label}
@@ -201,7 +201,7 @@ export default function GalleryView() {
               <div
                 key={vid.id}
                 onClick={() => handleOpenVideo(vid)}
-                className="bg-[#FFF8ED] rounded-3xl border-2 border-[#C18A32]/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group flex flex-col"
+                className="bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group flex flex-col"
               >
                 {/* Video Thumbnail with Play Button & Duration */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/10">

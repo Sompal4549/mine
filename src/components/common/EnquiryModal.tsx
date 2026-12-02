@@ -29,8 +29,12 @@ export default function EnquiryModal({
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        setError("Please upload an image under 5MB");
+      if (file.size > 1024 * 1024) {
+        setError("Please upload an image under 1MB");
+        return;
+      }
+      if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) {
+        setError("Please upload a PNG, JPEG or WebP image");
         return;
       }
       const reader = new FileReader();
@@ -90,11 +94,11 @@ export default function EnquiryModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-[#FFF8ED] rounded-2xl border-2 border-[#C18A32]/40 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#ffffff] rounded-2xl border-2 border-[#C18A32]/40 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={handleReset}
-          className="absolute top-4 right-4 p-2 text-[#650D1B] hover:bg-[#F5EBDD] rounded-full transition-colors"
+          className="absolute top-4 right-4 p-2 text-[#650D1B] hover:bg-[#f4f4f5] rounded-full transition-colors"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -130,7 +134,7 @@ export default function EnquiryModal({
                 <select
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E9DAC7] bg-[#FAF5ED] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                 >
                   <option value="Custom Jewellery Design">Custom Jewellery Design</option>
                   <option value="Jewellery Repair & Restoration">Jewellery Repair & Restoration</option>
@@ -154,7 +158,7 @@ export default function EnquiryModal({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E9DAC7] bg-[#FAF5ED] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                     />
                   </div>
                 </div>
@@ -171,7 +175,7 @@ export default function EnquiryModal({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       required
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E9DAC7] bg-[#FAF5ED] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                     />
                   </div>
                 </div>
@@ -188,7 +192,7 @@ export default function EnquiryModal({
                     placeholder="email@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#E9DAC7] bg-[#FAF5ED] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                   />
                 </div>
               </div>
@@ -205,7 +209,7 @@ export default function EnquiryModal({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     required
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E9DAC7] bg-[#FAF5ED] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                   />
                 </div>
               </div>
@@ -215,7 +219,7 @@ export default function EnquiryModal({
                 <label className="block text-xs font-semibold text-[#241B19] mb-1">
                   Attach Photo / Reference Sketch (Optional)
                 </label>
-                <div className="border border-dashed border-[#C18A32] rounded-xl p-3 text-center bg-[#FAF5ED]">
+                <div className="border border-dashed border-[#C18A32] rounded-xl p-3 text-center bg-[#fafaf9]">
                   {imagePreview ? (
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
@@ -255,7 +259,7 @@ export default function EnquiryModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#650D1B] hover:bg-[#4A101B] disabled:opacity-75 disabled:cursor-not-allowed text-[#FFF8ED] py-3 rounded-full font-semibold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                className="w-full bg-[#650D1B] hover:bg-[#4A101B] disabled:opacity-75 disabled:cursor-not-allowed text-[#ffffff] py-3 rounded-full font-semibold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -296,7 +300,7 @@ export default function EnquiryModal({
             <div className="pt-4">
               <button
                 onClick={handleReset}
-                className="bg-[#650D1B] text-[#FFF8ED] px-8 py-2.5 rounded-full text-sm font-semibold hover:bg-[#4A101B]"
+                className="bg-[#650D1B] text-[#ffffff] px-8 py-2.5 rounded-full text-sm font-semibold hover:bg-[#4A101B]"
               >
                 Done
               </button>

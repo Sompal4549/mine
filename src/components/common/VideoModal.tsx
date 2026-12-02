@@ -31,7 +31,7 @@ export default function VideoModal({ isOpen, onClose, video }: VideoModalProps) 
         <div className="flex items-center justify-between p-4 border-b border-[#650D1B]">
           <div>
             <h3 className="font-serif text-lg font-bold text-[#D8A84E]">{video.title}</h3>
-            <p className="text-xs text-[#FFF8ED]/80">{video.subtitle}</p>
+            <p className="text-xs text-[#ffffff]/80">{video.subtitle}</p>
           </div>
           <button
             onClick={onClose}

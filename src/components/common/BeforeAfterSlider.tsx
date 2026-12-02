@@ -40,7 +40,7 @@ export default function BeforeAfterSlider({
     <div className={`flex flex-col items-center ${className}`}>
       {/* Frame with ornate gold double border */}
       <div
-        className="relative w-full max-w-lg aspect-[16/10] sm:aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border-4 border-[#C18A32]/40 select-none cursor-ew-resize bg-[#FAF5ED]"
+        className="relative w-full max-w-lg aspect-[16/10] sm:aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border-4 border-[#C18A32]/40 select-none cursor-ew-resize bg-[#fafaf9]"
         onMouseDown={() => setIsDragging(true)}
         onMouseUp={() => setIsDragging(false)}
         onMouseLeave={() => setIsDragging(false)}
@@ -57,7 +57,7 @@ export default function BeforeAfterSlider({
             priority
           />
           {/* After Badge */}
-          <span className="absolute top-4 right-4 bg-[#650D1B] text-[#FFF8ED] text-xs font-serif font-bold px-3 py-1 rounded-full shadow-md z-10 border border-[#C18A32]/50">
+          <span className="absolute top-4 right-4 bg-[#650D1B] text-[#ffffff] text-xs font-serif font-bold px-3 py-1 rounded-full shadow-md z-10 border border-[#C18A32]/50">
             After
           </span>
         </div>
@@ -77,7 +77,7 @@ export default function BeforeAfterSlider({
             />
           </div>
           {/* Before Badge */}
-          <span className="absolute top-4 left-4 bg-[#650D1B] text-[#FFF8ED] text-xs font-serif font-bold px-3 py-1 rounded-full shadow-md z-10 border border-[#C18A32]/50">
+          <span className="absolute top-4 left-4 bg-[#650D1B] text-[#ffffff] text-xs font-serif font-bold px-3 py-1 rounded-full shadow-md z-10 border border-[#C18A32]/50">
             Before
           </span>
         </div>
@@ -88,7 +88,7 @@ export default function BeforeAfterSlider({
           style={{ left: `${sliderPosition}%` }}
         >
           {/* Central Handle Button */}
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FAF5ED] border-2 border-[#C18A32] shadow-lg flex items-center justify-center text-[#650D1B]">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#fafaf9] border-2 border-[#C18A32] shadow-lg flex items-center justify-center text-[#650D1B]">
             <svg
               className="w-4 h-4"
               viewBox="0 0 24 24"

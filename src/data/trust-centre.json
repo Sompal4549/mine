@@ -1,0 +1,184 @@
+{
+  "hero": {
+    "sectionSubtitle": "TRUST CENTRE",
+    "title": "Transparency, Heritage & Honest Policies",
+    "description": "Everything you should know about Shri Swami Jewellers — our heritage since 1966, how we approach purity and pricing, our service policies, and your privacy. Clear information, no fine print."
+  },
+  "sections": [
+    {
+      "id": "heritage",
+      "title": "Our Heritage Since 1966",
+      "icon": "award",
+      "body": [
+        "Shri Swami Jewellers was founded in 1966 by Shri Swamy Nath Sah in Shitalpur, Ekma (Saran, Bihar). What began as a small workshop has grown into a three-generation tradition of goldsmithing, restoration and trusted customer relationships.",
+        "For nearly six decades, our family has served customers across Delhi NCR, Chhapra and Siwan with the same values the workshop was built on: honest work, careful craftsmanship, and personal accountability for every piece we make or repair."
+      ],
+      "links": [
+        { "label": "Read our full story", "href": "/about" }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About Shri Swami Jewellers",
+      "icon": "store",
+      "body": [
+        "We are a family-run jewellery house working in three service areas: custom jewellery design and making, jewellery repair and restoration, and jewellery customisation — redesigning existing gold into new designs.",
+        "Our teams work from our Delhi showroom and our Bihar locations, with doorstep repair service available across Delhi NCR. Every commission is handled by experienced craftsmen, not outsourced to anonymous factories."
+      ],
+      "links": [
+        { "label": "Our services", "href": "/services" },
+        { "label": "Visit or contact us", "href": "/contact" }
+      ]
+    },
+    {
+      "id": "purity-hallmark",
+      "title": "Gold Purity & Hallmark Awareness",
+      "icon": "shield",
+      "body": [
+        "Gold purity in India is measured in karats and fineness: 24K (999) is pure gold, 22K (916) is standard for most Indian jewellery, 18K (750) is common for diamond and stone settings, and 14K (585) is used for lighter, durable pieces.",
+        "BIS hallmarking is the Bureau of Indian Standards system for verifying gold purity. A hallmark typically includes the BIS mark, the purity grade (e.g. 916 for 22K), and an assay centre mark. Since 2023, the HUID (Hallmark Unique Identification) number has been added so each piece can be traced to its hallmarking centre.",
+        "We encourage every customer to check the hallmark on their gold jewellery and to ask for the purity grade to be written on the invoice. This page is general awareness information — always verify against the physical marks on your own piece."
+      ],
+      "links": [
+        { "label": "Gold Purity Guide", "href": "/jewellery-guide/gold-purity-guide" },
+        { "label": "Gold Hallmark Guide", "href": "/jewellery-guide/gold-hallmark-guide" }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Product Quality Information",
+      "icon": "gem",
+      "body": [
+        "The quality of a jewellery piece depends on three things: the purity of the metal, the skill of the craftsmanship, and the accuracy of the weight and measurement records.",
+        "For custom and made-to-order pieces, we work to the purity and specifications agreed with you at the time of order, and the finished piece is checked for weight, finish and construction before delivery. For repair and restoration work, we assess the existing piece first and explain what can and cannot be restored before beginning work.",
+        "Specific certifications, where applicable to a particular piece, are stated on that piece's invoice at the time of sale."
+      ],
+      "links": [
+        { "label": "Our services", "href": "/services" }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "Transparent Pricing",
+      "icon": "rupee",
+      "body": [
+        "Jewellery pricing has three components: the metal value (based on the prevailing gold rate and the net weight of gold in the piece), making charges (the craftsmanship cost), and applicable taxes.",
+        "At Shri Swami Jewellers, we explain each component when you make a purchase or commission a custom piece. The metal rate used, the net weight, the making charge basis and the tax applied are recorded on your invoice so you can verify the arithmetic yourself.",
+        "Any rate shown on this website — including live metal rates and calculator outputs — is indicative only. The rate actually applied to your transaction is the one confirmed at the time of sale."
+      ],
+      "links": [
+        { "label": "How jewellery pricing works", "href": "/jewellery-guide/gold-purity-guide" }
+      ]
+    },
+    {
+      "id": "making-charges",
+      "title": "Making Charges Policy",
+      "icon": "hammer",
+      "body": [
+        "Making charges cover the labour and skill involved in producing a piece — from alloying and drawing wire to setting stones and finishing the surface. They are separate from the metal value and are not recoverable if a piece is later melted down.",
+        "Making charges are quoted before work begins. They may be calculated as a percentage of the metal value or as a fixed amount, depending on the complexity of the design. Intricate traditional work, stone setting and restoration typically involve higher making charges than simple plain-gold designs.",
+        "We confirm making charges with you in writing before starting any custom or repair work."
+      ],
+      "links": [
+        { "label": "Ask us about charges", "href": "/contact" }
+      ]
+    },
+    {
+      "id": "exchange",
+      "title": "Exchange Policy",
+      "icon": "repeat",
+      "body": [
+        "Exchange terms depend on the type of purchase (plain gold, stone-set jewellery, custom-made pieces) and the condition of the piece at the time of exchange.",
+        "Current exchange terms, including any applicable deduction for making charges or stone value, are shared with you at the time of purchase and printed on your invoice. For the terms that apply to a specific piece, please bring your invoice and the piece to our store or contact us directly.",
+        "We do not publish one-size-fits-all exchange percentages because terms genuinely differ between product types — we would rather show you the exact terms for your exact piece."
+      ],
+      "links": [
+        { "label": "Contact us for current terms", "href": "/contact" }
+      ]
+    },
+    {
+      "id": "buyback",
+      "title": "Buyback Policy",
+      "icon": "refresh",
+      "body": [
+        "Buyback of gold jewellery — where we repurchase gold — is subject to verification of the piece's purity, its condition, and the prevailing rate on the day of buyback.",
+        "Any buyback offer made for a specific piece is based on the actual assessment of that piece and the rate applicable on that date. Please bring the piece and its invoice to our store for an assessment, or contact us before visiting.",
+        "We do not advertise a fixed buyback percentage, because a guaranteed percentage would not reflect real purity verification and market rate movement. What we do guarantee is a straightforward assessment and a clear explanation of how any offer is calculated."
+      ],
+      "links": [
+        { "label": "Contact us about buyback", "href": "/contact" }
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "Repair Services",
+      "icon": "wrench",
+      "body": [
+        "We offer jewellery repair and restoration including soldering, ring resizing, chain repair, clasp replacement, stone re-setting and antique revival. We also provide urgent doorstep repair service across Delhi NCR.",
+        "Before any repair begins, we inspect the piece and explain the work required, the expected outcome and the charge. If a piece is too damaged for a safe repair, we will tell you that honestly rather than attempt work that could cause further damage.",
+        "Restoration of antique and heirloom pieces is assessed case by case, because old gold and old construction methods behave differently from modern pieces."
+      ],
+      "links": [
+        { "label": "Repair & restoration service", "href": "/services/jewellery-repair" }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy Policy",
+      "icon": "lock",
+      "body": [
+        "When you contact us through this website — via the contact form, enquiry form or WhatsApp — we collect only the information you provide: your name, phone number, email address (if given), and the details of your enquiry.",
+        "We use this information for one purpose: to respond to your enquiry. We do not sell, rent or share your personal information with third parties for marketing.",
+        "Enquiry submissions are notified to our team by email. Server logs may record standard technical information (such as IP address and browser type) for security and abuse prevention.",
+        "To request deletion of your enquiry data, contact us with the submission ID or the phone number/email used in the enquiry."
+      ],
+      "links": [
+        { "label": "Contact us", "href": "/contact" }
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Terms & Conditions",
+      "icon": "file",
+      "body": [
+        "Rates, prices and calculator outputs shown on this website are indicative and do not constitute an offer to sell. The final price of any piece is confirmed at the time of transaction and recorded on the invoice.",
+        "Live metal rates displayed on this website are sourced from third-party providers, represent international spot markets, and are not official Indian retail gold rates, IBJA rates or MCX rates. They are provided for general information only.",
+          "Educational content — guides, articles and tools — is general information and is not a substitute for professional appraisal, certification or advice for a specific transaction.",
+        "Custom-made pieces are produced to the specifications agreed with you before work begins. Delivery timelines are confirmed at the time of order."
+      ],
+      "links": [
+        { "label": "Jewellery Guide", "href": "/jewellery-guide" }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently Asked Questions",
+      "icon": "help",
+      "body": [
+        "We maintain a full FAQ covering general questions, custom design, repair, doorstep service, and purity & hallmarking."
+      ],
+      "links": [
+        { "label": "View all FAQs", "href": "/faqs" },
+        { "label": "Jewellery Guide", "href": "/jewellery-guide" }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact & Store Information",
+      "icon": "map",
+      "body": [
+        "We serve customers from our Delhi showroom and our locations in Chhapra and Siwan, Bihar, with doorstep repair service across Delhi NCR.",
+        "Phone and WhatsApp numbers, store addresses, working hours and directions are available on our contact page. Walk-ins are welcome during working hours; for custom design consultations, contacting us in advance helps us give you dedicated time with a craftsman."
+      ],
+      "links": [
+        { "label": "Contact & visit store", "href": "/contact" }
+      ]
+    }
+  ],
+  "badges": [
+    { "text": "Heritage Since 1966", "icon": "award" },
+    { "text": "Three Generations", "icon": "users" },
+    { "text": "Transparent Pricing", "icon": "rupee" },
+    { "text": "Family-Run Business", "icon": "store" }
+  ]
+}

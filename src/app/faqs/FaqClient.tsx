@@ -23,7 +23,7 @@ export default function FaqClient() {
   return (
     <div className="space-y-6 sm:space-y-8 pb-8">
       {/* Hero */}
-      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF3E8] to-[#FAF5ED] border-b border-[#E9DAC7]/40">
+      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#ffffff] via-[#fafaf9] to-[#fafaf9] border-b border-[#e7e5e4]/40">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 text-left">
@@ -67,7 +67,7 @@ export default function FaqClient() {
               placeholder="Search questions by keyword (e.g. repair, hallmark, doorstep, custom)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-full border-2 border-[#C18A32]/40 bg-[#FFF8ED] text-sm text-[#241B19] focus:outline-none focus:border-[#650D1B] shadow-xs"
+              className="w-full pl-12 pr-4 py-3 rounded-full border-2 border-[#C18A32]/40 bg-[#ffffff] text-sm text-[#241B19] focus:outline-none focus:border-[#650D1B] shadow-xs"
             />
           </div>
 
@@ -79,8 +79,8 @@ export default function FaqClient() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
                   selectedCategory === cat
-                    ? "bg-[#650D1B] text-[#FFF8ED] shadow-sm font-semibold"
-                    : "bg-[#FFF8ED] text-[#241B19] border border-[#C18A32]/35 hover:bg-[#F5EBDD]"
+                    ? "bg-[#650D1B] text-[#ffffff] shadow-sm font-semibold"
+                    : "bg-[#ffffff] text-[#241B19] border border-[#C18A32]/35 hover:bg-[#f4f4f5]"
                 }`}
               >
                 {cat}
@@ -96,7 +96,7 @@ export default function FaqClient() {
                 return (
                   <div
                     key={faq.question}
-                    className="bg-[#FFF8ED] rounded-2xl border-2 border-[#C18A32]/35 shadow-xs overflow-hidden transition-all"
+                    className="bg-[#ffffff] rounded-2xl border-2 border-[#C18A32]/35 shadow-xs overflow-hidden transition-all"
                   >
                     <button
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
@@ -110,9 +110,9 @@ export default function FaqClient() {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 text-xs sm:text-sm text-[#65564E] leading-relaxed border-t border-[#E9DAC7]/60 pt-3">
+                      <div className="px-5 pb-5 text-xs sm:text-sm text-[#65564E] leading-relaxed border-t border-[#e7e5e4]/60 pt-3">
                         <p>{faq.answer}</p>
-                        <span className="inline-block mt-3 text-[11px] font-semibold text-[#C18A32] bg-[#F5EBDD] px-2.5 py-0.5 rounded-full">
+                        <span className="inline-block mt-3 text-[11px] font-semibold text-[#C18A32] bg-[#f4f4f5] px-2.5 py-0.5 rounded-full">
                           Category: {faq.category}
                         </span>
                       </div>

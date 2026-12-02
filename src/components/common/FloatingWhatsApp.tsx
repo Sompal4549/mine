@@ -83,7 +83,7 @@ export default function FloatingActions() {
           <Phone className="phone-wiggle-target w-5 h-5 sm:w-6 sm:h-6 text-[#4A101B] fill-[#4A101B] transition-transform duration-300" />
 
           {/* Left Hover Tooltip */}
-          <span className="absolute left-15 sm:left-17 bg-[#4A101B] text-[#FFF8ED] text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 border border-[#D8A84E]/50 flex items-center gap-1.5">
+          <span className="absolute left-15 sm:left-17 bg-[#4A101B] text-[#ffffff] text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 border border-[#D8A84E]/50 flex items-center gap-1.5">
             <Phone className="w-3 h-3 text-[#D8A84E]" />
             Call: {siteData.displayPhone}
           </span>
@@ -99,7 +99,7 @@ export default function FloatingActions() {
           <button
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="w-10 h-10 rounded-full bg-[#FFF9F0] border border-[#C18A32]/60 text-[#650D1B] shadow-md hover:bg-[#FAF4E8] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex items-center justify-center mb-1 group"
+            className="w-10 h-10 rounded-full bg-[#ffffff] border border-[#C18A32]/60 text-[#650D1B] shadow-md hover:bg-[#fafaf9] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex items-center justify-center mb-1 group"
           >
             <ArrowUp className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
           </button>

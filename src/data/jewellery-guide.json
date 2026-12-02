@@ -1,0 +1,341 @@
+{
+  "hub": {
+    "hero": {
+      "sectionSubtitle": "JEWELLERY GUIDE",
+      "title": "Jewellery Knowledge Centre",
+      "description": "Clear, practical education for jewellery buyers: gold purity, hallmarking, diamonds and how jewellery is really priced. Written to help you ask the right questions before you buy."
+    },
+    "categories": [
+      {
+        "id": "gold",
+        "title": "Gold Education",
+        "description": "Purity, karats, hallmarking, pricing and how to verify what you are buying.",
+        "articles": [
+          {
+            "slug": "gold-purity-guide",
+            "title": "24K vs 22K vs 18K vs 14K Gold Purity Explained",
+            "description": "What each karat means, how much pure gold it contains, and which purity is used for which kind of jewellery.",
+            "href": "/jewellery-guide/gold-purity-guide"
+          },
+          {
+            "slug": "gold-hallmark-guide",
+            "title": "What Is BIS Hallmark? HUID and How to Verify",
+            "description": "The marks inside your gold jewellery, what HUID means, and how to check them yourself.",
+            "href": "/jewellery-guide/gold-hallmark-guide"
+          }
+        ]
+      },
+      {
+        "id": "diamond",
+        "title": "Diamond Education",
+        "description": "The 4Cs, certification, natural versus lab-grown, and care.",
+        "articles": [
+          {
+            "slug": "diamond-guide",
+            "title": "Diamond 4Cs, Certification & Buying Guide",
+            "description": "Carat, colour, clarity and cut explained — plus certification and care.",
+            "href": "/jewellery-guide/diamond-guide"
+          }
+        ]
+      },
+      {
+        "id": "more",
+        "title": "More Guides Coming",
+        "description": "Silver purity, making charges, gross vs net weight, wedding jewellery checklists and buying guides are being added to this knowledge centre.",
+        "articles": []
+      }
+    ]
+  },
+  "articles": {
+    "gold-purity-guide": {
+      "title": "24K vs 22K vs 18K vs 14K Gold: A Complete Purity Guide",
+      "metaDescription": "Understand gold purity in India: what 24K, 22K, 18K and 14K mean, their fineness (999, 916, 750, 585), which karat suits which jewellery, and how to verify purity before buying.",
+      "keywords": [
+        "24K vs 22K gold",
+        "gold purity India",
+        "916 gold meaning",
+        "18K gold 750",
+        "which gold purity for jewellery"
+      ],
+      "author": "Editorial Team, Shri Swami Jewellers",
+      "reviewedDate": "2026-12-02",
+      "introduction": "Gold purity is the single most important number behind any gold jewellery purchase — yet it is also the one most buyers feel unsure about. This guide explains what each karat means, how much pure gold it actually contains, which purity suits which type of jewellery, and how to verify purity before you pay.",
+      "sections": [
+        {
+          "heading": "What Karat (K) Actually Measures",
+          "paragraphs": [
+            "Karat is a measure of purity, not weight or quality of workmanship. Pure gold is 24 karat. Every lower karat number means the metal is a blend of gold with other metals (called an alloy) that add strength, hardness and sometimes colour.",
+            "The same purity is also expressed as fineness — a number out of 1000. 24K is 999 fineness (99.9% pure), 22K is 916, 18K is 750 and 14K is 585. In India you will see these fineness numbers stamped alongside the karat on hallmarked jewellery and mentioned on invoices."
+          ],
+          "table": {
+            "headers": ["Purity", "Fineness", "Pure Gold Content", "Typical Use"],
+            "rows": [
+              ["24K", "999", "99.9%", "Coins, bars, investment-grade gold"],
+              ["22K", "916", "91.6%", "Most Indian gold jewellery — chains, bangles, bridal sets"],
+              ["18K", "750", "75.0%", "Diamond and gemstone settings, modern designs"],
+              ["14K", "585", "58.5%", "Lightweight, durable everyday jewellery"]
+            ]
+          }
+        },
+        {
+          "heading": "24K Gold — The Pure Standard",
+          "paragraphs": [
+            "24K gold is 99.9% pure. It has a rich, deep yellow colour that never fades or tarnishes, which is why it is preferred for coins, bars and investment purposes.",
+            "Because pure gold is very soft, 24K is rarely used for setting stones or making intricate jewellery that must hold its shape daily. Pure gold bends and scratches easily — a property that makes it ideal for storage, but impractical for daily-wear ornaments."
+          ]
+        },
+        {
+          "heading": "22K Gold — The Indian Jewellery Standard",
+          "paragraphs": [
+            "22K gold (916 fineness) contains 91.6% pure gold mixed with small amounts of alloys such as copper and silver. It is the traditional standard for Indian gold jewellery — wedding sets, chains, bangles and temple jewellery are most commonly made in 22K.",
+            "The small alloy portion makes 22K noticeably stronger than 24K while retaining almost the same colour. For most Indian buyers, 22K is the balance between purity and durability that traditional designs require."
+          ]
+        },
+        {
+          "heading": "18K Gold — For Stones and Contemporary Design",
+          "paragraphs": [
+            "18K gold (750 fineness) is 75% pure gold. The higher alloy content makes it significantly harder and more rigid, which is why it is the preferred metal for setting diamonds and gemstones — prongs and claws need strength to hold stones securely.",
+            "18K is also used for contemporary and lightweight designs where precision matters. It is slightly paler in colour than 22K, and this is often a deliberate design choice rather than a compromise."
+          ]
+        },
+        {
+          "heading": "14K Gold — Durable and Accessible",
+          "paragraphs": [
+            "14K gold (585 fineness) contains 58.5% pure gold. It is the hardest of the four common purities, resists scratching well, and is used for lightweight everyday pieces and designs that must survive heavy wear.",
+            "14K is more common in Western markets than in traditional Indian jewellery, but it is used in India for certain modern and export-style pieces. Its lower gold content also makes it more affordable per gram."
+          ]
+        },
+        {
+          "heading": "How to Check Gold Purity Before Buying",
+          "paragraphs": [
+            "Check the hallmark: on hallmarked jewellery, look for the BIS mark, the purity grade (916, 750 etc.) and the HUID number. Our hallmark guide explains each mark in detail.",
+            "Read the invoice: a trustworthy invoice states the purity (22K/916 etc.), the net weight of gold, the rate applied and the making charge. If any of these are missing, ask.",
+            "Buy from a jeweller who weighs in front of you and separates stone weight from net gold weight — you should only pay gold rates for the gold, not for stones.",
+            "Hallmark verification can be done yourself using the BIS Care app by entering or scanning the HUID. No jeweller should discourage you from verifying."
+          ]
+        },
+        {
+          "heading": "Purity and Price: What You Actually Pay For",
+          "paragraphs": [
+            "The metal value of a piece depends on three numbers: the purity-adjusted rate (the day's rate × purity fraction), the net gold weight, and nothing else. Making charges, stones and taxes are added on top — and they should be listed separately.",
+            "Indicative purity-adjusted values are simple arithmetic: 22K value = pure gold price × 22/24, 18K = pure gold price × 18/24, and so on. Any calculator on this website shows this breakdown so you can verify the maths yourself."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is 22K gold better than 18K for Indian jewellery?",
+          "answer": "For traditional Indian designs without stones, 22K is the standard because it is purer while still durable. For diamond or stone-set jewellery, 18K is usually better because its hardness holds settings securely. Neither is 'better' in general — the right choice depends on the design and how the piece will be worn."
+        },
+        {
+          "question": "Does higher karat mean higher quality?",
+          "answer": "Higher karat means higher pure gold content, not necessarily better quality overall. A well-made 18K piece can be superior in craftsmanship to a poorly made 24K piece. Purity and workmanship are two different things — check both."
+        },
+        {
+          "question": "Can I exchange 14K gold in India?",
+          "answer": "Exchange and buyback terms depend on the jeweller's policy for that specific product type and the purity of the piece. Ask for the exact terms for your piece in writing before purchasing. Shri Swami Jewellers shares piece-specific exchange terms at the time of sale — see our Trust Centre."
+        }
+      ],
+      "related": [
+        { "label": "Gold Hallmark Guide", "href": "/jewellery-guide/gold-hallmark-guide" },
+        { "label": "Trust Centre — Transparent Pricing", "href": "/trust-centre#pricing" },
+        { "label": "Frequently Asked Questions", "href": "/faqs" }
+      ]
+    },
+    "gold-hallmark-guide": {
+      "title": "What Is BIS Hallmark? HUID and How to Verify Gold Purity",
+      "metaDescription": "A practical guide to BIS hallmarking in India: what the BIS mark, purity grade, assay centre mark and 6-digit HUID mean, when hallmarking became mandatory, and how to verify your gold jewellery yourself.",
+      "keywords": [
+        "BIS hallmark meaning",
+        "HUID number gold",
+        "how to check gold hallmark",
+        "hallmarking mandatory India",
+        "BIS care app verify"
+      ],
+      "author": "Editorial Team, Shri Swami Jewellers",
+      "reviewedDate": "2026-12-02",
+      "introduction": "A hallmark is your independent proof of gold purity. This guide explains each mark you will find on hallmarked jewellery — including the HUID number — when hallmarking became mandatory in India, and how to verify any piece yourself in a minute using free official tools.",
+      "sections": [
+        {
+          "heading": "What Is BIS Hallmarking?",
+          "paragraphs": [
+            "BIS hallmarking is the system operated by the Bureau of India Standards (BIS) — India's national standards body — for independently certifying the purity of gold jewellery. A hallmark is applied only after the piece is tested at a BIS-recognised assaying and hallmarking centre.",
+            "Think of it as a purity certificate stamped into the metal itself: unlike a paper invoice, the marks stay with the piece for its entire life — through resale, exchange and even remaking, if the metal is not melted."
+          ]
+        },
+        {
+          "heading": "The Marks Inside Your Jewellery",
+          "paragraphs": [
+            "A complete modern hallmark typically contains four elements:"
+          ],
+          "list": [
+            "BIS mark — the Bureau of Indian Standards logo, confirming the piece was hallmarked by a BIS-recognised centre.",
+            "Purity grade — the fineness number: 916 for 22K, 750 for 18K, 999 for 24K, 585 for 14K.",
+            "Assay centre mark — identifies the centre that tested and hallmarked the piece.",
+            "HUID (Hallmark Unique Identification) — a unique 6-digit alphanumeric code assigned to that individual piece."
+          ]
+        },
+        {
+          "heading": "What Is HUID?",
+          "paragraphs": [
+            "HUID stands for Hallmark Unique Identification. It is a unique 6-digit code given to each individual jewellery piece at the time of hallmarking, linking that specific piece to the assaying centre that certified it.",
+            "Before HUID, hallmarks could identify purity but not trace an individual piece. HUID closes that gap: each piece becomes individually traceable, which makes duplicate or fake hallmarking significantly harder.",
+            "HUID was introduced by BIS in a phased manner from 2021, and hallmarking of gold jewellery became mandatory across India from April 2023, subject to the exemptions BIS defines (such as very small-weight items)."
+          ]
+        },
+        {
+          "heading": "How to Verify a Hallmark Yourself",
+          "paragraphs": [
+            "Verification takes about a minute and does not require visiting the jeweller again:"
+          ],
+          "list": [
+            "Locate the HUID code stamped on the piece (often inside a ring band, on the clasp of a chain, or on the back of a pendant).",
+            "Download the official BIS Care app (available for Android and iOS) or visit BIS's verification facility.",
+            "Enter or scan the HUID. The app returns the purity, the assaying centre and the hallmarking details for that code.",
+            "Compare the returned purity grade with what the jeweller invoiced (for example: invoice says 22K, hallmark says 916)."
+          ]
+        },
+        {
+          "heading": "What Hallmarking Does and Does Not Guarantee",
+          "paragraphs": [
+            "A hallmark certifies the purity of the metal at the time of hallmarking. It does not certify the design, the stone quality, the making charge fairness, or the resale value of the piece.",
+            "Equally, a hallmark does not replace your invoice. Keep the invoice — it records weight, rate, making charges and tax, which are needed for exchange, insurance or dispute resolution.",
+            "Hallmarking is about metal purity. For stones, ask for the jeweller's own certification or a laboratory report where applicable."
+          ]
+        },
+        {
+          "heading": "Red Flags to Watch For",
+          "paragraphs": [
+            "Missing or blurred marks: genuine hallmarks are crisp and stamped into the metal. Heavily worn or suspiciously shallow marks warrant verification.",
+            "HUID that does not verify: if the BIS Care app cannot find the code, treat the piece as unverified and ask questions before buying.",
+            "Mismatch between invoice and hallmark: the invoice must state the same purity grade the hallmark shows.",
+            "Pressure to skip verification: no legitimate jeweller should object to you checking the HUID before payment."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is BIS hallmarking mandatory for all gold jewellery in India?",
+          "answer": "Hallmarking of gold jewellery and gold artefacts became mandatory across India from April 2023, with exemptions defined by BIS (for example, certain very small-weight items). When in doubt about a specific piece, verify its HUID using the official BIS Care app."
+        },
+        {
+          "question": "Can I verify a hallmark without an app?",
+          "answer": "Yes — BIS provides verification through the BIS Care app and related official channels. You can also ask the jeweller to demonstrate verification in front of you before purchase, and cross-check the purity grade against your invoice."
+        },
+        {
+          "question": "Does a hallmark mean I will get the full gold value on buyback?",
+          "answer": "No. A hallmark certifies purity, but buyback or exchange value also depends on the jeweller's policy for that product type, the condition of the piece, making charge deductions if applicable, and the rate on the day. Always ask for the exact terms for your piece before buying — see our Trust Centre for how we handle this."
+        }
+      ],
+      "related": [
+        { "label": "Gold Purity Guide", "href": "/jewellery-guide/gold-purity-guide" },
+        { "label": "Trust Centre — Purity & Hallmark Awareness", "href": "/trust-centre#purity-hallmark" },
+        { "label": "Frequently Asked Questions", "href": "/faqs" }
+      ]
+    },
+    "diamond-guide": {
+      "title": "Diamond 4Cs, Certification and Buying Guide",
+      "metaDescription": "Learn the diamond 4Cs — carat, colour, clarity and cut — understand natural vs lab-grown diamonds, why certification matters, and how to choose and care for diamond jewellery.",
+      "keywords": [
+        "diamond 4Cs explained",
+        "natural vs lab grown diamond",
+        "diamond certification GIA IGI",
+        "how to choose diamond jewellery",
+        "diamond care tips"
+      ],
+      "author": "Editorial Team, Shri Swami Jewellers",
+      "reviewedDate": "2026-12-02",
+      "introduction": "Diamond pricing can seem opaque, but the industry's shared language — the 4Cs — makes it understandable. This guide explains carat, colour, clarity and cut, the difference between natural and lab-grown diamonds, why certification matters, and how to choose a piece you will be happy with for years.",
+      "sections": [
+        {
+          "heading": "The 4Cs: The Universal Diamond Language",
+          "paragraphs": [
+            "The 4Cs — Carat, Colour, Clarity and Cut — were established by the Gemological Institute of America (GIA) as a standardised way to describe diamond quality. Every serious laboratory report uses this system, which lets you compare two diamonds objectively instead of relying on a jeweller's adjectives."
+          ]
+        },
+        {
+          "heading": "Carat — Weight, Not Size",
+          "paragraphs": [
+            "Carat measures weight (1 carat = 0.2 grams), not visual size. Two diamonds of the same carat weight can look different in size if their cut proportions differ — a deeper cut hides weight at the bottom, a shallower cut spreads it across the top.",
+            "Carat has the most obvious effect on price because large, gem-quality rough stones are genuinely rarer. But a smaller diamond with an excellent cut can outshine a larger one with a poor cut — cut quality affects sparkle more than any other factor."
+          ]
+        },
+        {
+          "heading": "Colour — From D to Z",
+          "paragraphs": [
+            "The colour grade runs from D (completely colourless) to Z (noticeable yellow or brown tint). Grades D to F are called colourless; G to J are near-colourless and represent popular value points because the faint warmth is hard to see once the stone is set in yellow or rose gold.",
+            "In yellow gold settings, a slightly lower colour grade often looks perfectly white — the metal's colour masks the faint tint. In white gold or platinum, higher colour grades show their advantage."
+          ]
+        },
+        {
+          "heading": "Clarity — Inclusions and Blemishes",
+          "paragraphs": [
+            "Clarity grades the internal characteristics (inclusions) and surface features (blemishes) of a diamond, from Flawless (FL) down through IF, VVS, VS, SI and I (included).",
+            "Most inclusions are microscopic and invisible to the naked eye. VS and SI grades — described as 'eye-clean' when no inclusion is visible without magnification — are the practical sweet spot for most buyers: you are paying for sparkle, not for a microscope to find flaws."
+          ]
+        },
+        {
+          "heading": "Cut — The Factor That Creates Sparkle",
+          "paragraphs": [
+            "Cut is the only C created by human hands, and it matters most for how a diamond actually looks. It describes how well a diamond's facets interact with light: brilliance (white light return), fire (coloured flashes) and scintillation (sparkle as it moves).",
+            "Cut grades typically run from Excellent to Poor. A diamond with good colour and clarity but a poor cut will look dull; a diamond with an excellent cut will come alive even at modest colour and clarity grades. Prioritise cut when choosing between stones."
+          ]
+        },
+        {
+          "heading": "Natural vs Lab-Grown Diamonds",
+          "paragraphs": [
+            "Lab-grown diamonds are chemically, physically and optically the same as mined diamonds — they are genuine diamond crystal, created in a laboratory instead of extracted from the earth. The difference is origin, and typically price: lab-grown stones generally cost significantly less per carat than comparable natural stones.",
+            "Because they are visually identical, distinguishing natural from lab-grown requires specialised equipment — which is why certification from a recognised laboratory is essential. A certificate states the diamond's origin explicitly.",
+            "Neither type is inherently 'better'. Natural diamonds retain rarity-based value and tradition; lab-grown diamonds offer larger sizes and higher specs for the same budget. The right choice depends on what matters to you — decide knowingly, and make sure the paperwork says what you are buying."
+          ]
+        },
+        {
+          "heading": "Why Certification Matters",
+          "paragraphs": [
+            "An independent laboratory report from a recognised gemmological institute (such as GIA, IGI, SGL or HRD) documents the 4Cs and the diamond's origin (natural or lab-grown) for a specific stone — identified by its inscription or report number.",
+            "For significant purchases, buy diamonds that come with a reputable certificate rather than a jeweller's in-house grading. The report is your protection: it is independent of the seller and travels with the stone.",
+            "Check that the report number matches the laser inscription on the diamond's girdle where one is present, and verify the report on the laboratory's own website."
+          ]
+        },
+        {
+          "heading": "How to Choose Diamond Jewellery",
+          "paragraphs": [
+            "Decide the setting first: the metal (18K white gold, yellow gold, platinum) frames the stone and affects how its colour reads.",
+            "Set a total budget including making charges and tax — not just the stone price.",
+            "Prioritise: cut for sparkle, eye-clean clarity for value, carat for presence, colour to match the metal.",
+            "For bridal and investment pieces, insist on certification. For small accent stones, ask what grading applies.",
+            "Always see the piece in daylight or under the jeweller's display lighting, and view it from multiple angles before deciding."
+          ]
+        },
+        {
+          "heading": "Caring for Diamond Jewellery",
+          "paragraphs": [
+            "Diamonds are the hardest natural material, but that does not make them indestructible — a hard knock can chip a stone at its edge, and prongs can loosen over time.",
+            "Clean monthly with warm water, mild dish soap and a soft brush; avoid ultrasonic cleaners for pieces with fragile settings or treated stones.",
+            "Store diamond pieces separately from other jewellery — a diamond can scratch gold, other gems and even other diamonds.",
+            "Have settings inspected annually: a loose prong is the most common cause of lost stones."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Which C matters most when buying a diamond?",
+          "answer": "Cut matters most for how the diamond actually looks, because it determines sparkle. After cut, aim for eye-clean clarity (VS or SI) and a colour grade that suits your metal choice. Carat last — it affects size and price, but not beauty as much as cut does."
+        },
+        {
+          "question": "Are lab-grown diamonds real diamonds?",
+          "answer": "Yes. Lab-grown diamonds have the same chemical composition, crystal structure and optical properties as mined diamonds; specialised equipment is needed to tell them apart. They are genuine diamond, created in a laboratory — which is why certification stating the origin is essential when buying."
+        },
+        {
+          "question": "Do I need a certificate for small diamonds?",
+          "answer": "For significant stones and bridal jewellery, a report from a recognised laboratory is strongly recommended. For very small accent stones, individual certification is less common — ask what grading applies and ensure the invoice describes the stones accurately."
+        }
+      ],
+      "related": [
+        { "label": "Gold Purity Guide", "href": "/jewellery-guide/gold-purity-guide" },
+        { "label": "Trust Centre — Product Quality", "href": "/trust-centre#quality" },
+        { "label": "Frequently Asked Questions", "href": "/faqs" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "auditSummary": {
+    "projectType": "Next.js 15.1.11 App Router with React 19, TypeScript, Tailwind CSS",
+    "brand": "Shri Swami Jewellers",
+    "heritage": "Since 1966",
+    "purpose": "Heritage Indian jewellery business (custom design, repair, customization)",
+    "currentFeatures": [
+      "Static content via JSON files in src/data/",
+      "Server components + client components",
+      "API routes only for contact/enquiry forms (Nodemailer/wa.me)",
+      "No price API integration, no dynamic pricing logic",
+      "No database layer - purely static data",
+      "Navigation via navigation.json with topBar, mainNav, footerLinks",
+      "SEO metadata via seo.json per page"
+    ],
+    "gapsIdentified": {
+      "databaseLayer": "No DB exists. New features (metal rate cache, knowledge articles, admin CRUD, enquiries) require DB + migrations + ORM decision.",
+      "envVariables": "Missing: Gold API key (free but needed for some endpoints), Metals.Dev key, email provider config, DB URL, admin secrets.",
+      "taskBreakdown": "Phases exist but no tasks/sprints with deliverables, dependencies, effort estimates.",
+      "testing": "No test framework, error tracking, uptime monitoring, or price staleness cron/alerting defined.",
+      "contentMigration": "Existing static content (services, gallery, trust centre) in JSON - needs plan for migration to DB if/when DB is added.",
+      "phaseDuplication": "Phase 3 has 'Wedding Budget Planner' and 'Jewellery Budget Planner' as separate - scope/merge needs clarification.",
+      "calculationClarity": "Phase 2: ₹/gram, ₹/10g conversions and 'daily change' measurement from source not clearly defined.",
+      "sellerResourcesDelivery": "Phase 4: Downloadable resources (spreadsheets, worksheets) - unclear if static files or DB storage.",
+      "analyticsKeywordMapping": "New pages: no actual keyword research, internal link map, or SEO strategy defined.",
+      "legalContent": "Privacy Policy, Terms & Conditions source content not defined."
+    }
+  },
+  "architectureRecommendations": {
+    "frontend": "Next.js 15 App Router, React 19, TypeScript, Tailwind CSS - reuse existing",
+    "backend": "Next.js API routes (app/api/) - extend existing, no separate backend needed",
+    "database": "Add PostgreSQL (via Vercel Postgres or Supabase) or SQLite for initial phase. ORM: Prisma or Drizzle.",
+    "apiEndpointsSuggested": {
+      "metalRates": "GET /api/metal-rates, GET /api/metal-rates/status, GET /api/metal-rates/history",
+      "calculators": "GET /api/calculators/gold, GET /api/calculators/jewellery, GET /api/calculators/silver",
+      "knowledge": "GET /api/knowledge/articles, GET /api/knowledge/categories",
+      "seller": "GET /api/seller-resources, POST /api/enquiries, POST /api/custom-jewellery-enquiries"
+    },
+    "seo": "Extend seo.json with new pages; generate XML sitemap and robots.txt server-side",
+    "auth": "Session-based admin panel reusing existing conventions; API secrets remain server-side only"
+  },
+  "planStructure": {
+    "phases": {
+      "sprint1": {
+        "name": "Trust & Foundation",
+        "deliverables": [
+          "Website audit (done)",
+          "Navigation improvements (add new sections to navigation.json)",
+          "Trust Centre content update in trust-centre.json",
+          "Heritage content preservation",
+          "Jewellery Guide structure enhancement in jewellery-guide.json"
+        ],
+        "estimatedEffort": "1 week"
+      },
+      "sprint2": {
+        "name": "Live Metal Rates",
+        "deliverables": [
+          "Gold-API.com integration (free endpoint, no key required for basic prices)",
+          "INR conversion logic (1 troy ounce = 31.1034768 grams)",
+          "Metal dashboard component with Gold/Silver/Platinum/Palladium/Copper",
+          "Freshness monitoring: cache 30s, status labels LIVE/DELAYED/STALE/UNAVAILABLE",
+          "Fallback handling: last valid cached response on failure",
+          "Gold purity calculations: 24K/22K/18K/14K with formulas"
+        ],
+        "apiDeps": {
+          "primary": "gold-api.com - /price/XAU/INR endpoint",
+          "secondary": "metals.dev - fallback after testing free-tier quotas"
+        },
+        "estimatedEffort": "2 weeks"
+      },
+      "sprint3": {
+        "name": "Customer Tools",
+        "deliverables": [
+          "Gold Price Calculator (purity + weight + unit: gram/tola + rate)",
+          "Jewellery Price Calculator (purity + gross weight + stone weight + making charge + wastage + GST)",
+          "Gold Purity Converter (24K/22K/18K/14K)",
+          "Wedding Budget Planner (budget + wedding type + category allocations)",
+          "Silver Price Calculator (purity + weight + benchmark)",
+          "All calculators: show calculation breakdown, no double-counting"
+        ],
+        "configurable": "Tax rules configurable; GST rates to verify against Indian rules before production",
+        "estimatedEffort": "2 weeks"
+      },
+      "sprint4": {
+        "name": "SEO & Knowledge",
+        "deliverables": [
+          "Knowledge Centre articles (Gold Edu, Silver Edu, Diamond Edu, Wedding Edu)",
+          "Blog CMS: admin can create/edit articles with images, categories, tags, SEO metadata",
+          "XML sitemap, robots.txt, Open Graph, canonical URLs, breadcrumbs",
+          "Structured data: Article, Product (where applicable), Organization, FAQ",
+          "Target informational keywords for Indian jewellery buyers",
+          "No AI-generated filler content"
+        ],
+        "contentSources": "Original educational content with photographs, references, last reviewed dates",
+        "estimatedEffort": "3 weeks"
+      },
+      "sprint5": {
+        "name": "Seller Platform",
+        "deliverables": [
+          "Seller Knowledge Centre (Business Edu, Digital Business, Seller Resources)",
+          "Downloadable resources: Inventory Spreadsheet, Pricing Worksheet, Photography Checklist, Enquiry Template, Business Launch Checklist",
+          "Optional seller registration + business enquiry functionality",
+          "No fabricated certifications or supplier partnerships"
+        ],
+        "resourceDelivery": "Static JSON/downloadable files accessible via API routes",
+        "estimatedEffort": "2 weeks"
+      },
+      "sprint6": {
+        "name": "Customer Engagement",
+        "deliverables": [
+          "Jewellery Finder (filters: type, occasion, budget, purity, design)",
+          "Product Comparison (up to 3 products: image, name, metal type, purity, weight, price)",
+          "Design Inspiration Gallery (bridal, traditional, daily wear, festive, rings, necklaces, earrings, bangles)",
+          "Custom Jewellery Enquiry (upload reference image + jewellery type + budget + design description + name/contact)",
+          "Validate uploads, protect against malicious files"
+        ],
+        "estimatedEffort": "2 weeks"
+      },
+      "sprint7": {
+        "name": "Final QA",
+        "deliverables": [
+          "Testing: metal rates API success/failure/timeout/fallback, calculator correctness, decimal precision, invalid input handling",
+          "Website: mobile responsiveness, SEO metadata, sitemap, page loading, internal links, form validation, file upload security, admin access control",
+          "Performance audit, SEO audit, mobile audit, security audit",
+          "Production readiness verification"
+        ],
+        "estimatedEffort": "1 week"
+      }
+    },
+    "implementationPriority": [
+      "Sprint 1 - Trust & Foundation",
+      "Sprint 2 - Live Metal Rates",
+      "Sprint 3 - Customer Tools",
+      "Sprint 4 - SEO & Knowledge",
+      "Sprint 5 - Seller Platform",
+      "Sprint 6 - Customer Engagement",
+      "Sprint 7 - Final QA"
+    ],
+    "risksAndLimitations": [
+      "Live international spot rates and Indian benchmark rates must remain separate - never misrepresent indicative rates as retail selling prices",
+      "Never display fabricated reviews, certifications or business policies",
+      "All calculators must show calculation breakdown and assumptions/limitations",
+      "All educational content must be accurate and useful, no AI filler",
+      "All new pages must be mobile-friendly and SEO-ready",
+      "Preserve existing products, images, prices, routes and functioning features",
+      "Do not break existing website or admin panel",
+      "API secrets remain server-side - never expose in frontend JS or public env vars",
+      "Gold-API.com free tier: ~30s update frequency; Metals.Dev free tier may have quotas/limitations from 1 Jan 2027",
+      "Indian benchmark rates (IBJA/MCX): only enable when authentic currently-available source verified",
+      "Price alerts architecture prepared but no paid messaging dependencies in initial phase",
+      "Tax rules configurable but must verify against current Indian GST rules before production"
+    ],
+    "envVariablesRequired": [
+      "GOLD_API_BASE_URL (defaults to https://api.gold-api.com)",
+      "METALS_DEV_KEY (optional, for fallback)",
+      "DATABASE_URL (if adding DB - PostgreSQL recommended)",
+      "ADMIN_SECRET (for admin panel access control)",
+      "EMAIL_PROVIDER (for enquiry forms - already nodemailer configured)",
+      "NEXT_PUBLIC_SITE_URL (for sitemap/og tags)",
+      "GST_RATE_SLAB (configurable, default 3% for gold jewellery as per Indian rules)"
+    ],
+    "apiEndpoints": {
+      "GET /api/metal-rates": "Current metal rates with freshness status, provider metadata, INR conversions",
+      "GET /api/metal-rates/status": "Cache status: LIVE/DELAYED/STALE/UNAVAILABLE with timestamp",
+      "GET /api/metal-rates/history": "Historical rate data (if available from provider)",
+      "GET /api/calculators/gold": "Gold price calculator: inputs {purity, weight, unit, rate} -> output {pureValue, purityAdjusted, breakdown}",
+      "GET /api/calculators/jewellery": "Jewellery price calculator: inputs {purity, grossWeight, stoneWeight, netGoldWeight, rate, makingChargeType, makingCharge, wastage, stoneValue, gstPercent} -> output {goldValue, making, wastage, stones, taxes, total}",
+      "GET /api/calculators/silver": "Silver price calculator: inputs {purity, weight, unit, benchmarkRate} -> output {value, breakdown}",
+      "GET /api/knowledge/articles": "Paginated knowledge articles with categories/tags filtering",
+      "GET /api/knowledge/categories": "List of knowledge categories",
+      "GET /api/seller-resources": "List of downloadable seller resources",
+      "POST /api/enquiries": "Contact form submission (existing, reuse)",
+      "POST /api/custom-jewellery-enquiries": "Custom jewellery enquiry form"
+    }
+  }
+}

@@ -1,9 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { saveContactSubmission, getContactSubmissions } from "@/lib/submissions";
 import { sendContactNotification, sendContactConfirmation } from "@/lib/mailer";
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
+import { isAdminAuthorized } from "@/lib/admin-auth";
+
+const RATE_LIMIT = { limit: 10, windowMs: 60_000 }; // 10 submissions per minute per IP
 
 export async function POST(request: NextRequest) {
   try {
+    const rate = checkRateLimit(`contact:${clientIp(request.headers)}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
+    if (!rate.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Too many requests. Please wait ${rate.retryAfterSeconds} seconds before trying again.`,
+        },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+      );
+    }
+
     const body = await request.json();
     const { name, email, phone, service, message } = body;
 
@@ -104,7 +119,10 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!isAdminAuthorized(request)) {
+    return NextResponse.json({ success: false, error: "Not found." }, { status: 404 });
+  }
   try {
     const submissions = await getContactSubmissions();
     return NextResponse.json({

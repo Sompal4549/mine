@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#FFF8ED]">
-      <div className="max-w-md w-full bg-[#FAF5ED] rounded-3xl border-2 border-[#C18A32]/40 shadow-xl p-8 text-center space-y-6">
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#ffffff]">
+      <div className="max-w-md w-full bg-[#fafaf9] rounded-3xl border-2 border-[#C18A32]/40 shadow-xl p-8 text-center space-y-6">
         <div className="flex justify-center">
           <LotusLogo />
         </div>
@@ -35,14 +35,14 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#650D1B] text-[#FFF8ED] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#4A101B] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#650D1B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#4A101B] transition-colors"
           >
             <HomeIcon className="w-4 h-4" />
             <span>Return Home</span>
           </Link>
           <Link
             href="/services"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FAF5ED] border border-[#C18A32] text-[#650D1B] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#F5EBDD] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#fafaf9] border border-[#C18A32] text-[#650D1B] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#f4f4f5] transition-colors"
           >
             <span>Our Services</span>
           </Link>

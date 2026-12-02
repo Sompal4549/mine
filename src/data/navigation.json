@@ -9,7 +9,11 @@
       "href": "/"
     },
     {
-      "label": "About Us",
+      "label": "Collections",
+      "href": "/collections"
+    },
+    {
+      "label": "About",
       "href": "/about"
     },
     {
@@ -44,6 +48,42 @@
       ]
     },
     {
+      "label": "Learn",
+      "href": "/jewellery-guide",
+      "children": [
+        {
+          "label": "Jewellery Guide",
+          "href": "/jewellery-guide",
+          "description": "Gold, silver and diamond knowledge centre"
+        },
+        {
+          "label": "Gold Purity Guide",
+          "href": "/jewellery-guide/gold-purity-guide",
+          "description": "24K, 22K, 18K and 14K explained"
+        },
+        {
+          "label": "Gold Hallmark Guide",
+          "href": "/jewellery-guide/gold-hallmark-guide",
+          "description": "BIS marks, HUID and how to verify"
+        },
+        {
+          "label": "Diamond Guide",
+          "href": "/jewellery-guide/diamond-guide",
+          "description": "The 4Cs, certification and care"
+        },
+        {
+          "label": "Live Metal Rates",
+          "href": "/live-metal-rates",
+          "description": "Real-time gold, silver, platinum prices in INR"
+        },
+        {
+          "label": "Trust Centre",
+          "href": "/trust-centre",
+          "description": "Our heritage, policies and transparency"
+        }
+      ]
+    },
+    {
       "label": "Gallery",
       "href": "/gallery"
     },
@@ -64,6 +104,11 @@
       { "label": "Curated Collections", "href": "/collections" },
       { "label": "Images & Videos Gallery", "href": "/gallery" },
       { "label": "Customer Testimonials", "href": "/testimonials" },
+      { "label": "Jewellery Guide", "href": "/jewellery-guide" },
+      { "label": "Gold Purity Guide", "href": "/jewellery-guide/gold-purity-guide" },
+      { "label": "Gold Hallmark Guide", "href": "/jewellery-guide/gold-hallmark-guide" },
+      { "label": "Diamond Guide", "href": "/jewellery-guide/diamond-guide" },
+      { "label": "Trust Centre", "href": "/trust-centre" },
       { "label": "Jewellery Care Guide", "href": "/jewellery-care" },
       { "label": "Frequently Asked Questions", "href": "/faqs" },
       { "label": "Contact & Visit Store", "href": "/contact" }

@@ -11,7 +11,7 @@ import EnquiryModal from "@/components/common/EnquiryModal";
 
 export default function Header() {
   const pathname = usePathname();
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,7 +27,7 @@ export default function Header() {
   // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-    setServicesOpen(false);
+    setOpenDropdown(null);
   }, [pathname]);
 
   const isActive = (href: string) => {
@@ -37,10 +37,16 @@ export default function Header() {
     return pathname.startsWith(href);
   };
 
+  // A parent nav item is active when its own route or any child route matches.
+  const isParentActive = (item: { href: string; children?: { href: string }[] }) => {
+    if (isActive(item.href)) return true;
+    return item.children?.some((child) => isActive(child.href)) ?? false;
+  };
+
   return (
     <>
       <header
-        className={`sticky top-0 z-40 bg-[#FFF9F0]/95 backdrop-blur-md transition-all duration-300 border-b border-[#E7D6C1] ${
+        className={`sticky top-0 z-40 bg-[#ffffff]/95 backdrop-blur-md transition-all duration-300 border-b border-[#e7e5e4] ${
           isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3.5"
         }`}
       >
@@ -52,18 +58,19 @@ export default function Header() {
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navData.mainNav.map((item) => {
               if (item.children) {
-                const isServicesActive = pathname.startsWith("/services");
+                const parentActive = isParentActive(item);
+                const isOpen = openDropdown === item.label;
                 return (
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setServicesOpen(true)}
-                    onMouseLeave={() => setServicesOpen(false)}
+                    onMouseEnter={() => setOpenDropdown(item.label)}
+                    onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <Link
                       href={item.href}
                       className={`inline-flex items-center gap-1 text-[14px] font-medium transition-colors py-0.5 ${
-                        isServicesActive
+                        parentActive
                           ? "text-[#650D1B] font-bold border-b-2 border-[#650D1B]"
                           : "text-[#241B19] hover:text-[#650D1B]"
                       }`}
@@ -71,29 +78,29 @@ export default function Header() {
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          servicesOpen ? "rotate-180 text-[#650D1B]" : "text-[#65564E]"
+                          isOpen ? "rotate-180 text-[#650D1B]" : "text-[#65564E]"
                         }`}
                       />
                     </Link>
 
-                    {/* Services Dropdown Menu */}
-                    {servicesOpen && (
-                      <div className="absolute top-full left-0 mt-2 w-72 bg-[#FFF9F0] border border-[#C18A32]/40 rounded-xl shadow-xl p-2 z-50">
+                    {/* Dropdown Menu */}
+                    {isOpen && (
+                      <div className="absolute top-full left-0 mt-2 w-72 bg-[#ffffff] border border-[#C18A32]/40 rounded-xl shadow-xl p-2 z-50">
                         <div className="py-1">
                           {item.children.map((child) => (
                             <Link
                               key={child.href}
                               href={child.href}
                               className={`block px-3 py-2 rounded-lg transition-colors group ${
-                                pathname === child.href
-                                  ? "bg-[#650D1B] text-[#FFF9F0]"
-                                  : "hover:bg-[#F5EBDD] text-[#241B19]"
+                                pathname === child.href || pathname === child.href + "/"
+                                  ? "bg-[#650D1B] text-[#ffffff]"
+                                  : "hover:bg-[#f4f4f5] text-[#241B19]"
                               }`}
                             >
                               <div
                                 className={`text-[13px] font-semibold ${
-                                  pathname === child.href
-                                    ? "text-[#FFF9F0]"
+                                  pathname === child.href || pathname === child.href + "/"
+                                    ? "text-[#ffffff]"
                                     : "text-[#650D1B] group-hover:text-[#4A101B]"
                                 }`}
                               >
@@ -102,7 +109,9 @@ export default function Header() {
                               {child.description && (
                                 <p
                                   className={`text-[11px] mt-0.5 line-clamp-1 ${
-                                    pathname === child.href ? "text-[#FFF9F0]/80" : "text-[#65564E]"
+                                    pathname === child.href || pathname === child.href + "/"
+                                      ? "text-[#ffffff]/80"
+                                      : "text-[#65564E]"
                                   }`}
                                 >
                                   {child.description}
@@ -138,7 +147,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3">
             <button
               onClick={() => setEnquiryModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF9F0] text-[13px] font-semibold px-5 py-2 rounded-full shadow-xs hover:shadow transition-all group"
+              className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-[13px] font-semibold px-5 py-2 rounded-full shadow-xs hover:shadow transition-all group"
             >
               <span>{navData.enquireButton.label}</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -149,14 +158,14 @@ export default function Header() {
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={() => setEnquiryModalOpen(true)}
-              className="bg-[#650D1B] text-[#FFF8ED] text-[12px] font-semibold px-3 py-1.5 rounded-full"
+              className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-1.5 rounded-full"
             >
               Enquire
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Menu"
-              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#F5EBDD] transition-colors"
+              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5] transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -174,12 +183,12 @@ export default function Header() {
           />
 
           {/* Drawer content */}
-          <div className="fixed top-0 right-0 bottom-0 w-5/6 max-w-sm bg-[#FFF8ED] shadow-2xl z-50 flex flex-col p-6 overflow-y-auto animate-slideLeft">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E9DAC7]">
+          <div className="fixed top-0 right-0 bottom-0 w-5/6 max-w-sm bg-[#ffffff] shadow-2xl z-50 flex flex-col p-6 overflow-y-auto animate-slideLeft">
+            <div className="flex items-center justify-between pb-4 border-b border-[#e7e5e4]">
               <LotusLogo />
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#650D1B] hover:bg-[#F5EBDD] rounded-full"
+                className="p-2 text-[#650D1B] hover:bg-[#f4f4f5] rounded-full"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
@@ -191,7 +200,7 @@ export default function Header() {
               {navData.mainNav.map((item) => {
                 if (item.children) {
                   return (
-                    <div key={item.label} className="border-b border-[#E9DAC7]/60 pb-2">
+                    <div key={item.label} className="border-b border-[#e7e5e4]/60 pb-2">
                       <div className="text-[14px] font-bold text-[#650D1B] px-3 py-2 uppercase tracking-wider">
                         {item.label}
                       </div>
@@ -203,7 +212,7 @@ export default function Header() {
                             className={`block px-3 py-2 rounded-md text-[14px] font-medium transition-colors ${
                               pathname === child.href
                                 ? "bg-[#650D1B] text-white"
-                                : "text-[#241B19] hover:bg-[#F5EBDD]"
+                                : "text-[#241B19] hover:bg-[#f4f4f5]"
                             }`}
                           >
                             {child.label}
@@ -221,8 +230,8 @@ export default function Header() {
                     href={item.href}
                     className={`block px-3 py-2.5 rounded-lg text-[15px] font-medium transition-colors ${
                       active
-                        ? "bg-[#650D1B] text-[#FFF8ED] font-semibold"
-                        : "text-[#241B19] hover:bg-[#F5EBDD]"
+                        ? "bg-[#650D1B] text-[#ffffff] font-semibold"
+                        : "text-[#241B19] hover:bg-[#f4f4f5]"
                     }`}
                   >
                     {item.label}
@@ -231,12 +240,6 @@ export default function Header() {
               })}
 
               <div className="pt-4 space-y-2">
-                <Link
-                  href="/collections"
-                  className="block px-3 py-2 text-[14px] font-medium text-[#65564E] hover:text-[#650D1B]"
-                >
-                  Curated Collections
-                </Link>
                 <Link
                   href="/jewellery-care"
                   className="block px-3 py-2 text-[14px] font-medium text-[#65564E] hover:text-[#650D1B]"
@@ -253,13 +256,13 @@ export default function Header() {
             </div>
 
             {/* Mobile Footer Actions */}
-            <div className="pt-4 border-t border-[#E9DAC7] space-y-3">
+            <div className="pt-4 border-t border-[#e7e5e4] space-y-3">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setEnquiryModalOpen(true);
                 }}
-                className="w-full bg-[#650D1B] text-[#FFF8ED] py-3 rounded-full font-semibold text-center text-sm shadow hover:bg-[#4A101B]"
+                className="w-full bg-[#650D1B] text-[#ffffff] py-3 rounded-full font-semibold text-center text-sm shadow hover:bg-[#4A101B]"
               >
                 Enquire Now
               </button>
@@ -267,7 +270,7 @@ export default function Header() {
               <div className="grid grid-cols-2 gap-2 text-center text-xs">
                 <a
                   href={`tel:${siteData.phone}`}
-                  className="flex items-center justify-center gap-1.5 py-2.5 bg-[#F5EBDD] rounded-lg text-[#650D1B] font-semibold"
+                  className="flex items-center justify-center gap-1.5 py-2.5 bg-[#f4f4f5] rounded-lg text-[#650D1B] font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Us</span>
