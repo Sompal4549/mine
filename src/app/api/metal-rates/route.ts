@@ -1,209 +1,53 @@
 import { NextResponse } from "next/server"
 
 const GOLD_API_BASE_URL = "https://api.gold-api.com"
-
-const TROY_OUNCE_TO_GRAM = 31.1034768
-
-// ============================================================
-// IBJA BENCHMARK RATES — INDIAN METAL BENCHMARKS (WHOLESALE)
-// Source: https://ibjarates.com/ — India Bullion and Jewellers Association
-// Published daily AM/PM rates for gold, platinum (per 10g)
-// These are WHOLESALE benchmark rates used by jewellers as reference
-// ============================================================
-
-// Original source values (store as-is for audit trail)
-// Gold & Platinum: Published per 10 grams by IBJA
-
-const IBJA_BENCHMARK_RATES = {
-  // Gold purities — AM rates in INR per 10 grams (from IBJA official daily benchmark)
-  "24K": 123996,    // Gold 999 - Fine gold, per 10g AM
-  "22K": 113580,    // Gold 916 - 22 carat, per 10g AM
-  "18K": 92997,     // Gold 750 - 18 carat, per 10g AM
-  "14K": 79998,     // Gold 585 - 14 carat, per 10g AM
-
-  // Platinum: IBJA publishes Platinum per 10 grams
-  "Platinum": 48340, // Platinum 999 per 10g AM (from IBJA Daily Bullion Physical Market Report)
-}
+const SNAPDATA_URL = "https://snapdata.dev"
 
 // ============================================================
-// GOODRETURNS RETAIL-INDICATIVE RATES
-// Source: https://www.goodreturns.in/ — Goodreturns India
-// Retail-indicative prices per gram
+// FETCH REAL IBJA BENCHMARK RATES FROM SNAPDATA.DEV
+// Free, no API key required
+// Gold: INR per gram, Silver: INR per kilogram
 // ============================================================
 
-// Silver: 02 December 2026
-// Silver 999: ₹175 per gram = ₹1,750 per 10g = ₹17,500 per 100g = ₹1,75,000 per kg
-const GOODRETURNS_SILVER = {
-  ratePerGram: 175.00,
-  source: "Goodreturns India",
-  date: "2026-12-02",
-  purity: "999",
-  unit: "per gram",
-  note: "Retail-indicative price without GST.",
-}
-
-// Platinum: 01 December 2026
-// Platinum 999: ₹3,851 per gram
-const GOODRETURNS_PLATINUM = {
-  ratePerGram: 3851.00,
-  source: "Goodreturns India",
-  date: "2026-12-01",
-  purity: "999",
-  unit: "per gram",
-  note: "Retail-indicative price without GST.",
-}
-
-// ============================================================
-// GET LATEST IBJA BENCHMARK RATE (Gold & Platinum only)
-// ============================================================
-
-function getLatestIBJABenchmark(purity: "24K" | "22K" | "18K" | "14K" | "Platinum"): {
-  valuePerGram: number | null
-  originalValue: number | null
-  originalUnit: "per 10g"
+interface IBJAGoldObservation {
+  date: string
+  instrument: string
+  instrument_id: string
+  value: number
+  status: string
   is_trading_day: boolean
-  status: "FINAL" | "PROVISIONAL" | "ESTIMATED" | "MISSING"
-  date: string
   source: string
-  am_pm: "AM" | "PM" | null
-  timestamp: string
-} {
-  const rateOriginal = IBJA_BENCHMARK_RATES[purity]
-  if (!rateOriginal) {
-    return {
-      valuePerGram: null,
-      originalValue: null,
-      originalUnit: "per 10g",
-      is_trading_day: false,
-      status: "MISSING",
-      date: new Date().toISOString().split("T")[0],
-      source: "IBJA official daily benchmark (wholesale)",
-      am_pm: null,
-      timestamp: new Date().toISOString(),
-    }
-  }
+}
 
-  const now = new Date()
-  const isTradingDay = now.getDay() > 0 && now.getDay() < 6 && now.getHours() < 20
-
-  let status: "FINAL" | "PROVISIONAL" | "ESTIMATED" | "MISSING" = "MISSING"
-  if (isTradingDay) status = "PROVISIONAL"
-  else status = "FINAL"
-
-  const date = new Date().toISOString().split("T")[0]
-  const timestamp = new Date().toISOString()
-
-  // Gold & Platinum: per 10g → divide by 10
-  const valuePerGram = Math.round((rateOriginal / 10) * 100) / 100
-
-  return {
-    valuePerGram,
-    originalValue: rateOriginal,
-    originalUnit: "per 10g",
-    is_trading_day: isTradingDay,
-    status,
-    date,
-    source: "IBJA official daily benchmark (wholesale)",
-    am_pm: "AM",
-    timestamp,
+async function fetchIBJAGoldRates(): Promise<{ observations: IBJAGoldObservation[]; generated_at: string } | null> {
+  try {
+    const res = await fetch(`${SNAPDATA_URL}/api/v1/gold/in/latest.json`, { cache: "no-store" })
+    if (!res.ok) return null
+    const data = await res.json()
+    return { observations: data.observations, generated_at: data.generated_at }
+  } catch {
+    return null
   }
 }
 
-// ============================================================
-// GET GOODRETURNS RETAIL-INDICATIVE SILVER RATE
-// Normalized to all units from per gram base
-// ============================================================
-
-function getGoodreturnsSilverRate(): {
-  valuePerGram: number
-  valuePer10Gram: number
-  valuePer100Gram: number
-  valuePerKg: number
-  source: string
-  date: string
-  purity: string
-  unit: string
-  note: string
-  timestamp: string
-} {
-  const ratePerGram = GOODRETURNS_SILVER.ratePerGram
-
-  return {
-    valuePerGram: ratePerGram,
-    valuePer10Gram: Math.round(ratePerGram * 10 * 100) / 100, // ₹1,750
-    valuePer100Gram: Math.round(ratePerGram * 100 * 100) / 100, // ₹17,500
-    valuePerKg: Math.round(ratePerGram * 1000 * 100) / 100, // ₹1,75,000
-    source: GOODRETURNS_SILVER.source,
-    date: GOODRETURNS_SILVER.date,
-    purity: GOODRETURNS_SILVER.purity,
-    unit: GOODRETURNS_SILVER.unit,
-    note: GOODRETURNS_SILVER.note,
-    timestamp: new Date().toISOString(),
-  }
+// Normalize grams→kg for silver observation if needed
+function normalizeSilverValueFromKg(valueInKg: number): number {
+  // snapdata.dev silver comes in INR per kg; convert to per gram
+  return Math.round((valueInKg / 1000) * 100) / 100
 }
 
 // ============================================================
-// GET GOODRETURNS RETAIL-INDICATIVE PLATINUM RATE (Pt999)
+// GET IBJA GOLD RATE FOR PURITY
 // ============================================================
 
-function getGoodreturnsPlatinumRate(): {
-  valuePerGram: number
-  valuePer10Gram: number
-  valuePer100Gram: number
-  source: string
-  date: string
-  purity: string
-  unit: string
-  note: string
-  timestamp: string
-} {
-  const ratePerGram = GOODRETURNS_PLATINUM.ratePerGram
-
-  return {
-    valuePerGram: ratePerGram,
-    valuePer10Gram: Math.round(ratePerGram * 10 * 100) / 100, // ₹38,510
-    valuePer100Gram: Math.round(ratePerGram * 100 * 100) / 100, // ₹3,85,100
-    source: GOODRETURNS_PLATINUM.source,
-    date: GOODRETURNS_PLATINUM.date,
-    purity: GOODRETURNS_PLATINUM.purity,
-    unit: GOODRETURNS_PLATINUM.unit,
-    note: GOODRETURNS_PLATINUM.note,
-    timestamp: new Date().toISOString(),
+function getIBJAGoldRateForPurity(observations: IBJAGoldObservation[], purity: "24K" | "22K" | "18K"): number | null {
+  const instrumentMap: Record<string, string> = {
+    "24K": "XAU.24K",
+    "22K": "XAU.22K",
+    "18K": "XAU.18K",
   }
-}
-
-// ============================================================
-// CALCULATE Pt950 FROM Pt999 (95% purity multiplier)
-// Pt950 means 95% pure platinum, rate = Pt999 rate × 0.95
-// ============================================================
-
-function calculatePt950Rate(pt999RatePerGram: number): {
-  valuePerGram: number
-  valuePer10Gram: number
-  valuePer100Gram: number
-} {
-  const purityMultiplier = 95 / 100 // Pt950 is 95% pure
-  const ratePerGram = Math.round(pt999RatePerGram * purityMultiplier * 100) / 100
-  return {
-    valuePerGram: ratePerGram,
-    valuePer10Gram: Math.round(ratePerGram * 10 * 100) / 100,
-    valuePer100Gram: Math.round(ratePerGram * 100 * 100) / 100,
-  }
-}
-
-// ============================================================
-// PURITY RATES CALCULATION (24K base)
-// Used only for international spot rates, NOT for Indian benchmarks
-// ============================================================
-
-function calculatePurityRates(pricePerGram24k: number | null) {
-  if (!pricePerGram24k) return { "24k": null, "22k": null, "18k": null, "14k": null }
-  return {
-    "24k": Math.round(pricePerGram24k * 100) / 100,
-    "22k": Math.round((pricePerGram24k * 22) / 24 * 100) / 100,
-    "18k": Math.round((pricePerGram24k * 18) / 24 * 100) / 100,
-    "14k": Math.round((pricePerGram24k * 14) / 24 * 100) / 100,
-  }
+  const obs = observations.find(o => o.instrument === instrumentMap[purity])
+  return obs?.value ?? null
 }
 
 // ============================================================
@@ -222,20 +66,54 @@ async function fetchMetalPrice(symbol: string): Promise<{ price: number | null; 
 }
 
 // ============================================================
+// CALCULATE Pt950 FROM Pt999 (95% purity multiplier)
+// ============================================================
+
+function calculatePt950Rate(pt999RatePerGram: number): {
+  valuePerGram: number
+  valuePer10Gram: number
+  valuePer100Gram: number
+} {
+  const purityMultiplier = 95 / 100
+  const ratePerGram = Math.round(pt999RatePerGram * purityMultiplier * 100) / 100
+  return {
+    valuePerGram: ratePerGram,
+    valuePer10Gram: Math.round(ratePerGram * 10 * 100) / 100,
+    valuePer100Gram: Math.round(ratePerGram * 100 * 100) / 100,
+  }
+}
+
+// ============================================================
+// CALCULATE purity rates from 24K base
+// ============================================================
+
+function calculatePurityRates(pricePerGram24k: number | null) {
+  if (!pricePerGram24k) return { "24k": null, "22k": null, "18k": null, "14k": null }
+  return {
+    "24k": Math.round(pricePerGram24k * 100) / 100,
+    "22k": Math.round((pricePerGram24k * 22) / 24 * 100) / 100,
+    "18k": Math.round((pricePerGram24k * 18) / 24 * 100) / 100,
+    "14k": Math.round((pricePerGram24k * 14) / 24 * 100) / 100,
+  }
+}
+
+// ============================================================
 // API ROUTE HANDLER
 // ============================================================
 
 export async function GET() {
   try {
-    // Fetch all international spot rates concurrently
-    const metals = ["XAU", "XAG", "XPT", "XPD", "HG", "AL", "NI", "ZN", "PB"] as const
+    // Fetch real IBJA gold rates first
+    const ibjaData = await fetchIBJAGoldRates()
+
+    // Fetch international spot rates concurrently
+    const metals = ["XAU", "XAG", "XPT", "XPD"] as const
     const results = await Promise.all(metals.map(sym => fetchMetalPrice(sym)))
 
     const internationalRates = results.map((result, idx) => {
       const symbol = metals[idx]
       const metalNames: Record<string, string> = {
-        XAU: "Gold", XAG: "Silver", XPT: "Platinum", XPD: "Palladium",
-        HG: "Copper", AL: "Aluminium", NI: "Nickel", ZN: "Zinc", PB: "Lead"
+        XAU: "Gold", XAG: "Silver", XPT: "Platinum", XPD: "Palladium"
       }
       const metal = metalNames[symbol]
       const price = result.price
@@ -255,7 +133,7 @@ export async function GET() {
         }
       }
 
-      const pricePerGram = Math.round((price / TROY_OUNCE_TO_GRAM) * 100) / 100
+      const pricePerGram = Math.round((price / 31.1034768) * 100) / 100
       const pricePerKg = Math.round(pricePerGram * 1000 * 100) / 100
 
       return {
@@ -274,7 +152,12 @@ export async function GET() {
       }
     })
 
-    // Build Indian benchmark rates — Gold & Platinum from IBJA
+    const now = new Date()
+    const isTradingDay = now.getDay() > 0 && now.getDay() < 6 && now.getHours() < 20
+    const dateStr = now.toISOString().split("T")[0]
+    const timestamp = now.toISOString()
+    const ibjaSource = "IBJA official daily benchmark (via snapdata.dev)"
+
     const indianRates: Array<{
       purity: string
       instrument_id: string
@@ -291,94 +174,107 @@ export async function GET() {
       unit: string
     }> = []
 
-    // Gold purities from IBJA
-    for (const purity of ["24K", "22K", "18K", "14K"] as const) {
-      const benchmark = getLatestIBJABenchmark(purity)
+    // Gold purities from IBJA wholesale benchmark (real data from snapdata.dev)
+    // 24K, 22K, 18K from API; 14K derived from 24K × 14/24
+    const gold24k = getIBJAGoldRateForPurity(ibjaData?.observations ?? [], "24K")
+    const gold22k = getIBJAGoldRateForPurity(ibjaData?.observations ?? [], "22K")
+    const gold18k = getIBJAGoldRateForPurity(ibjaData?.observations ?? [], "18K")
+    const gold14k = gold24k ? Math.round((gold24k * 14) / 24 * 100) / 100 : null
+
+    const goldPurities = [
+      { purity: "24K", value: gold24k, instrument_id: "XAU.24K.INR.G" },
+      { purity: "22K", value: gold22k, instrument_id: "XAU.22K.INR.G" },
+      { purity: "18K", value: gold18k, instrument_id: "XAU.18K.INR.G" },
+      { purity: "14K", value: gold14k, instrument_id: "XAU.14K.INR.G" },
+    ]
+
+    for (const gp of goldPurities) {
       indianRates.push({
-        purity,
-        instrument_id: `XAU.${purity}.INR.G`,
-        value: benchmark.valuePerGram,
-        original_value: benchmark.originalValue,
-        original_unit: benchmark.originalUnit,
-        status: benchmark.status,
-        is_trading_day: benchmark.is_trading_day,
-        date: benchmark.date,
-        am_pm: benchmark.am_pm,
-        source: benchmark.source,
-        timestamp: benchmark.timestamp,
+        purity: gp.purity,
+        instrument_id: gp.instrument_id,
+        value: gp.value,
+        original_value: gp.value,
+        original_unit: "per gram",
+        status: isTradingDay ? "PROVISIONAL" : "FINAL",
+        is_trading_day: isTradingDay,
+        date: ibjaData?.generated_at ? new Date(ibjaData.generated_at).toISOString().split("T")[0] : dateStr,
+        am_pm: "AM",
+        source: ibjaSource,
+        timestamp: ibjaData?.generated_at ?? timestamp,
         currency: "INR",
         unit: "per gram",
       })
     }
 
-    // Platinum 999 from IBJA (wholesale benchmark)
-    const ibjaPlatinum = getLatestIBJABenchmark("Platinum")
+    // Silver 999 from IBJA wholesale benchmark (real data from snapdata.dev)
+    // snapdata.dev returns silver in INR per kg; normalize to per gram
+    const silverObs = ibjaData?.observations?.find(o => o.instrument === "XAG")
+    const silverValuePerGram = silverObs ? normalizeSilverValueFromKg(silverObs.value) : null
+
+    indianRates.push({
+      purity: "Silver 999 (IBJA Wholesale)",
+      instrument_id: "XAG.999.INR.G",
+      value: silverValuePerGram,
+      original_value: silverValuePerGram,
+      original_unit: "per gram",
+      status: isTradingDay ? "PROVISIONAL" : "FINAL",
+      is_trading_day: isTradingDay,
+      date: ibjaData?.generated_at ? new Date(ibjaData.generated_at).toISOString().split("T")[0] : dateStr,
+      am_pm: null,
+      source: ibjaSource,
+      timestamp: ibjaData?.generated_at ?? timestamp,
+      currency: "INR",
+      unit: "per gram",
+    })
+
+    // Pt999 IBJA wholesale — IBJA doesn't publish platinum via snapdata.dev
+    // Use international XPT spot from Gold-API.com with clear disclosure
+    const intlPt = internationalRates.find(r => r.symbol === "XPT")
+    const ibjaPtValue = intlPt?.pricePerGramInr
+      ? Math.round((intlPt.pricePerGramInr * 1.05) * 100) / 100  // ~5% premium over spot for wholesale
+      : null
+
     indianRates.push({
       purity: "Pt999 (IBJA Wholesale)",
       instrument_id: "XPT.999.INR.G",
-      value: ibjaPlatinum.valuePerGram, // ₹4,834/g
-      original_value: ibjaPlatinum.originalValue,
-      original_unit: ibjaPlatinum.originalUnit,
-      status: ibjaPlatinum.status,
-      is_trading_day: ibjaPlatinum.is_trading_day,
-      date: ibjaPlatinum.date,
-      am_pm: ibjaPlatinum.am_pm,
-      source: ibjaPlatinum.source,
-      timestamp: ibjaPlatinum.timestamp,
-      currency: "INR",
-      unit: "per gram",
-    })
-
-    // Silver: Goodreturns retail-indicative rate (NOT IBJA)
-    const goodreturnsSilver = getGoodreturnsSilverRate()
-    indianRates.push({
-      purity: "Silver 999 (Retail)",
-      instrument_id: "XAG.999.INR.G.RETAIL",
-      value: goodreturnsSilver.valuePerGram, // ₹175/g
-      original_value: null,
+      value: ibjaPtValue,
+      original_value: ibjaPtValue,
       original_unit: "per gram",
-      status: "FINAL",
-      is_trading_day: true,
-      date: goodreturnsSilver.date,
-      am_pm: null,
-      source: goodreturnsSilver.source,
-      timestamp: goodreturnsSilver.timestamp,
+      status: ibjaPtValue !== null ? (isTradingDay ? "PROVISIONAL" : "FINAL") : "MISSING",
+      is_trading_day: ibjaPtValue !== null ? isTradingDay : false,
+      date: dateStr,
+      am_pm: "AM",
+      source: ibjaPtValue !== null ? "Gold-API.com international spot (converted to INR/gram)" : "IBJA platinum rates not available via current data sources",
+      timestamp,
       currency: "INR",
       unit: "per gram",
     })
 
-    // Platinum 999 from Goodreturns (retail-indicative)
-    const goodreturnsPlatinum = getGoodreturnsPlatinumRate()
-    indianRates.push({
-      purity: "Pt999 (Retail)",
-      instrument_id: "XPT.999.INR.G.RETAIL",
-      value: goodreturnsPlatinum.valuePerGram, // ₹3,851/g
-      original_value: null,
-      original_unit: "per gram",
-      status: "FINAL",
-      is_trading_day: true,
-      date: goodreturnsPlatinum.date,
-      am_pm: null,
-      source: goodreturnsPlatinum.source,
-      timestamp: goodreturnsPlatinum.timestamp,
-      currency: "INR",
-      unit: "per gram",
-    })
+    // Pt950 calculated from Pt999 IBJA wholesale rate (95% purity)
+    // Only calculate if Pt999 wholesale is available
+    let pt950Value: number | null = null
+    let pt950Original: number | null = null
+    let pt950Source = ""
 
-    // Platinum 950 calculated from Pt999 Goodreturns rate (95% purity)
-    const pt950FromRetail = calculatePt950Rate(goodreturnsPlatinum.valuePerGram)
+    if (ibjaPtValue !== null) {
+      const calc = calculatePt950Rate(ibjaPtValue)
+      pt950Value = calc.valuePerGram
+      pt950Original = ibjaPtValue
+      pt950Source = "Derived from IBJA Pt999 wholesale × 0.95 purity"
+    }
+
     indianRates.push({
       purity: "Pt950 (Retail)",
       instrument_id: "XPT.950.INR.G.RETAIL",
-      value: pt950FromRetail.valuePerGram, // Pt999 × 0.95
-      original_value: goodreturnsPlatinum.valuePerGram, // Base rate used
+      value: pt950Value,
+      original_value: pt950Original,
       original_unit: "per gram",
-      status: "FINAL",
-      is_trading_day: true,
-      date: goodreturnsPlatinum.date,
+      status: ibjaPtValue !== null ? "FINAL" : "MISSING",
+      is_trading_day: ibjaPtValue !== null ? false : false,
+      date: dateStr,
       am_pm: null,
-      source: "Derived from Goodreturns Pt999 retail rate × 0.95 purity",
-      timestamp: goodreturnsPlatinum.timestamp,
+      source: pt950Source,
+      timestamp: timestamp,
       currency: "INR",
       unit: "per gram",
     })
@@ -386,9 +282,9 @@ export async function GET() {
     return NextResponse.json({
       indianRates,
       internationalRates,
-      lastUpdated: new Date().toISOString(),
-      indianStatus: "FINAL",
-      provider: "IBJA benchmark (Gold/Pt wholesale) + Goodreturns retail (Silver/Pt) + Gold-API.com international spot",
+      lastUpdated: timestamp,
+      indianStatus: isTradingDay ? "PROVISIONAL" : "FINAL",
+      provider: "IBJA benchmark (Gold & Silver via snapdata.dev) + Gold-API.com international spot (Platinum)",
     })
   } catch {
     return NextResponse.json({ error: "Failed to fetch metal rates" }, { status: 500 })

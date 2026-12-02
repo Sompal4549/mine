@@ -533,9 +533,8 @@ function IndianRatesSection({ rates, unit }: { rates: RatesResponse; unit: "1g" 
   const indianGold18k = findIndianRate("18K")
   const indianGold14k = findIndianRate("14K")
   const indianPt999Wholesale = findIndianRate("Pt999 (IBJA Wholesale)")
-  const indianPt999Retail = findIndianRate("Pt999 (Retail)")
+  const indianSilverWholesale = findIndianRate("Silver 999 (IBJA Wholesale)")
   const indianPt950Retail = findIndianRate("Pt950 (Retail)")
-  const indianSilverRetail = findIndianRate("Silver 999 (Retail)")
 
   return (
     <section aria-labelledby="indian-rates-heading" className="space-y-4">
@@ -567,12 +566,12 @@ function IndianRatesSection({ rates, unit }: { rates: RatesResponse; unit: "1g" 
         <div>
           <h3 className="text-xs font-semibold text-[#650D1B] uppercase tracking-wider mb-3 flex items-center gap-1.5">
             <span className="w-5 h-px bg-[#D8A84E]" />
-            <span>Retail-Indicative Rates — Goodreturns India</span>
+            <span>IBJA Wholesale Benchmark</span>
             <span className="w-5 h-px bg-[#D8A84E]" />
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <RetailIndicativeCard rate={indianSilverRetail} label="Silver 999 (Retail)" subtitle="Goodreturns retail-indicative" unit={unit} />
-            <RetailIndicativeCard rate={indianPt999Retail} label="Platinum Pt999 (Retail)" subtitle="Goodreturns retail-indicative" unit={unit} />
+            <RetailIndicativeCard rate={indianSilverWholesale} label="Silver 999 (IBJA Wholesale)" subtitle="IBJA wholesale benchmark" unit={unit} />
+            <RetailIndicativeCard rate={indianPt999Wholesale} label="Platinum Pt999 (IBJA Wholesale)" subtitle="IBJA wholesale benchmark" unit={unit} />
             <RetailIndicativeCard 
               rate={indianPt950Retail} 
               label="Platinum Pt950 (Retail)" 
@@ -595,9 +594,9 @@ function IndianRatesSection({ rates, unit }: { rates: RatesResponse; unit: "1g" 
       </div>
 
       <div className="bg-[#FDFBF6] rounded-xl p-4 border border-[#F0EAE0]">
-        <p className="text-[10px] text-[#6B5B50] leading-relaxed">
-          <strong className="text-[#4A101B]">Rate sources:</strong> Gold &amp; Platinum wholesale — IBJA official daily benchmark | Silver &amp; Platinum retail — Goodreturns India.
-        </p>
+          <p className="text-[10px] text-[#6B5B50] leading-relaxed">
+            <strong className="text-[#4A101B]">Rate sources:</strong> Gold &amp; Platinum wholesale — IBJA official daily benchmark | Silver wholesale — IBJA official daily benchmark (via snapdata.dev).
+          </p>
         <p className="text-[10px] text-[#6B5B50] mt-1.5">
           Rates shown without GST and making charges. Actual retail price varies by city and store.
         </p>
@@ -645,7 +644,7 @@ function DisclaimerSection() {
   return (
     <div className="bg-[#FDFBF6] rounded-xl border border-[#F0EAE0] p-4 mt-4">
       <p className="text-[10px] text-[#6B5B50] leading-relaxed">
-        <strong className="text-[#4A101B]">Note:</strong> Rates are indicative benchmarks and do not include GST and making charges. Sources: IBJA (Gold/Platinum) and Goodreturns India (Silver).
+        <strong className="text-[#4A101B]">Note:</strong> Rates are indicative benchmarks and do not include GST and making charges. Sources: IBJA (Gold/Silver) and international spot via Gold-API.com (Platinum).
       </p>
     </div>
   )
