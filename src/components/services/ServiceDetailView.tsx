@@ -2,37 +2,34 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
+  Calculator,
   CheckCircle2,
+  ChevronDown,
+  Crown,
+  Diamond,
+  Hammer,
+  Handshake,
+  Infinity as InfinityIcon,
+  MapPin,
   MessageCircle,
-  MessageSquare,
   Pencil,
   ShieldCheck,
-  Diamond,
-  Crown,
-  Infinity as InfinityIcon,
-  Hammer,
-  ChevronDown,
-  Camera,
-  Search,
-  Gift,
-  Handshake,
   Users,
 } from "lucide-react";
 import {
-  RingIcon,
-  BangleIcon,
-  StoneSettingIcon,
-  PolishRefurbishIcon,
   AntiqueJewelleryIcon,
+  BangleIcon,
   HandHoldingGemIcon,
-  TempleShrineIcon,
+  PolishRefurbishIcon,
+  RingIcon,
   ScallopedQualityBadgeIcon,
-  NecklaceBustIcon,
-  CrossedToolsIcon,
+  StoneSettingIcon,
+  TempleShrineIcon,
 } from "@/components/common/CustomIcons";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 import BeforeAfterSlider from "@/components/common/BeforeAfterSlider";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import GalleryLightbox from "@/components/common/GalleryLightbox";
@@ -40,6 +37,9 @@ import GalleryLightbox from "@/components/common/GalleryLightbox";
 interface ServiceDetailViewProps {
   data: any;
 }
+
+const eyebrow = "text-xs font-semibold uppercase tracking-[.2em] text-[#855725]";
+const heading = "font-serif text-4xl lg:text-5xl font-semibold leading-tight text-[#590f1e]";
 
 export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -60,194 +60,184 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
   const getRepairOfferingIcon = (title: string) => {
     const t = title.toLowerCase();
-    if (t.includes("chain")) return <Diamond className="w-5 h-5 text-[#C18A32]" />;
-    if (t.includes("ring")) return <RingIcon className="w-5 h-5 text-[#C18A32]" />;
-    if (t.includes("bangle")) return <BangleIcon className="w-5 h-5 text-[#C18A32]" />;
-    if (t.includes("stone")) return <StoneSettingIcon className="w-5 h-5 text-[#C18A32]" />;
-    if (t.includes("polish")) return <PolishRefurbishIcon className="w-5 h-5 text-[#C18A32]" />;
-    if (t.includes("antique")) return <AntiqueJewelleryIcon className="w-5 h-5 text-[#C18A32]" />;
-    return <Diamond className="w-5 h-5 text-[#C18A32]" />;
-  };
-
-  const getRepairProcessIcon = (idx: number) => {
-    switch (idx) {
-      case 0:
-        return <Camera className="w-5 h-5 text-[#ffffff]" />;
-      case 1:
-        return <Search className="w-5 h-5 text-[#ffffff]" />;
-      case 2:
-        return <CrossedToolsIcon className="w-5 h-5 text-[#ffffff]" />;
-      case 3:
-        return <ShieldCheck className="w-5 h-5 text-[#ffffff]" />;
-      case 4:
-        return <Gift className="w-5 h-5 text-[#ffffff]" />;
-      default:
-        return <Camera className="w-5 h-5 text-[#ffffff]" />;
-    }
-  };
-
-  const getCustomDesignProcessIcon = (idx: number) => {
-    switch (idx) {
-      case 0:
-        return <MessageSquare className="w-5 h-5 text-[#C18A32]" />;
-      case 1:
-        return <Diamond className="w-5 h-5 text-[#C18A32]" />;
-      case 2:
-        return <NecklaceBustIcon className="w-5 h-5 text-[#C18A32]" />;
-      case 3:
-        return <Hammer className="w-5 h-5 text-[#C18A32]" />;
-      case 4:
-        return <Gift className="w-5 h-5 text-[#C18A32]" />;
-      default:
-        return <MessageSquare className="w-5 h-5 text-[#C18A32]" />;
-    }
+    if (t.includes("chain")) return <Diamond className="w-5 h-5 text-[#855725]" />;
+    if (t.includes("ring")) return <RingIcon className="w-5 h-5 text-[#855725]" />;
+    if (t.includes("bangle")) return <BangleIcon className="w-5 h-5 text-[#855725]" />;
+    if (t.includes("stone")) return <StoneSettingIcon className="w-5 h-5 text-[#855725]" />;
+    if (t.includes("polish")) return <PolishRefurbishIcon className="w-5 h-5 text-[#855725]" />;
+    if (t.includes("antique")) return <AntiqueJewelleryIcon className="w-5 h-5 text-[#855725]" />;
+    return <Diamond className="w-5 h-5 text-[#855725]" />;
   };
 
   const getWhyChooseIcon = (title: string, iconKey?: string) => {
     const t = title.toLowerCase();
     if (t.includes("craftsmanship") || t.includes("bespoke") || iconKey === "gem" || iconKey === "diamond") {
-      return <Diamond className="w-5 h-5 text-[#D8A84E]" />;
+      return <Diamond className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />;
     }
     if (t.includes("trusted") || t.includes("transparent gold") || t.includes("density") || iconKey === "shield") {
-      return <ShieldCheck className="w-5 h-5 text-[#D8A84E]" />;
+      return <ShieldCheck className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />;
     }
     if (t.includes("handling") || t.includes("careful")) {
-      return <HandHoldingGemIcon className="w-5 h-5 text-[#D8A84E]" />;
+      return <HandHoldingGemIcon className="w-7 h-7 text-[#986530]" />;
     }
     if (t.includes("pricing") || iconKey === "handshake") {
-      return <Handshake className="w-5 h-5 text-[#D8A84E]" />;
+      return <Handshake className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />;
     }
     if (t.includes("regional") || iconKey === "crown") {
-      return <Crown className="w-5 h-5 text-[#D8A84E]" />;
+      return <Crown className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />;
     }
     if (t.includes("polish") || t.includes("care") || iconKey === "award") {
-      return <PolishRefurbishIcon className="w-5 h-5 text-[#D8A84E]" />;
+      return <PolishRefurbishIcon className="w-7 h-7 text-[#986530]" />;
     }
     if (t.includes("heritage") || iconKey === "users") {
-      return <Users className="w-5 h-5 text-[#D8A84E]" />;
+      return <Users className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />;
     }
-    return <Diamond className="w-5 h-5 text-[#D8A84E]" />;
+    return <Diamond className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />;
   };
 
   return (
-    <div className="w-full text-[#241B19] bg-[#fafaf9]">
-      {/* 1. SERVICE HERO SECTION (FULL WIDTH BANNER) */}
-      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
-        {/* Full-width banner background image */}
-        <div className="absolute inset-0 w-full h-full">
+    <div className="w-full bg-white text-[#544038]">
+      {/* 1. EDITORIAL LUXURY HERO (Matches Home, About, Collections, Services) */}
+      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[32vw] lg:items-center">
+        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
           <Image
             src={data.heroBanner || "/images/banners/hero-craftsmanship.webp"}
             alt={data.title}
             fill
             priority
-            className="object-cover object-right"
+            unoptimized
+            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
           />
-          {/* Soft left gradient for mobile and small screens */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
         </div>
 
-        {/* Content overlaid on the left */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-          <div className="max-w-xl space-y-3 text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-              <span>{data.badge || data.category}</span>
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
-              {data.title}
-            </h1>
-
-            <p className="text-sm sm:text-[15px] text-black leading-relaxed max-w-md">
-              {data.heroSubtitle}
-            </p>
-
-            <OrnamentalDivider className="justify-start my-2" />
+        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-16 lg:text-left">
+          <p className={eyebrow}>{data.badge || data.category} &middot; Since 1966</p>
+          <h1 className="mx-auto mt-4 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[48%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
+            {data.title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
+            {data.heroSubtitle}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
+            <button
+              type="button"
+              onClick={() => setEnquiryOpen(true)}
+              className="inline-flex min-h-12 items-center gap-3 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+            >
+              <span>{data.ctaButtonText || "Start Enquiry"}</span>
+              <ArrowRight size={16} />
+            </button>
+            <a
+              href={`https://wa.me/918595355297?text=${encodeURIComponent(
+                data.bottomCta?.whatsappMessage ||
+                  `Hello Shri Swami Jewellers, I have an enquiry regarding ${data.title}.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+            >
+              <MessageCircle size={16} /> WhatsApp Us
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 2. SPECIFIC SERVICE CONTENT */}
+      {/* 2. UTILITY & TRUST BAR */}
+      <nav
+        aria-label="Service quick links"
+        className="border-b border-[#e9dcc8] bg-[#fbf5ea]"
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
+          {[
+            { icon: ArrowLeft, label: "All Services", href: "/services" },
+            { icon: ShieldCheck, label: "100% BIS Hallmarked", href: "/trust-centre" },
+            { icon: Calculator, label: "Price Calculators", href: "/calculators" },
+            { icon: MapPin, label: "Delhi · Chhapra · Siwan", href: "/contact" },
+          ].map(({ icon: Icon, label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-11 items-center justify-center gap-2 border-[#dfcfb7] text-xs font-semibold text-[#620e21] even:border-l hover:underline md:border-l md:text-sm md:first:border-0"
+            >
+              <Icon size={17} strokeWidth={1.5} />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
-      {/* 2A: CUSTOM JEWELLERY DESIGN SPECIFIC SECTION */}
+      {/* 3. SPECIFIC SERVICE CONTENT */}
       {isCustomDesign && (
-        <section className="w-full py-6 bg-[#fafaf9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left (6 cols): Copy & 4 checks */}
-            <div className="lg:col-span-6 space-y-4 text-left">
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4A101B]">
-                {data.introHeading}
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#65564E] leading-relaxed">
+        <section className="bg-white px-5 py-14 lg:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12 lg:gap-16">
+            <div className="space-y-5 md:col-span-6">
+              <p className={eyebrow}>Bespoke Creation</p>
+              <h2 className={heading}>{data.introHeading}</h2>
+              <p className="text-[15px] leading-7 text-[#58443b]">
                 {data.introDescription[0]}
               </p>
-
-              <div className="space-y-2 pt-1">
+              <ul className="space-y-3 pt-1">
                 {data.features.map((feat: string) => (
-                  <div key={feat} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#241B19]">
-                    <CheckCircle2 className="w-4 h-4 text-[#C18A32] flex-shrink-0" />
+                  <li
+                    key={feat}
+                    className="flex items-start gap-2.5 text-sm font-medium text-[#241B19]"
+                  >
+                    <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#986530]" />
                     <span>{feat}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
-
-              <div className="pt-2">
+              </ul>
+              <div className="pt-3">
                 <button
+                  type="button"
                   onClick={() => setEnquiryOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all active:scale-95 group"
+                  className="inline-flex items-center gap-3 bg-[#590f1e] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
                 >
-                  <Pencil className="w-4 h-4 text-[#D8A84E]" />
+                  <Pencil size={16} />
                   <span>{data.ctaButtonText}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={16} />
                 </button>
               </div>
             </div>
 
-            {/* Right (6 cols): Framed Velvet Necklace Image */}
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#C18A32] shadow-xl p-1 bg-[#4A101B]">
-                <div className="relative w-full h-full rounded-xl overflow-hidden">
-                  <Image
-                    src={data.featureImage}
-                    alt="Custom Necklace on Velvet Bust"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+            <div className="md:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f8f1e6]">
+                <Image
+                  src={data.featureImage || "/images/home/sketch.webp"}
+                  alt="Custom Necklace Design"
+                  fill
+                  unoptimized
+                  className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.08]"
+                />
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 2B: JEWELLERY REPAIR SPECIFIC SECTION (OFFERINGS + BEFORE/AFTER SLIDER) */}
       {isRepair && (
-        <section className="w-full py-6 bg-[#fafaf9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left (6 cols): 6 circular repair offerings */}
-            <div className="lg:col-span-6 space-y-5 text-left">
+        <section className="bg-white px-5 py-14 lg:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12 lg:gap-14">
+            <div className="space-y-6 md:col-span-6">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4A101B]">
-                  {data.introHeading}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#65564E] mt-1.5">
+                <p className={eyebrow}>Precision Restoration</p>
+                <h2 className={`mt-2 ${heading}`}>{data.introHeading}</h2>
+                <p className="mt-3 text-[15px] leading-7 text-[#58443b]">
                   {data.introDescription[0]}
                 </p>
               </div>
 
-              {/* 3x2 Grid of Circular Icon Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {data.repairOfferings.map((item: any) => (
                   <div
                     key={item.title}
-                    className="bg-[#ffffff] p-3 rounded-xl border border-[#D8A84E]/40 shadow-xs text-center space-y-1.5 flex flex-col items-center"
+                    className="flex flex-col items-center space-y-2 border border-[#e9dcc8] bg-[#fbf5ea] p-4 text-center"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#C18A32]">
+                    <div className="flex h-10 w-10 items-center justify-center border border-[#d4b583] bg-white">
                       {getRepairOfferingIcon(item.title)}
                     </div>
-                    <span className="font-serif text-xs font-bold text-[#4A101B] leading-tight block">
+                    <span className="font-serif text-sm font-semibold leading-tight text-[#590f1e]">
                       {item.title}
                     </span>
                   </div>
@@ -256,17 +246,17 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
               <div>
                 <button
+                  type="button"
                   onClick={() => setEnquiryOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all active:scale-95"
+                  className="inline-flex items-center gap-3 bg-[#590f1e] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
                 >
                   <span>{data.ctaButtonText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight size={16} />
                 </button>
               </div>
             </div>
 
-            {/* Right (6 cols): Interactive Before / After Slider */}
-            <div className="lg:col-span-6 flex justify-center">
+            <div className="flex justify-center md:col-span-6">
               <BeforeAfterSlider
                 beforeImage={data.beforeAfter.beforeImage}
                 afterImage={data.beforeAfter.afterImage}
@@ -277,42 +267,32 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         </section>
       )}
 
-      {/* 2C: JEWELLERY CUSTOMIZATION SPECIFIC SECTION (4 PILLARS) */}
       {isCustomization && (
-        <section className="w-full py-6 bg-[#fafaf9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+        <section className="bg-white px-5 py-14 lg:py-20">
+          <div className="mx-auto max-w-6xl space-y-10">
             <div className="text-center">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-                <span className="w-5 h-[1px] bg-[#C18A32]" />
-                <span>WHY CHOOSE OUR CUSTOMIZATION SERVICE?</span>
-                <span className="w-5 h-[1px] bg-[#C18A32]" />
-              </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B] mt-1">
-                {data.whyChooseCustomization.title}
-              </h2>
+              <p className={eyebrow}>Why Choose Our Customization Service</p>
+              <h2 className={`mt-2 ${heading}`}>{data.whyChooseCustomization.title}</h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {data.whyChooseCustomization.pillars.map((pillar: any, idx: number) => {
                 const icons = [
-                  <Diamond key={1} className="w-5 h-5 text-[#C18A32]" />,
-                  <TempleShrineIcon key={2} className="w-6 h-6 text-[#C18A32]" />,
-                  <ScallopedQualityBadgeIcon key={3} className="w-6 h-6 text-[#C18A32]" />,
-                  <InfinityIcon key={4} className="w-5 h-5 text-[#C18A32]" />,
+                  <Diamond key={1} className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />,
+                  <TempleShrineIcon key={2} className="w-7 h-7 text-[#986530]" />,
+                  <ScallopedQualityBadgeIcon key={3} className="w-7 h-7 text-[#986530]" />,
+                  <InfinityIcon key={4} className="w-7 h-7 text-[#986530]" strokeWidth={1.35} />,
                 ];
-
                 return (
                   <div
                     key={pillar.title}
-                    className="bg-[#ffffff] p-5 rounded-2xl border border-[#D8A84E]/40 shadow-xs flex flex-col items-center space-y-2"
+                    className="flex flex-col items-center border-t border-[#e9dcc8] pt-6 text-center"
                   >
-                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border-2 border-dashed border-[#C18A32] flex items-center justify-center">
-                      {icons[idx]}
-                    </div>
-                    <h3 className="font-serif text-base font-bold text-[#4A101B]">
+                    <div className="mb-3">{icons[idx]}</div>
+                    <h3 className="font-serif text-2xl font-semibold text-[#590f1e]">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs text-[#65564E] leading-relaxed">
+                    <p className="mt-2 text-sm leading-6 text-[#58443b]">
                       {pillar.description}
                     </p>
                   </div>
@@ -323,44 +303,47 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         </section>
       )}
 
-      {/* 2D: TRADITIONAL MAKING SPECIFIC SECTION */}
       {isMaking && (
-        <section className="w-full py-6 bg-[#fafaf9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4 text-left">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
-                {data.introHeading}
-              </h2>
-              <p className="text-sm text-[#65564E] leading-relaxed">
+        <section className="bg-white px-5 py-14 lg:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12 lg:gap-16">
+            <div className="space-y-5 md:col-span-6">
+              <p className={eyebrow}>Hand-Forged Karigari</p>
+              <h2 className={heading}>{data.introHeading}</h2>
+              <p className="text-[15px] leading-7 text-[#58443b]">
                 {data.introDescription[0]}
               </p>
-              <div className="space-y-2 pt-1">
+              <ul className="space-y-3 pt-1">
                 {data.features.map((feat: string) => (
-                  <div key={feat} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#241B19]">
-                    <CheckCircle2 className="w-4 h-4 text-[#C18A32] flex-shrink-0" />
+                  <li
+                    key={feat}
+                    className="flex items-start gap-2.5 text-sm font-medium text-[#241B19]"
+                  >
+                    <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#986530]" />
                     <span>{feat}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
-              <div className="pt-2">
+              </ul>
+              <div className="pt-3">
                 <button
+                  type="button"
                   onClick={() => setEnquiryOpen(true)}
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all"
+                  className="inline-flex items-center gap-3 bg-[#590f1e] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
                 >
-                  <Hammer className="w-4 h-4 text-[#D8A84E]" />
+                  <Hammer size={16} />
                   <span>{data.ctaButtonText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight size={16} />
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#C18A32] shadow-lg">
+            <div className="md:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f8f1e6]">
                 <Image
-                  src={data.featureImage}
+                  src={data.featureImage || "/images/home/workshop.webp"}
                   alt="Traditional Gold Making"
                   fill
-                  className="object-cover"
+                  unoptimized
+                  className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.08]"
                 />
               </div>
             </div>
@@ -368,149 +351,115 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         </section>
       )}
 
-      {/* 3. STEP-BY-STEP PROCESS SECTION */}
-      <section className="w-full py-6 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 shadow-xs p-6 sm:p-8">
-          <div className="text-center mb-8">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
-              {data.processTitle}
-            </h2>
-            <p className="font-serif text-xs sm:text-sm italic text-[#C18A32] font-semibold mt-1">
-              {data.processSubtitle}
-            </p>
-          </div>
+      {/* 4. 5-STEP ROYAL BURGUNDY PROCESS TIMELINE (Matches About Timeline) */}
+      <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
+            {data.processSubtitle}
+          </p>
+          <h2 className="mt-4 text-balance text-center font-serif text-4xl font-medium lg:text-5xl">
+            {data.processTitle}
+          </h2>
 
-          {/* 5 Process Steps */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 relative text-center">
-            {data.processSteps.map((step: any, idx: number) => {
-              return (
-                <div key={step.title} className="flex flex-col items-center space-y-2 relative group">
-                  {/* Step Image or Round Number / Icon Badge */}
-                  {step.image ? (
-                    <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#C18A32] shadow-xs mb-1 bg-black/10">
-                      <Image
-                        src={step.image}
-                        alt={step.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform"
-                      />
-                      <span className="absolute top-2 left-2 w-5 h-5 rounded-full bg-[#650D1B] text-[#ffffff] text-[10px] font-bold flex items-center justify-center">
-                        {step.step}
-                      </span>
-                    </div>
-                  ) : isRepair ? (
-                    <div className="w-12 h-12 rounded-full bg-[#650D1B] flex items-center justify-center text-[#ffffff] shadow-xs">
-                      {getRepairProcessIcon(idx)}
-                    </div>
-                  ) : isCustomDesign ? (
-                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#C18A32] shadow-xs">
-                      {getCustomDesignProcessIcon(idx)}
-                    </div>
-                  ) : (
-                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#650D1B] shadow-xs">
-                      <span className="font-serif text-base font-bold">{step.step}</span>
-                    </div>
-                  )}
-
-                  {/* Horizontal Arrow between steps on large screens */}
-                  {idx < data.processSteps.length - 1 && (
-                    <span
-                      className={`hidden lg:block absolute -right-2 text-[#C18A32] text-xl font-light pointer-events-none z-10 ${step.image ? "top-1/3 -translate-y-1/2" : "top-3"
-                        }`}
-                    >
-                      →
-                    </span>
-                  )}
-
-                  <h3 className="font-serif text-sm font-bold text-[#4A101B]">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-[11px] text-[#65564E] leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <ol className="mt-12 grid md:grid-cols-5">
+            {data.processSteps.map((step: any) => (
+              <li
+                key={step.title}
+                className="relative border-l border-[#bc9059] pb-8 pl-7 last:pb-0 md:border-l-0 md:border-t md:px-4 md:pt-8 md:pb-0 md:text-center"
+              >
+                <span className="absolute -left-[6px] top-3 h-[11px] w-[11px] rotate-45 bg-[#edca91] md:left-1/2 md:-top-[6px]" />
+                <p className="font-serif text-2xl text-[#f5d69e]">0{step.step}</p>
+                <h3 className="mt-2 font-serif text-xl font-medium text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-xs leading-6 text-[#f6e4db] sm:text-sm">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* 4. GALLERY SECTION */}
+      {/* 5. CURATED WORK GALLERY (Matches Collections & Home) */}
       {data.galleryImages && data.galleryImages.length > 0 && (
-        <section className="w-full py-6 bg-[#fafaf9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
-            <div className="text-center">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
-                {data.galleryTitle}
-              </h2>
-              <p className="font-serif text-xs sm:text-sm italic text-[#C18A32] font-semibold mt-1">
-                {data.gallerySubtitle}
-              </p>
+        <section className="bg-[#f8f1e6] px-5 py-14 lg:py-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#e9dcc8] pb-5">
+              <div>
+                <p className={eyebrow}>{data.gallerySubtitle}</p>
+                <h2 className={`mt-2 ${heading}`}>{data.galleryTitle}</h2>
+              </div>
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+              >
+                Full Photo Gallery <ArrowRight size={15} />
+              </Link>
             </div>
 
             <div
-              className={`grid gap-4 ${data.galleryImages.length === 5
-                ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-                : "grid-cols-2 lg:grid-cols-4"
-                }`}
+              className={`grid gap-6 ${
+                data.galleryImages.length === 5
+                  ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+                  : "grid-cols-2 lg:grid-cols-4"
+              }`}
             >
               {data.galleryImages.map((img: any, idx: number) => (
-                <div
+                <button
+                  type="button"
                   key={img.src}
                   onClick={() => {
                     setLightboxIndex(idx);
                     setLightboxOpen(true);
                   }}
-                  className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#D8A84E]/40 shadow-xs hover:shadow-md cursor-pointer group bg-black/10"
+                  className="group text-left"
                 >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
-                    <span className="text-xs font-serif font-bold text-[#ffffff]">
-                      {img.title}
-                    </span>
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      unoptimized
+                      className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.1] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
+                    />
                   </div>
-                </div>
+                  <p className="mt-3 font-serif text-lg font-semibold text-[#590f1e] group-hover:underline">
+                    {img.title}
+                  </p>
+                </button>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 5. WHY CHOOSE SHRI SWAMI JEWELLERS PILLARS (FULL WIDTH MAROON BANNER) */}
+      {/* 6. WHY CHOOSE SHRI SWAMI JEWELLERS */}
       {data.whyChoosePillars && (
-        <section className="w-full bg-[#650D1B] text-[#ffffff] py-5 border-y border-[#C18A32]/40 shadow-inner">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8">
-            <div className="text-center mb-6">
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#ffffff]">
-                {data.whyChooseHeading}
-              </h3>
+        <section className="bg-white px-5 py-14 lg:py-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center">
               {data.whyChooseSubtitle && (
-                <p className="font-serif italic text-xs text-[#f4f4f5]/80 mt-1">
-                  {data.whyChooseSubtitle}
-                </p>
+                <p className={eyebrow}>{data.whyChooseSubtitle}</p>
               )}
+              <h2 className={`mt-2 ${heading}`}>{data.whyChooseHeading}</h2>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#C18A32]/30 text-center">
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {data.whyChoosePillars.map((p: any) => (
-                <div key={p.title} className="flex flex-col items-center pt-3 sm:pt-0 px-2 space-y-1.5">
-                  <div className="w-10 h-10 rounded-full bg-[#4A101B] border border-[#D8A84E] flex items-center justify-center">
-                    {getWhyChooseIcon(p.title, p.icon)}
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-sm font-bold text-[#ffffff]">{p.title}</h4>
-                    {p.description && (
-                      <p className="text-[11px] text-[#f4f4f5]/80 font-normal mt-0.5 leading-relaxed">
-                        {p.description}
-                      </p>
-                    )}
-                  </div>
+                <div
+                  key={p.title}
+                  className="flex flex-col items-center border-t border-[#e9dcc8] pt-6 text-center"
+                >
+                  <div className="mb-3">{getWhyChooseIcon(p.title, p.icon)}</div>
+                  <h3 className="font-serif text-2xl font-semibold text-[#590f1e]">
+                    {p.title}
+                  </h3>
+                  {p.description && (
+                    <p className="mt-2 text-sm leading-6 text-[#58443b]">
+                      {p.description}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -518,34 +467,34 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         </section>
       )}
 
-      {/* 6. SERVICE FAQS ACCORDION */}
+      {/* 7. SERVICE FAQS ACCORDION */}
       {data.faqs && data.faqs.length > 0 && (
-        <section className="w-full py-6 bg-[#fafaf9]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-4">
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B] text-center mb-4">
+        <section className="bg-[#f9f2e7] px-5 py-14 lg:py-20">
+          <div className="mx-auto max-w-3xl">
+            <p className={`text-center ${eyebrow}`}>Common Questions</p>
+            <h2 className={`mt-2 text-center ${heading}`}>
               Frequently Asked Questions
-            </h3>
+            </h2>
 
-            <div className="space-y-3">
+            <div className="mt-10 divide-y divide-[#dfcfb7] border-y border-[#dfcfb7]">
               {data.faqs.map((faq: any, idx: number) => {
                 const isOpen = activeFaq === idx;
                 return (
-                  <div
-                    key={faq.question}
-                    className="bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 shadow-xs overflow-hidden"
-                  >
+                  <div key={faq.question}>
                     <button
+                      type="button"
                       onClick={() => setActiveFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between p-4 text-left font-serif font-bold text-[#4A101B] text-sm sm:text-base hover:text-[#650D1B]"
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-lg font-semibold text-[#590f1e] hover:text-[#855725] sm:text-xl"
                     >
                       <span>{faq.question}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#C18A32] transition-transform ${isOpen ? "rotate-180" : ""
-                          }`}
+                        className={`h-5 w-5 shrink-0 text-[#855725] transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-4 pb-4 text-xs text-[#65564E] leading-relaxed border-t border-[#e7e5e4] pt-3">
+                      <div className="pb-5 text-[15px] leading-7 text-[#58443b]">
                         {faq.answer}
                       </div>
                     )}
@@ -557,52 +506,37 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         </section>
       )}
 
-      {/* 7. BOTTOM CTA BANNER (FULL WIDTH MAROON BANNER WITH BACKGROUND) */}
-      <section className="relative w-full overflow-hidden bg-[#650D1B] text-[#ffffff] py-5 sm:py-6 border-y border-[#C18A32]/40 shadow-md">
-        {data.bottomCta?.bgBanner && (
-          <div className="absolute inset-0 w-full h-full">
-            <Image
-              src={data.bottomCta.bgBanner}
-              alt={data.bottomCta.title}
-              fill
-              className="object-cover object-center"
-            />
-            {/* Subtle overlay for text clarity on mobile */}
-            <div className="absolute inset-0 bg-[#650D1B]/30 sm:bg-transparent" />
-          </div>
-        )}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-center md:text-left space-y-1">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#ffffff] tracking-wide">
-              {data.bottomCta.title}
-            </h3>
-            <p className="text-xs sm:text-[14px] text-[#f4f4f5]/90 italic font-light">
-              {data.bottomCta.subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center md:items-end gap-1.5 flex-shrink-0">
-            <a
-              href={`https://wa.me/918595355297?text=${encodeURIComponent(
-                data.bottomCta.whatsappMessage
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-[#f4f4f5] text-[#4A101B] font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-md border border-[#D8A84E]/40 transition-all flex-shrink-0"
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>{data.bottomCta.buttonText} →</span>
-            </a>
-
-            {data.bottomCta.subtext ? (
-              <button
-                onClick={() => setEnquiryOpen(true)}
-                className="text-[11px] text-[#f4f4f5]/90 hover:underline tracking-tight"
-              >
-                {data.bottomCta.subtext}
-              </button>
-            ) : null}
-          </div>
+      {/* 8. BOTTOM ROYAL BURGUNDY CTA (Matches Home Bottom CTA) */}
+      <section className="bg-[#490b19] px-5 py-14 text-center text-white lg:py-20">
+        <p className="text-xs uppercase tracking-[.18em] text-[#f1d49f]">
+          Delhi NCR &middot; Chhapra &middot; Siwan
+        </p>
+        <h2 className="mx-auto my-5 max-w-3xl font-serif text-4xl leading-tight lg:text-5xl">
+          {data.bottomCta.title}
+        </h2>
+        <p className="mx-auto mb-8 max-w-xl text-sm leading-6 text-[#f6e4db]">
+          {data.bottomCta.subtitle}
+        </p>
+        <div className="flex flex-wrap justify-center gap-4 text-sm font-semibold">
+          <a
+            href={`https://wa.me/918595355297?text=${encodeURIComponent(
+              data.bottomCta.whatsappMessage
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#f5d69e] px-6 py-4 text-[#490b19] transition-colors hover:bg-white"
+          >
+            <MessageCircle size={17} />
+            <span>{data.bottomCta.buttonText}</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setEnquiryOpen(true)}
+            className="inline-flex items-center gap-2 border border-[#f5d69e] px-6 py-4 text-white transition-colors hover:bg-white/10"
+          >
+            <span>Enquire Online</span>
+            <ArrowRight size={16} />
+          </button>
         </div>
       </section>
 
@@ -623,7 +557,9 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         }
         onPrev={() =>
           setLightboxIndex(
-            (prev) => (prev - 1 + galleryImagesForLightbox.length) % galleryImagesForLightbox.length
+            (prev) =>
+              (prev - 1 + galleryImagesForLightbox.length) %
+              galleryImagesForLightbox.length
           )
         }
       />

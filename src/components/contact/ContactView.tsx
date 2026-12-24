@@ -21,7 +21,6 @@ import {
   MessageSquare,
 } from "lucide-react";
 import contactData from "@/data/contact.json";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 
 export default function ContactView() {
   const [formData, setFormData] = useState({
@@ -112,40 +111,31 @@ export default function ContactView() {
   };
 
   return (
-    <div className="w-full text-[#241B19] bg-[#fafaf9]">
-      {/* 1. HERO SECTION (FULL WIDTH BANNER BACKGROUND) */}
-      <section className="relative w-full h-[90vh] max-h-[600px] min-h-[1px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
-        {/* Full-width banner background image matching screenshot exact */}
-        <div className="absolute inset-0 w-full h-full">
+    <div className="w-full text-[#544038] bg-[#fafaf9]">
+      {/* 1. EDITORIAL LUXURY HERO */}
+      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[30vw] lg:items-center">
+        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
           <Image
             src={contactData.hero.necklaceImage}
-            alt="Contact Us"
+            alt="Contact Shri Swami Jewellers"
             fill
             priority
-            className="object-cover object-right"
+            unoptimized
+            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
           />
-          {/* Left subtle gradient for small screens & text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
         </div>
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-          <div className="max-w-xl space-y-3 text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-              <span>{contactData.hero.sectionSubtitle}</span>
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
-              {contactData.hero.title}
-            </h1>
-
-            <p className="text-sm sm:text-[15px] text-black leading-relaxed max-w-md">
-              {contactData.hero.description}
-            </p>
-
-            <OrnamentalDivider className="justify-start my-2" />
-          </div>
+        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-14 lg:text-left">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+            {contactData.hero.sectionSubtitle} &middot; 1966
+          </p>
+          <h1 className="mx-auto mt-3 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
+            {contactData.hero.title}
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
+            {contactData.hero.description}
+          </p>
         </div>
       </section>
 

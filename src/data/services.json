@@ -11,7 +11,7 @@
       "slug": "custom-jewellery-design",
       "title": "Custom Jewellery Design",
       "description": "Aapka khayal, aapka design. Photo, screenshot, sketch ya sirf ek vichaar — hum usse sach jewellery mein badalenge.",
-      "image": "/images/services/service-custom-design.jpg",
+      "image": "/images/home/sketch.webp",
       "icon": "diamond",
       "ctaText": "Custom Design Shuru Karein"
     },
@@ -20,7 +20,7 @@
       "slug": "jewellery-repair",
       "title": "Jewellery Repair",
       "description": "Toota chain, tuta clasp ya koi nazuk gahna — hum dekh bhaal ke saath theek karenge, jaisa pehle tha.",
-      "image": "/images/services/service-repair.jpg",
+      "image": "/images/home/workshop.webp",
       "icon": "tools",
       "ctaText": "Repair Ke Liye Sampark Karein"
     },
@@ -29,7 +29,7 @@
       "slug": "jewellery-customization",
       "title": "Jewellery Customization",
       "description": "Purane gahne ko naye roop mein dilayein. Resize, redesign ya remodel — aapki pasand ke anusar.",
-      "image": "/images/services/service-customization.jpg",
+      "image": "/images/home/necklace.webp",
       "icon": "sliders",
       "ctaText": "Customization Ke Baare Mein Jaaniye"
     },
@@ -38,7 +38,7 @@
       "slug": "jewellery-making",
       "title": "Jewellery Making",
       "description": "Haath se banaye gaye paramparik gahne, jo peedhiyon tak chalein. 1966 se wohi karigari.",
-      "image": "/images/services/service-making.jpg",
+      "image": "/images/home/bangles.webp",
       "icon": "crown",
       "ctaText": "Handcrafted Jewellery Mangwayein"
     }
@@ -46,7 +46,7 @@
   "traditionalBanner": {
     "title": "Market Mein Design Nahi Mila?",
     "actionText": "Humse Ek Baar Baat Karke Dekhiye!",
-    "sketchImage": "/images/home/traditional-sketch.jpg",
+    "sketchImage": "/images/home/sketch.webp",
     "checklist": [
       "Purane gahne ki photograph",
       "Design ka screenshot",
@@ -73,7 +73,7 @@
         "icon": "calendar"
       }
     ],
-    "image": "/images/home/urgent-repair.jpg",
+    "image": "/images/home/workshop.webp",
     "href": "tel:+918595355297"
   },
   "advantage": {

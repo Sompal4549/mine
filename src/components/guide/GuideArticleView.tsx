@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, User, CalendarCheck } from "lucide-react";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 import { faqJsonLd } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/seo";
 
@@ -61,34 +60,30 @@ export default function GuideArticleView({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
 
-      {/* Hero */}
-      <section className="relative w-full pt-6 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF4E8] to-[#FAF4E8] border-b border-[#C18A32]/30">
+      {/* Editorial Hero */}
+      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 bg-[#fcf1df] border-b border-[#e9dcc8]">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-6 h-[1px] bg-[#C18A32]" />
-              <span>Jewellery Guide</span>
-              <span className="w-6 h-[1px] bg-[#C18A32]" />
-            </div>
+          <div className="max-w-3xl space-y-3 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+              Jewellery Guide &middot; Knowledge Centre
+            </p>
 
-            <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#590f1e] leading-[1.08]">
               {article.title}
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base text-[#65564E] leading-relaxed">
+            <p className="mt-3 text-[15px] text-[#58443b] leading-7">
               {article.introduction}
             </p>
 
-            <OrnamentalDivider className="justify-start my-3" />
-
             {/* Author & reviewed date */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#65564E]">
-              <span className="inline-flex items-center gap-1.5 bg-[#FFF8ED] border border-[#C18A32]/35 px-3 py-1 rounded-full">
-                <User className="w-3.5 h-3.5 text-[#C18A32]" />
+            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-[#65564E]">
+              <span className="inline-flex items-center gap-1.5 bg-white/80 border border-[#e9dcc8] px-3 py-1">
+                <User className="w-3.5 h-3.5 text-[#855725]" />
                 {article.author}
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-[#FFF8ED] border border-[#C18A32]/35 px-3 py-1 rounded-full">
-                <CalendarCheck className="w-3.5 h-3.5 text-[#C18A32]" />
+              <span className="inline-flex items-center gap-1.5 bg-white/80 border border-[#e9dcc8] px-3 py-1">
+                <CalendarCheck className="w-3.5 h-3.5 text-[#855725]" />
                 Last reviewed: {formatDate(article.reviewedDate)}
               </span>
             </div>

@@ -2,7 +2,6 @@ import React from "react";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import careData from "@/data/jewellery-care.json";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,38 +21,31 @@ export const metadata: Metadata = pageMetadata({
 
 export default function JewelleryCarePage() {
   return (
-    <div className="space-y-6 sm:space-y-8 pb-8">
-      {/* Hero */}
-      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#ffffff] via-[#fafaf9] to-[#fafaf9] border-b border-[#e7e5e4]/40">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-                <span className="w-6 h-[1px] bg-[#C18A32]" />
-                <span>{careData.hero.sectionSubtitle}</span>
-                <span className="w-6 h-[1px] bg-[#C18A32]" />
-              </div>
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#650D1B] leading-tight">
-                {careData.hero.title}
-              </h1>
-              <p className="text-sm sm:text-base text-black leading-relaxed max-w-md">
-                {careData.hero.description}
-              </p>
-              <OrnamentalDivider className="justify-start my-4" />
-            </div>
+    <div className="space-y-8 pb-12">
+      {/* Editorial Luxury Hero */}
+      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[30vw] lg:items-center">
+        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
+          <Image
+            src={careData.hero.necklaceImage}
+            alt="Jewellery Care Guide"
+            fill
+            priority
+            unoptimized
+            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
+        </div>
 
-            <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border-2 border-[#C18A32]/50 shadow-2xl bg-[#4A101B]">
-                <Image
-                  src={careData.hero.necklaceImage}
-                  alt="Jewellery Care Guide"
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
+        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-14 lg:text-left">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+            {careData.hero.sectionSubtitle} &middot; 1966
+          </p>
+          <h1 className="mx-auto mt-3 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
+            {careData.hero.title}
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
+            {careData.hero.description}
+          </p>
         </div>
       </section>
 

@@ -3,7 +3,7 @@
     "sectionSubtitle": "HAMARE SANGRAH",
     "title": "Har Occasion Ke Liye Sahi Gahna",
     "description": "Paramparik gold jewellery se lekar bridal sets, durlabh regional designs aur jhumkas tak — har collection aapki pasand aur zaroorat ko dhyan mein rakhte hue taiyaar kiya gaya hai.",
-    "necklaceImage": "/images/home/hero-necklace.jpg"
+    "necklaceImage": "/images/home/polki.webp"
   },
   "collections": [
     {
@@ -11,7 +11,7 @@
       "name": "Traditional Jewellery",
       "subtitle": "Parivarik Parampara Ka Hisa",
       "description": "Woh gahne jo aapke parivar ki yaadon ka hissa ban jate hain. Rasm-riwaj aur rasmo ke anusar banaye gaye paramparik designs, jo har ghar ki shaan banate hain.",
-      "image": "/images/gallery/gal-bangles-pair.jpg",
+      "image": "/images/home/temple.webp",
       "tag": "Traditional Roots",
       "itemsCount": "50+ Designs",
       "cta": "Dekhiye Collection",
@@ -22,7 +22,7 @@
       "name": "Bridal Jewellery",
       "subtitle": "Dulhan Ke Liye Sabse Khaas Din",
       "description": "Shaadi ke har ritual ke liye sahi haar, jhumka aur matha patti. Dulhan ki sundarta ko aur badhate hue bridal designs, jo dulhan ke liye yaadgaar ban jate hain.",
-      "image": "/images/services/custom-gal-3.jpg",
+      "image": "/images/home/bridal.webp",
       "tag": "Bridal Masterpiece",
       "itemsCount": "24+ Designs",
       "cta": "Bridal Collection Dekhein",
@@ -33,7 +33,7 @@
       "name": "Rare & Regional Designs",
       "subtitle": "Durlabh Prantin Ke Motifs",
       "description": "Bhojpuri, Maithil, Awadhi aur anya prantin ki woh durlabh naakshi jo aaj bhi haathon se sanjhaayi jaati hai. Aapki jadon ko jeevant rakhte hue.",
-      "image": "/images/services/cust-gal-3.jpg",
+      "image": "/images/home/bridal-heritage.webp",
       "tag": "Ancestral Roots",
       "itemsCount": "18+ Designs",
       "cta": "Jaaniye Rare Designs Ke Baare Mein",
@@ -44,7 +44,7 @@
       "name": "Custom Jewellery Creations",
       "subtitle": "Aapka Khayal, Aapka Design",
       "description": "Aapka photo, screenshot, sketch ya idea — hum usse sach jewellery mein badalte hain. Aapki pasand hamari prathmikta hai.",
-      "image": "/images/services/custom-necklace-velvet.jpg",
+      "image": "/images/home/sketch.webp",
       "tag": "Personalised",
       "itemsCount": "Custom On Demand",
       "cta": "Custom Design Shuru Karein",
@@ -55,7 +55,7 @@
       "name": "Gold Necklaces",
       "subtitle": "Har Outfit Ke Liye Sahi Haar",
       "description": "Rojana pehne jaane wale halke haar se lekar shaadi ke bhare haar tak — har occasion ke liye gold necklace designs, jo aapki sujh ko nikhare.",
-      "image": "/images/gallery/gal-necklace-ruby.jpg",
+      "image": "/images/home/necklace.webp",
       "tag": "Gold Essentials",
       "itemsCount": "40+ Designs",
       "cta": "Gold Necklaces Dekhein",
@@ -66,7 +66,7 @@
       "name": "Jhumkas & Earrings",
       "subtitle": "Kaanon Ki Shobha Badhate Designs",
       "description": "Paramparik jhumkas se lekar aadhunik earrings tak — har style ke liye sahi design, jo aapki sundarta ko aur nikharta hai.",
-      "image": "/images/gallery/gal-jhumkas.jpg",
+      "image": "/images/home/jhumkas.webp",
       "tag": "Ear Ornaments",
       "itemsCount": "30+ Designs",
       "cta": "Jhumkas Dekhein",
@@ -77,11 +77,22 @@
       "name": "Bangles & Traditional Ornaments",
       "subtitle": "Haathon Ki Shaan, Peedhiyon Tak",
       "description": "Haath-forged kadas, bangles aur paramparik aabhushan jo peedhiyon tak chalate hain. Mazboot aur sundar, jo parivar ki shaan banate hain.",
-      "image": "/images/gallery/gal-bangles-pair.jpg",
+      "image": "/images/home/bangles.webp",
       "tag": "Heirloom Bangles",
       "itemsCount": "32+ Designs",
       "cta": "Bangles Dekhein",
       "href": "/gallery?cat=bangles-ornaments"
+    },
+    {
+      "id": "lightweight-silver-daily",
+      "name": "Lightweight Daily & Silver Payal",
+      "subtitle": "Rojana Pehnne Ke Liye Halka Aur Sundar",
+      "description": "92.5 pure silver payal, lightweight gold nose pins aur daily-wear gold chains — har din ke liye aaramdayak aur shuddh gehne.",
+      "image": "/images/home/payal.webp",
+      "tag": "Daily & Silver",
+      "itemsCount": "45+ Designs",
+      "cta": "Lightweight Designs Dekhein",
+      "href": "/gallery?cat=silver"
     }
   ]
 }

@@ -2,24 +2,24 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Diamond,
-  Sliders,
-  Crown,
-  Home as HomeIcon,
-  Clock,
-  MapPin,
-  Calendar,
-  CheckCircle,
-  Users,
-  ShieldCheck,
-  MessageSquare,
-  PenTool,
-  MessageCircle,
+  ArrowDown,
   ArrowRight,
+  Award,
+  CheckCircle,
+  Clock,
+  Crown,
+  Diamond,
+  House,
+  MapPin,
+  MessageCircle,
+  PenTool,
+  Phone,
+  ShieldCheck,
+  Sliders,
+  Users,
+  Wrench,
 } from "lucide-react";
-import { LaurelWreathIcon, AnvilStakeIcon, CrossedToolsIcon } from "@/components/common/CustomIcons";
 import servicesData from "@/data/services.json";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
@@ -39,395 +39,320 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
+const eyebrow = "text-xs font-semibold uppercase tracking-[.2em] text-[#855725]";
+const heading = "font-serif text-4xl lg:text-5xl font-semibold leading-tight text-[#590f1e]";
+
+const serviceIcons: Record<string, React.ReactNode> = {
+  "custom-jewellery-design": <Diamond size={18} strokeWidth={1.5} className="text-[#855725]" />,
+  "jewellery-repair": <Wrench size={18} strokeWidth={1.5} className="text-[#855725]" />,
+  "jewellery-customization": <Sliders size={18} strokeWidth={1.5} className="text-[#855725]" />,
+  "jewellery-making": <Crown size={18} strokeWidth={1.5} className="text-[#855725]" />,
+};
+
 export default function ServicesPage() {
   return (
-    <div className="w-full text-[#241B19] bg-[#fafaf9]">
-      {/* 1. HERO SECTION (FULL WIDTH BANNER) */}
-      <section className="relative w-full h-[90vh] max-h-[600px] min-h-[1px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
-        {/* Full-width banner background image matching screenshot exact */}
-        <div className="absolute inset-0 w-full h-full">
+    <div className="w-full bg-white text-[#544038]">
+      {/* 1. EDITORIAL LUXURY HERO (Matches Home & About) */}
+      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[34vw] lg:items-center">
+        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
           <Image
             src={servicesData.hero.necklaceImage || "/images/banners/hero-necklace.webp"}
-            alt="Services Craftsmanship Banner"
+            alt="Shri Swami Jewellers Craftsmanship Services"
             fill
             priority
-            className="object-cover object-right"
+            unoptimized
+            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
           />
-          {/* Soft left gradient for mobile and small screens */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#fafaf9] via-[#fafaf9]/95 sm:via-[#fafaf9]/60 lg:via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
         </div>
 
-        {/* Content overlaid on the left */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-          <div className="max-w-xl space-y-3 text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-              <span>{servicesData.hero.sectionSubtitle}</span>
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
-              {servicesData.hero.title}
-            </h1>
-
-            <p className="text-sm sm:text-[15px] text-black leading-relaxed max-w-md">
-              {servicesData.hero.description}
-            </p>
-
-            <OrnamentalDivider className="justify-start my-2" />
+        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-16 lg:text-left">
+          <p className={eyebrow}>{servicesData.hero.sectionSubtitle} &middot; 1966</p>
+          <h1 className="mx-auto mt-4 max-w-xl text-balance font-serif text-[2.5rem] font-semibold leading-[1.05] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.9rem,4.3vw,4.6rem)]">
+            {servicesData.hero.title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
+            {servicesData.hero.description}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
+            <a
+              href="#our-services"
+              className="inline-flex min-h-12 items-center gap-3 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+            >
+              Explore Services <ArrowDown size={16} />
+            </a>
+            <a
+              href="https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20need%20help%20with%20a%20jewellery%20service."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+            >
+              <MessageCircle size={16} /> WhatsApp Us
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 2. OUR SERVICES (4 ARCHED CARDS) */}
-      <section className="w-full py-6 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {servicesData.mainServices.map((service) => {
-              const icons: Record<string, React.ReactNode> = {
-                "custom-jewellery-design": <Diamond className="w-4 h-4 text-[#650D1B]" />,
-                "jewellery-repair": <CrossedToolsIcon className="w-4 h-4 text-[#650D1B]" />,
-                "jewellery-customization": <Sliders className="w-4 h-4 text-[#650D1B]" />,
-                "jewellery-making": <Crown className="w-4 h-4 text-[#650D1B]" />,
-              };
+      {/* 2. TRUST & SERVICE UTILITY BAR */}
+      <nav
+        aria-label="Service highlights"
+        className="border-b border-[#e9dcc8] bg-[#fbf5ea]"
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
+          {[
+            { icon: PenTool, label: "Custom From Photo", href: "/services/custom-jewellery-design" },
+            { icon: House, label: "Urgent Home Repair", href: "/services/jewellery-repair" },
+            { icon: Sliders, label: "Old Gold Remodeling", href: "/services/jewellery-customization" },
+            { icon: MapPin, label: "Delhi · Chhapra · Siwan", href: "/contact" },
+          ].map(({ icon: Icon, label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-11 items-center justify-center gap-2 border-[#dfcfb7] text-xs font-semibold text-[#620e21] even:border-l hover:underline md:border-l md:text-sm md:first:border-0"
+            >
+              <Icon size={18} strokeWidth={1.5} />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
-              return (
-                <React.Fragment key={service.slug}>
+      {/* 3. CORE SERVICES (2x2 EDITORIAL SHOWCASE) */}
+      <section id="our-services" className="scroll-mt-20 bg-white px-5 py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#e9dcc8] pb-6">
+            <div>
+              <p className={eyebrow}>Complete Solutions</p>
+              <h2 className={`mt-2 ${heading}`}>Craftsmanship &amp; Care Services</h2>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+            >
+              Book Consultation <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {servicesData.mainServices.map((service) => (
+              <article
+                key={service.slug}
+                className="group flex flex-col justify-between border-b border-[#e9dcc8] pb-8"
+              >
+                <div>
                   <Link
-                    key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
+                    className="relative block aspect-[16/10] w-full overflow-hidden bg-[#f8f1e6]"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
-                      <Image
-                        src={service.image}
-                        alt={service.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
-                          {icons[service.slug] || <Diamond className="w-4 h-4 text-[#650D1B]" />}
-                        </div>
-                        <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-xs text-[#65564E] leading-relaxed mt-1">
-                          {service.description}
-                        </p>
-                      </div>
-                      <div>
-                        <Link
-                          href={`/services/${service.slug}`}
-                          className="inline-flex items-center gap-2 w-full justify-center text-xs sm:text-sm font-bold text-[#650D1B] hover:text-[#4A101B] group-hover:gap-2.5 transition-all border border-[#C18A32]/40 px-4 py-2 rounded-full"
-                        >
-                          {service.ctaText}
-                          <ArrowRight className="w-4 h-4 text-[#C18A32]" />
-                        </Link>
-                      </div>
-                    </div>
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      unoptimized
+                      className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.1] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
+                    />
                   </Link>
+
+                  <div className="mt-5 flex items-center gap-2.5">
+                    {serviceIcons[service.slug] || <Diamond size={18} className="text-[#855725]" />}
+                    <span className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#855725]">
+                      Signature Service
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-[#590f1e] lg:text-3xl">
+                    <Link href={`/services/${service.slug}`} className="hover:underline">
+                      {service.title}
+                    </Link>
+                  </h3>
+
+                  <p className="mt-3 text-[15px] leading-7 text-[#58443b]">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-6">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-3 bg-[#590f1e] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+                  >
+                    <span>{service.ctaText}</span>
+                    <ArrowRight size={16} />
+                  </Link>
+
                   <a
-                    key={`wa-${service.slug}`}
                     href={`https://wa.me/918595355297?text=${encodeURIComponent(
                       `Hello Shri Swami Jewellers, I am interested in ${service.title}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 w-full justify-center bg-[#ffffff] hover:bg-[#f4f4f5] text-[#4A101B] border border-[#4A101B]/80 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all"
+                    className="inline-flex items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                    <MessageCircle size={15} />
                     <span>Discuss on WhatsApp</span>
                   </a>
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Service Process Steps */}
-      <section className="w-full py-6 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
-          <div className="text-center space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#650D1B] uppercase tracking-wider">
-              <span className="h-px w-8 bg-[#650D1B]" />
-              <span>Karigar Process</span>
-              <span className="h-px w-8 bg-[#650D1B]" />
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
-              From Your Idea to a Finished Creation
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative text-center">
-            {[
-              {
-                step: 1,
-                title: "Share Photo or Idea",
-                description: "Send us a photo, old sketch, or describe your requirement.",
-                icon: <MessageSquare className="w-5 h-5 text-[#C18A32]" />,
-              },
-              {
-                step: 2,
-                title: "Karigar Guidance",
-                description: "Our master artisans review and discuss feasibility with you.",
-                icon: <Users className="w-5 h-5 text-[#C18A32]" />,
-              },
-              {
-                step: 3,
-                title: "Craft & Approval",
-                description: "We craft the piece and share progress for your approval.",
-                icon: <PenTool className="w-5 h-5 text-[#C18A32]" />,
-              },
-              {
-                step: 4,
-                title: "Handover",
-                description: "Receive your beautifully finished jewellery with trust.",
-                icon: <Diamond className="w-5 h-5 text-[#C18A32]" />,
-              },
-            ].map((step, idx) => (
-              <div
-                key={step.title}
-                className="flex flex-col items-center space-y-2 relative group"
-              >
-                <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#C18A32] shadow-xs">
-                  {step.icon}
                 </div>
-
-                {idx < 3 && (
-                  <span className="hidden lg:block absolute -right-2 text-[#C18A32] text-xl font-light pointer-events-none top-3">
-                    →
-                  </span>
-                )}
-
-                <h3 className="font-serif text-sm font-bold text-[#4A101B]">
-                  {step.title}
-                </h3>
-
-                <p className="text-[11px] text-[#65564E] leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. TWO FEATURE CARDS */}
-      <section className="w-full py-3 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {/* Banner 1: Traditional Design */}
-            <div className="relative bg-[#650D1B] text-[#ffffff] rounded-2xl border border-[#D8A84E] p-5 shadow-sm overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex-1 space-y-2 text-left">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#ffffff]">
-                  Can't Find Your Traditional Design?
-                </h3>
-                <div className="inline-block bg-[#E6BE75] text-[#4A101B] text-xs font-bold px-3 py-1 rounded-full shadow-xs">
-                  We'll Create It for You.
-                </div>
+      {/* 4. SPECIALTY SERVICES: CUSTOM RECREATION & URGENT HOME REPAIR */}
+      <section className="bg-[#f8f1e6] px-5 py-14 lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
+          {/* Card 1: Rare & Traditional Design Recreation */}
+          <div className="flex flex-col justify-between bg-[#460b18] p-8 text-white lg:p-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
+                Bespoke Recreation
+              </p>
+              <h3 className="mt-3 font-serif text-3xl font-medium leading-tight text-white">
+                {servicesData.traditionalBanner.title}
+              </h3>
+              <p className="mt-2 font-serif text-lg italic text-[#f5d69e]">
+                {servicesData.traditionalBanner.actionText}
+              </p>
 
-                <ul className="space-y-1 text-xs text-[#f4f4f5]/90 pt-1">
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#D8A84E] flex-shrink-0" />
-                    <span>Rare &amp; regional designs</span>
+              <ul className="mt-6 space-y-2.5 text-sm text-[#f6e4db]">
+                {servicesData.traditionalBanner.checklist.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle size={16} className="mt-0.5 shrink-0 text-[#f5d69e]" />
+                    <span>{item}</span>
                   </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#D8A84E] flex-shrink-0" />
-                    <span>Old family jewellery recreation</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#D8A84E] flex-shrink-0" />
-                    <span>Traditional &amp; cultural patterns</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#D8A84E] flex-shrink-0" />
-                    <span>Designs from your photos or sketches</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="relative w-28 h-28 flex-shrink-0 bg-[#ffffff] rounded-xl p-2 border border-[#C18A32]">
-                <Image
-                  src="/images/home/traditional-sketch.jpg"
-                  alt="Jewellery Design Sketch"
-                  fill
-                  className="object-contain p-1"
-                />
-              </div>
+                ))}
+              </ul>
             </div>
 
-            {/* Banner 2: Urgent Repair */}
-            <div className="relative bg-[#ffffff] rounded-2xl border border-[#D8A84E] p-5 shadow-sm flex flex-col sm:flex-row items-center gap-4">
-              <div className="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">
-                SPECIAL SERVICE
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-[#bc9059]/40 pt-6">
+              <a
+                href={servicesData.traditionalBanner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#f5d69e] px-5 py-3 text-sm font-semibold text-[#440918] transition-colors hover:bg-white"
+              >
+                <MessageCircle size={16} />
+                <span>Share Design on WhatsApp</span>
+              </a>
+              <Link
+                href="/services/custom-jewellery-design"
+                className="inline-flex items-center gap-2 border-b border-[#f5d69e] pb-1 text-sm font-semibold text-[#f5d69e] hover:text-white"
+              >
+                <span>Learn More</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
 
-              <div className="flex-1 space-y-2 pt-4 sm:pt-0 text-left">
-                <div className="flex items-center gap-1.5">
-                  <HomeIcon className="w-4 h-4 text-[#650D1B]" />
-                  <h3 className="font-serif text-lg font-bold text-[#4A101B]">
-                    Urgent Jewellery Repair at Your Home
-                  </h3>
-                </div>
-
-                <p className="text-xs text-[#65564E] leading-relaxed">
-                  Jewellery broken at the last moment? Going to a wedding, party or special event? We can come to your place and fix your jewellery quickly and reliably.
+          {/* Card 2: Urgent Doorstep Repair */}
+          <div className="flex flex-col justify-between bg-white p-8 lg:p-10">
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+                  {servicesData.urgentRepairBanner.badge}
                 </p>
-
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#f4f4f5] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
-                    <Clock className="w-2.5 h-2.5 text-[#C18A32]" />
-                    <span>Quick Service</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#f4f4f5] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
-                    <MapPin className="w-2.5 h-2.5 text-[#C18A32]" />
-                    <span>At Your Home</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-[#f4f4f5] text-[#650D1B] px-2.5 py-0.5 rounded-full border border-[#C18A32]/40">
-                    <Calendar className="w-2.5 h-2.5 text-[#C18A32]" />
-                    <span>Same-Day Repair*</span>
-                  </span>
-                </div>
+                <Clock size={18} className="text-[#855725]" />
               </div>
 
-              <div className="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden border border-[#C18A32]">
-                <Image
-                  src="/images/home/urgent-repair.jpg"
-                  alt="Urgent Repair Hands"
-                  fill
-                  className="object-cover"
-                />
+              <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#590f1e]">
+                {servicesData.urgentRepairBanner.title}
+              </h3>
+
+              <p className="mt-4 text-[15px] leading-7 text-[#58443b]">
+                {servicesData.urgentRepairBanner.description}
+              </p>
+
+              <div className="mt-6 grid grid-cols-3 gap-3 border-y border-[#e9dcc8] py-4 text-center">
+                {servicesData.urgentRepairBanner.features.map((feat) => (
+                  <div key={feat.label} className="text-xs font-semibold text-[#590f1e]">
+                    {feat.label}
+                  </div>
+                ))}
               </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <a
+                href={servicesData.urgentRepairBanner.href}
+                className="inline-flex items-center gap-2 bg-[#590f1e] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+              >
+                <Phone size={15} />
+                <span>Call for Urgent Repair</span>
+              </a>
+              <Link
+                href="/services/jewellery-repair"
+                className="inline-flex items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+              >
+                <span>Repair Details</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. THE SHRI SWAMI JEWELLERS ADVANTAGE */}
-      <section className="w-full py-6 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
-          <div className="text-center space-y-1">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-              <span>WHY CHOOSE OUR SERVICES</span>
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
-              The Shri Swami Jewellers Advantage
-            </h2>
-          </div>
+      {/* 5. KARIGAR PROCESS TIMELINE (Matches About Timeline Band) */}
+      <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
+            {servicesData.process.sectionSubtitle}
+          </p>
+          <h2 className="mt-4 text-balance text-center font-serif text-4xl font-medium lg:text-5xl">
+            From Your Idea to a Finished Creation
+          </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
-            <div className="p-4 bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 flex flex-col items-center space-y-1.5 shadow-xs">
-              <LaurelWreathIcon className="w-7 h-7 text-[#C18A32]" text="60" subtext="Years" />
-              <h4 className="font-serif text-sm font-bold text-[#4A101B]">60 Years of Trust</h4>
-              <p className="text-[11px] text-[#65564E]">A legacy of craftsmanship since 1966</p>
-            </div>
-            <div className="p-4 bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 flex flex-col items-center space-y-1.5 shadow-xs">
-              <Diamond className="w-5 h-5 text-[#C18A32]" />
-              <h4 className="font-serif text-sm font-bold text-[#4A101B]">Traditional Expertise</h4>
-              <p className="text-[11px] text-[#65564E]">Expertise in regional, cultural and rare designs</p>
-            </div>
-            <div className="p-4 bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 flex flex-col items-center space-y-1.5 shadow-xs">
-              <CrossedToolsIcon className="w-5 h-5 text-[#C18A32]" />
-              <h4 className="font-serif text-sm font-bold text-[#4A101B]">Skilled Craftsmanship</h4>
-              <p className="text-[11px] text-[#65564E]">Experienced artisans with a keen eye for detail</p>
-            </div>
-            <div className="p-4 bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 flex flex-col items-center space-y-1.5 shadow-xs">
-              <Users className="w-5 h-5 text-[#C18A32]" />
-              <h4 className="font-serif text-sm font-bold text-[#4A101B]">Personalized Service</h4>
-              <p className="text-[11px] text-[#65564E]">Designs and solutions as per your needs and budget</p>
-            </div>
-            <div className="p-4 bg-[#ffffff] rounded-xl border border-[#D8A84E]/40 flex flex-col items-center space-y-1.5 shadow-xs">
-              <ShieldCheck className="w-5 h-5 text-[#C18A32]" />
-              <h4 className="font-serif text-sm font-bold text-[#4A101B]">Trust &amp; Transparency</h4>
-              <p className="text-[11px] text-[#65564E]">Honest guidance, quality work and lasting relationships</p>
-            </div>
-          </div>
+          <ol className="mt-12 grid md:grid-cols-4">
+            {servicesData.process.steps.map((step) => (
+              <li
+                key={step.title}
+                className="relative border-l border-[#bc9059] pb-8 pl-7 last:pb-0 md:border-l-0 md:border-t md:px-5 md:pt-8 md:pb-0 md:text-center"
+              >
+                <span className="absolute -left-[6px] top-3 h-[11px] w-[11px] rotate-45 bg-[#edca91] md:left-1/2 md:-top-[6px]" />
+                <p className="font-serif text-2xl text-[#f5d69e]">0{step.step}</p>
+                <h3 className="mt-2 font-serif text-2xl font-medium text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#f6e4db]">{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* 5. OUR PROCESS (FULL WIDTH BANNER WITH BACKGROUND) */}
-      <section className="relative w-full overflow-hidden bg-[#5a0c18] text-[#ffffff] py-6 sm:py-8 border-y border-[#C18A32]/40 shadow-inner">
-        {/* Full-width banner background image: bangle on left, dark maroon across */}
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src={servicesData.process.bgBanner || "/images/banners/banner-process.webp"}
-            alt="Our Process Background"
-            fill
-            priority
-            className="object-cover object-left md:object-center"
-          />
-          {/* Subtle gradient overlay to ensure perfect text contrast */}
-          <div className="absolute inset-0 bg-[#5a0c18]/30" />
-        </div>
+      {/* 6. THE SHRI SWAMI JEWELLERS ADVANTAGE (Matches About 5-Column Grid) */}
+      <section className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
+        <p className={`text-center ${eyebrow}`}>{servicesData.advantage.sectionSubtitle}</p>
+        <h2 className={`mt-3 text-center ${heading}`}>
+          The Shri Swami Jewellers Advantage
+        </h2>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="text-center space-y-1 mb-8">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#D8A84E]">
-              <span className="w-5 h-[1px] bg-[#D8A84E]" />
-              <span>OUR PROCESS</span>
-              <span className="w-5 h-[1px] bg-[#D8A84E]" />
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#ffffff]">
-              From Your Idea to a Finished Creation
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            {/* Left 4 cols transparent allowing the bangle on background to show */}
-            <div className="lg:col-span-4 hidden lg:block" />
-
-            <div className="lg:col-span-8">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
-                <div className="relative flex flex-col items-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#ffffff] border-2 border-[#D8A84E] flex items-center justify-center text-[#4A101B] shadow-md">
-                    <MessageSquare className="w-5 h-5 text-[#650D1B]" />
-                  </div>
-                  <span className="hidden lg:block absolute -right-2 top-3 text-[#D8A84E] text-xl font-light pointer-events-none">
-                    →
-                  </span>
-                  <h4 className="font-serif text-sm font-bold text-[#ffffff]">Consultation</h4>
-                  <p className="text-[11px] text-[#f4f4f5]/85">Share your idea, reference or requirement.</p>
+        <ul className="mt-12 grid gap-7 lg:grid-cols-5">
+          {[
+            { icon: Award, ...servicesData.advantage.pillars[0] },
+            { icon: Diamond, ...servicesData.advantage.pillars[1] },
+            { icon: Wrench, ...servicesData.advantage.pillars[2] },
+            { icon: Users, ...servicesData.advantage.pillars[3] },
+            { icon: ShieldCheck, ...servicesData.advantage.pillars[4] },
+          ].map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <li
+                key={pillar.title}
+                className="flex gap-5 lg:flex-col lg:items-center lg:text-center"
+              >
+                <Icon className="shrink-0 text-[#986530]" strokeWidth={1.35} size={32} />
+                <div>
+                  <h3 className="font-serif text-2xl font-semibold text-[#590f1e]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#544038]">
+                    {pillar.description}
+                  </p>
                 </div>
-
-                <div className="relative flex flex-col items-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#ffffff] border-2 border-[#D8A84E] flex items-center justify-center text-[#4A101B] shadow-md">
-                    <PenTool className="w-5 h-5 text-[#650D1B]" />
-                  </div>
-                  <span className="hidden lg:block absolute -right-2 top-3 text-[#D8A84E] text-xl font-light pointer-events-none">
-                    →
-                  </span>
-                  <h4 className="font-serif text-sm font-bold text-[#ffffff]">Design &amp; Planning</h4>
-                  <p className="text-[11px] text-[#f4f4f5]/85">We create a design and discuss the details with you.</p>
-                </div>
-
-                <div className="relative flex flex-col items-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#ffffff] border-2 border-[#D8A84E] flex items-center justify-center text-[#4A101B] shadow-md">
-                    <AnvilStakeIcon className="w-5 h-5 text-[#650D1B]" />
-                  </div>
-                  <span className="hidden lg:block absolute -right-2 top-3 text-[#D8A84E] text-xl font-light pointer-events-none">
-                    →
-                  </span>
-                  <h4 className="font-serif text-sm font-bold text-[#ffffff]">Crafting</h4>
-                  <p className="text-[11px] text-[#f4f4f5]/85">Our skilled artisans bring the design to life.</p>
-                </div>
-
-                <div className="relative flex flex-col items-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#ffffff] border-2 border-[#D8A84E] flex items-center justify-center text-[#4A101B] shadow-md">
-                    <Diamond className="w-5 h-5 text-[#650D1B]" />
-                  </div>
-                  <h4 className="font-serif text-sm font-bold text-[#ffffff]">Final Delivery</h4>
-                  <p className="text-[11px] text-[#f4f4f5]/85">Receive your beautifully crafted jewellery.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </div>
   );

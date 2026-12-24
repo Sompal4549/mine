@@ -55,24 +55,24 @@
     "gallerySubtitle": "Hamari bespoke creations ki ek jhalak",
     "galleryImages": [
       {
-        "src": "/images/services/custom-gal-1.jpg",
+        "src": "/images/home/temple.webp",
         "alt": "Temple Gold Goddess Choker Necklace",
         "title": "Temple Goddess Choker"
       },
       {
-        "src": "/images/services/custom-gal-2.jpg",
-        "alt": "Bespoke Royal Diamond Choker",
-        "title": "Royal Diamond Choker"
+        "src": "/images/home/polki.webp",
+        "alt": "Bespoke Royal Polki & Diamond Choker",
+        "title": "Royal Polki Choker"
       },
       {
-        "src": "/images/services/custom-gal-3.jpg",
-        "alt": "Heritage Ruby & Emerald Choker Set",
-        "title": "Heritage Ruby & Emerald Choker"
+        "src": "/images/home/bridal.webp",
+        "alt": "Heritage Bridal Necklace Set",
+        "title": "Heritage Bridal Set"
       },
       {
-        "src": "/images/services/custom-gal-4.jpg",
-        "alt": "Multi-tier Bridal Diamond Necklace",
-        "title": "Multi-tier Bridal Diamond Set"
+        "src": "/images/home/necklace.webp",
+        "alt": "Handcrafted Gold Necklace",
+        "title": "Signature Gold Necklace"
       }
     ],
     "whyChooseHeading": "Shri Swami Jewellers Se Custom Design Kyun Banwayein?",
@@ -331,27 +331,27 @@
     "gallerySubtitle": "Hamari bespoke jewellery ki ek jhalak",
     "galleryImages": [
       {
-        "src": "/images/services/cust-gal-1.jpg",
+        "src": "/images/home/bridal-heritage.webp",
         "alt": "Royal Choker Necklace",
         "title": "Royal Choker"
       },
       {
-        "src": "/images/services/cust-gal-2.jpg",
+        "src": "/images/home/ring.webp",
         "alt": "Ruby and Diamond Flower Ring",
         "title": "Ruby Flower Ring"
       },
       {
-        "src": "/images/services/cust-gal-3.jpg",
-        "alt": "Emerald Heritage Temple Pendant",
-        "title": "Temple Emerald Pendant"
+        "src": "/images/home/temple.webp",
+        "alt": "Emerald Heritage Temple Necklace",
+        "title": "Temple Heritage Design"
       },
       {
-        "src": "/images/services/cust-gal-4.jpg",
+        "src": "/images/home/jhumkas.webp",
         "alt": "Traditional Gold Jhumkas",
         "title": "Traditional Jhumkas"
       },
       {
-        "src": "/images/services/cust-gal-5.jpg",
+        "src": "/images/home/bangles.webp",
         "alt": "Intricate Carved Gold Kada Bangle",
         "title": "Filigree Carved Kada"
       }
@@ -392,7 +392,7 @@
       "Authentic Jadau, Polki, aur natural gemstone setting",
       "Generational longevity aur family heirloom inheritance ke liye bana"
     ],
-    "featureImage": "/images/about/gold-bangles-craft.jpg",
+    "featureImage": "/images/home/workshop.webp",
     "ctaButtonText": "Handcrafted Jewellery Order Karein",
     "processTitle": "Hamara Traditional Making Process",
     "processSubtitle": "Raw gold se royal masterpiece tak ka pavitra metallurgical transformation",
@@ -432,22 +432,22 @@
     "gallerySubtitle": "Hamare workshop se traditional hand-forged jewellery",
     "galleryImages": [
       {
-        "src": "/images/gallery/gal-bangles-pair.jpg",
+        "src": "/images/home/bangles.webp",
         "alt": "Pair of Handcrafted Gold Kadas",
         "title": "Hand-forged Gold Kadas"
       },
       {
-        "src": "/images/gallery/gal-necklace-ruby.jpg",
-        "alt": "Traditional Ruby Bridal Choker",
-        "title": "Ruby Bridal Choker"
+        "src": "/images/home/polki.webp",
+        "alt": "Traditional Polki Bridal Choker",
+        "title": "Polki Bridal Choker"
       },
       {
-        "src": "/images/gallery/gal-jhumkas.jpg",
+        "src": "/images/home/jhumkas.webp",
         "alt": "Handcrafted Filigree Jhumkas",
         "title": "Filigree Gold Jhumkas"
       },
       {
-        "src": "/images/gallery/gal-ring-ruby.jpg",
+        "src": "/images/home/ring.webp",
         "alt": "Handcrafted Floral Ruby Ring",
         "title": "Handcrafted Ruby Ring"
       }

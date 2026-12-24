@@ -12,7 +12,6 @@ import {
   ArrowRight,
   Coins,
 } from "lucide-react";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 
 interface IndianRate {
   purity: string;
@@ -490,26 +489,22 @@ export default function LiveMetalRatesView() {
 
   return (
     <div className="w-full text-[#241B19] bg-[#FAF4E8] pb-12">
-      {/* 1. HERITAGE HERO SECTION */}
-      <section className="relative w-full bg-gradient-to-b from-[#FFF8ED] via-[#FAF4E8] to-[#FAF4E8] border-b border-[#C18A32]/30 pt-6 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-8">
+      {/* 1. EDITORIAL HERITAGE HERO */}
+      <section className="relative w-full bg-[#fcf1df] border-b border-[#e9dcc8] pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl space-y-3 text-left">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-                <span className="w-5 h-[1px] bg-[#C18A32]" />
-                <span>LIVE BULLION BENCHMARK</span>
-                <span className="w-5 h-[1px] bg-[#C18A32]" />
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+                Live Bullion Benchmark &middot; India
+              </p>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
+              <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#590f1e] leading-[1.06]">
                 Live Metal Rates
               </h1>
 
-              <p className="text-sm sm:text-[15px] text-[#65564E] leading-relaxed max-w-xl">
+              <p className="text-[15px] text-[#58443b] leading-7 max-w-xl">
                 Real-time Indian IBJA wholesale benchmarks for Gold, Silver &amp; Platinum alongside international live spot prices in INR.
               </p>
-
-              <OrnamentalDivider className="justify-start my-2" />
             </div>
 
             {/* Unit Selector Pills + Refresh */}

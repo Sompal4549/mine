@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import guideData from "@/data/jewellery-guide.json";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,22 +23,19 @@ export const metadata: Metadata = pageMetadata({
 export default function JewelleryGuidePage() {
   return (
     <div className="w-full bg-[#FAF4E8] text-[#241B19] space-y-8 pb-12">
-      {/* Hero */}
-      <section className="relative w-full pt-6 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF4E8] to-[#FAF4E8] border-b border-[#C18A32]/30">
+      {/* Editorial Hero */}
+      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 bg-[#fcf1df] border-b border-[#e9dcc8]">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-6 h-[1px] bg-[#C18A32]" />
-              <span>{guideData.hub.hero.sectionSubtitle}</span>
-              <span className="w-6 h-[1px] bg-[#C18A32]" />
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
+          <div className="max-w-3xl space-y-3 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+              {guideData.hub.hero.sectionSubtitle} &middot; Knowledge Centre
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#590f1e] leading-[1.06]">
               {guideData.hub.hero.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#65564E] leading-relaxed max-w-2xl">
+            <p className="text-[15px] text-[#58443b] leading-7 max-w-2xl">
               {guideData.hub.hero.description}
             </p>
-            <OrnamentalDivider className="justify-start my-3" />
           </div>
         </div>
       </section>

@@ -18,7 +18,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 import trustData from "@/data/trust-centre.json";
-import { OrnamentalDivider } from "@/components/common/Ornaments";
 import SectionHeading from "@/components/common/SectionHeading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
@@ -58,29 +57,26 @@ const ICONS: Record<string, React.ReactNode> = {
 export default function TrustCentrePage() {
   return (
     <div className="w-full bg-[#FAF4E8] text-[#241B19] space-y-8 pb-12">
-      {/* Hero */}
-      <section className="relative w-full pt-6 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF4E8] to-[#FAF4E8] border-b border-[#C18A32]/30">
+      {/* Editorial Hero */}
+      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 bg-[#fcf1df] border-b border-[#e9dcc8]">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-6 h-[1px] bg-[#C18A32]" />
-              <span>{trustData.hero.sectionSubtitle}</span>
-              <span className="w-6 h-[1px] bg-[#C18A32]" />
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
+          <div className="max-w-3xl space-y-3 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+              {trustData.hero.sectionSubtitle} &middot; 1966
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#590f1e] leading-[1.06]">
               {trustData.hero.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#65564E] leading-relaxed max-w-2xl">
+            <p className="text-[15px] text-[#58443b] leading-7 max-w-2xl">
               {trustData.hero.description}
             </p>
-            <OrnamentalDivider className="justify-start my-3" />
 
             {/* Trust badges */}
-            <div className="flex flex-wrap gap-2 sm:gap-3 pt-1">
+            <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
               {trustData.badges.map((badge) => (
                 <span
                   key={badge.text}
-                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#650D1B] bg-[#FFF8ED] border border-[#C18A32]/45 px-3.5 py-1.5 rounded-full shadow-xs"
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#590f1e] bg-white/85 border border-[#e9dcc8] px-3.5 py-1.5"
                 >
                   {ICONS[badge.icon]}
                   {badge.text}
