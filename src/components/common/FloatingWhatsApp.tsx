@@ -50,7 +50,7 @@ export default function FloatingActions() {
       {/* ========================================================= */}
       {/* LEFT FLOATING ACTIONS: WhatsApp & Direct Call Buttons       */}
       {/* ========================================================= */}
-      <div className="fixed bottom-6 left-5 sm:left-6 z-50 flex flex-col items-start gap-3 select-none">
+      <div className="fixed bottom-6 left-5 sm:left-6 z-50 hidden lg:flex flex-col items-start gap-3 select-none">
         {/* 1. Floating WhatsApp Button */}
         <a
           href={siteData.socials.whatsapp}
@@ -93,7 +93,7 @@ export default function FloatingActions() {
       {/* ========================================================= */}
       {/* RIGHT FLOATING ACTIONS: Social Icons & Scroll-To-Top       */}
       {/* ========================================================= */}
-      <div className="fixed bottom-6 right-5 sm:right-6 z-50 flex flex-col items-end gap-2.5 select-none">
+      <div className="fixed bottom-6 right-5 sm:right-6 z-50 hidden lg:flex flex-col items-end gap-2.5 select-none">
         {/* Scroll To Top Button */}
         {showScrollTop && (
           <button

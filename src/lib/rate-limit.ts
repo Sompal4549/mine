@@ -1,10 +1,14 @@
 /**
- * Simple fixed-window in-memory rate limiter for public API routes.
+ * Rate limiter with a pluggable store interface.
  *
- * Note: state is per server instance. On serverless platforms (Vercel) each
- * instance keeps its own counters, which still throttles abusive clients
- * without requiring external dependencies. For strict global limits a shared
- * store would be needed later.
+ * Default: in-memory fixed-window (safe for single-instance / dev).
+ * Production: set REDIS_URL + REDIS_TOKEN to use Upstash / Redis.
+ *   npm install @upstash/redis
+ *   export REDIS_URL=...
+ *   export REDIS_TOKEN=...
+ *
+ * The in-memory fallback is per-server-instance; on serverless platforms each
+ * instance throttles independently. For strict global limits, enable Redis.
  */
 
 interface Bucket {
@@ -12,14 +16,31 @@ interface Bucket {
   resetAt: number;
 }
 
-const buckets = new Map<string, Bucket>();
-
 const MAX_BUCKETS = 5000;
+const inMemoryBuckets = new Map<string, Bucket>();
 
-function prune(now: number) {
-  if (buckets.size <= MAX_BUCKETS) return;
-  for (const [key, bucket] of buckets) {
-    if (bucket.resetAt <= now) buckets.delete(key);
+let redisClient: any = null;
+const REDIS_URL = process.env.REDIS_URL;
+const REDIS_TOKEN = process.env.REDIS_TOKEN;
+
+async function initRedis() {
+  if (redisClient !== undefined) return redisClient;
+  if (!REDIS_URL || !REDIS_TOKEN) return null;
+  try {
+    const { Redis } = await import("@upstash/redis");
+    redisClient = new Redis({ url: REDIS_URL, token: REDIS_TOKEN });
+    return redisClient;
+  } catch (err) {
+    console.error("Failed to initialize Upstash Redis:", err);
+    redisClient = null;
+    return null;
+  }
+}
+
+function pruneInMemory(now: number) {
+  if (inMemoryBuckets.size <= MAX_BUCKETS) return;
+  for (const [key, bucket] of inMemoryBuckets) {
+    if (bucket.resetAt <= now) inMemoryBuckets.delete(key);
   }
 }
 
@@ -29,19 +50,49 @@ export interface RateLimitResult {
   retryAfterSeconds: number;
 }
 
-/**
- * Check and increment a rate limit bucket.
- * @param key    Unique identifier, e.g. `contact:1.2.3.4`
- * @param limit  Max requests per window
- * @param windowMs Window length in milliseconds
- */
-export function checkRateLimit(key: string, limit: number, windowMs: number): RateLimitResult {
+async function checkRateLimitRedis(
+  key: string,
+  limit: number,
+  windowMs: number
+): Promise<RateLimitResult> {
+  const client = await initRedis();
+  if (!client) throw new Error("Redis client not initialized");
   const now = Date.now();
-  prune(now);
+  const windowKey = `ratelimit:${key}`;
+  const ttlSeconds = Math.ceil(windowMs / 1000);
 
-  const existing = buckets.get(key);
+  const current = await client.incr(windowKey);
+  if (current === 1) {
+    await client.expire(windowKey, ttlSeconds);
+  }
+
+  if (current > limit) {
+    const ttl = (await client.ttl(windowKey)) ?? ttlSeconds;
+    return {
+      success: false,
+      remaining: 0,
+      retryAfterSeconds: Math.max(1, ttl > 0 ? ttl : ttlSeconds),
+    };
+  }
+
+  return {
+    success: true,
+    remaining: limit - current,
+    retryAfterSeconds: Math.max(1, ttlSeconds),
+  };
+}
+
+function checkRateLimitInMemory(
+  key: string,
+  limit: number,
+  windowMs: number
+): RateLimitResult {
+  const now = Date.now();
+  pruneInMemory(now);
+
+  const existing = inMemoryBuckets.get(key);
   if (!existing || existing.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
+    inMemoryBuckets.set(key, { count: 1, resetAt: now + windowMs });
     return { success: true, remaining: limit - 1, retryAfterSeconds: Math.ceil(windowMs / 1000) };
   }
 
@@ -61,9 +112,37 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): Ra
   };
 }
 
+/**
+ * Check and increment a rate limit bucket.
+ * @param key    Unique identifier, e.g. `contact:1.2.3.4`
+ * @param limit  Max requests per window
+ * @param windowMs Window length in milliseconds
+ */
+export function checkRateLimit(
+  key: string,
+  limit: number,
+  windowMs: number
+): RateLimitResult {
+  if (REDIS_URL && REDIS_TOKEN) {
+    try {
+      return checkRateLimitRedis(key, limit, windowMs);
+    } catch (err) {
+      console.error("Redis rate limit failed, falling back to in-memory:", err);
+    }
+  }
+  return checkRateLimitInMemory(key, limit, windowMs);
+}
+
 /** Best-effort client IP extraction from request headers. */
 export function clientIp(headers: Headers): string {
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
   return headers.get("x-real-ip") || "unknown";
+}
+
+/**
+ * Returns the active rate-limit store for observability.
+ */
+export function rateLimitStore(): "redis" | "memory" {
+  return (REDIS_URL && REDIS_TOKEN) ? "redis" : "memory";
 }

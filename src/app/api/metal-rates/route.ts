@@ -30,6 +30,18 @@ async function fetchIBJAGoldRates(): Promise<{ observations: IBJAGoldObservation
   }
 }
 
+// Fetch IBJA silver rates separately (returned in INR per kg)
+async function fetchIBJASilverRates(): Promise<{ observations: IBJAGoldObservation[]; generated_at: string } | null> {
+  try {
+    const res = await fetch(`${SNAPDATA_URL}/api/v1/silver/in/latest.json`, { cache: "no-store" })
+    if (!res.ok) return null
+    const data = await res.json()
+    return { observations: data.observations, generated_at: data.generated_at }
+  } catch {
+    return null
+  }
+}
+
 // Normalize grams→kg for silver observation if needed
 function normalizeSilverValueFromKg(valueInKg: number): number {
   // snapdata.dev silver comes in INR per kg; convert to per gram
@@ -208,8 +220,11 @@ export async function GET() {
 
     // Silver 999 from IBJA wholesale benchmark (real data from snapdata.dev)
     // snapdata.dev returns silver in INR per kg; normalize to per gram
-    const silverObs = ibjaData?.observations?.find(o => o.instrument === "XAG")
-    const silverValuePerGram = silverObs ? normalizeSilverValueFromKg(silverObs.value) : null
+    const silverData = await fetchIBJASilverRates()
+    const silverObs = silverData?.observations?.find(o => o.instrument === "XAG")
+    const silverValuePerGram = silverObs?.value != null
+      ? normalizeSilverValueFromKg(silverObs.value)
+      : null
 
     indianRates.push({
       purity: "Silver 999 (IBJA Wholesale)",
@@ -217,8 +232,8 @@ export async function GET() {
       value: silverValuePerGram,
       original_value: silverValuePerGram,
       original_unit: "per gram",
-      status: isTradingDay ? "PROVISIONAL" : "FINAL",
-      is_trading_day: isTradingDay,
+      status: silverValuePerGram !== null ? (isTradingDay ? "PROVISIONAL" : "FINAL") : "MISSING",
+      is_trading_day: silverValuePerGram !== null ? isTradingDay : false,
       date: ibjaData?.generated_at ? new Date(ibjaData.generated_at).toISOString().split("T")[0] : dateStr,
       am_pm: null,
       source: ibjaSource,

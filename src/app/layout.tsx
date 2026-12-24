@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
+import StickyMobileBar from "@/components/common/StickyMobileBar";
 import {
   SITE_NAME,
   SITE_URL,
@@ -95,7 +96,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#fafaf9] text-[#241B19] antialiased selection:bg-[#C18A32] selection:text-white">
+      <body className="min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 flex flex-col bg-[#fafaf9] text-[#241B19] antialiased selection:bg-[#C18A32] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -105,6 +106,7 @@ export default function RootLayout({
         <main className="flex-1 w-full">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <StickyMobileBar />
         <Analytics />
         <SpeedInsights />
       </body>

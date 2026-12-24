@@ -17,6 +17,10 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
-export default function GalleryPage() {
-  return <GalleryView />;
+export default async function GalleryPage({ searchParams }: {
+  searchParams: Promise<{ cat?: string | string[] }>;
+}) {
+  const { cat } = await searchParams;
+  const category = typeof cat === "string" ? cat : "all";
+  return <GalleryView key={category} category={category} />;
 }

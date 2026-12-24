@@ -57,30 +57,30 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export default function TrustCentrePage() {
   return (
-    <div className="space-y-6 sm:space-y-8 pb-8">
+    <div className="w-full bg-[#FAF4E8] text-[#241B19] space-y-8 pb-12">
       {/* Hero */}
-      <section className="relative w-full pt-5 sm:pt-7 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#ffffff] via-[#fafaf9] to-[#fafaf9] border-b border-[#e7e5e4]/40">
+      <section className="relative w-full pt-6 sm:pt-8 pb-6 sm:pb-8 px-4 sm:px-8 bg-gradient-to-b from-[#FFF8ED] via-[#FAF4E8] to-[#FAF4E8] border-b border-[#C18A32]/30">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
               <span className="w-6 h-[1px] bg-[#C18A32]" />
               <span>{trustData.hero.sectionSubtitle}</span>
               <span className="w-6 h-[1px] bg-[#C18A32]" />
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#650D1B] leading-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4A101B] leading-tight">
               {trustData.hero.title}
             </h1>
-            <p className="text-sm sm:text-base text-black leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#65564E] leading-relaxed max-w-2xl">
               {trustData.hero.description}
             </p>
-            <OrnamentalDivider className="justify-start my-4" />
+            <OrnamentalDivider className="justify-start my-3" />
 
             {/* Trust badges */}
             <div className="flex flex-wrap gap-2 sm:gap-3 pt-1">
               {trustData.badges.map((badge) => (
                 <span
                   key={badge.text}
-                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#650D1B] bg-[#ffffff] border border-[#C18A32]/40 px-3 py-1.5 rounded-full"
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#650D1B] bg-[#FFF8ED] border border-[#C18A32]/45 px-3.5 py-1.5 rounded-full shadow-xs"
                 >
                   {ICONS[badge.icon]}
                   {badge.text}
@@ -95,17 +95,17 @@ export default function TrustCentrePage() {
       <section className="px-4 sm:px-8">
         <nav
           aria-label="Trust Centre sections"
-          className="max-w-7xl mx-auto bg-[#ffffff] border border-[#C18A32]/30 rounded-2xl p-4 sm:p-5"
+          className="max-w-7xl mx-auto bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-4 sm:p-5 shadow-xs"
         >
           <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#C18A32] mb-3">
-            On this page
+            Quick Jump to Policy
           </p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+          <ul className="flex flex-wrap gap-2">
             {trustData.sections.map((section) => (
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="text-xs sm:text-sm text-[#65564E] hover:text-[#650D1B] font-medium transition-colors"
+                  className="inline-block text-xs font-semibold text-[#4A101B] bg-[#FAF4E8] hover:bg-[#650D1B] hover:text-[#FFF8ED] border border-[#C18A32]/30 px-3 py-1.5 rounded-full transition-colors"
                 >
                   {section.title}
                 </a>
@@ -117,38 +117,38 @@ export default function TrustCentrePage() {
 
       {/* Sections */}
       <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
           {trustData.sections.map((section) => (
             <article
               key={section.id}
               id={section.id}
-              className="scroll-mt-24 bg-[#ffffff] border border-[#C18A32]/30 rounded-2xl p-5 sm:p-7"
+              className="scroll-mt-24 bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#C18A32]/70 transition-all"
             >
               <div className="flex items-start gap-3 sm:gap-4">
-                <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#650D1B] text-[#D8A84E] flex items-center justify-center">
+                <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#650D1B] text-[#D8A84E] flex items-center justify-center shadow-xs">
                   {ICONS[section.icon]}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#650D1B]">
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B]">
                     {section.title}
                   </h2>
-                  <div className="mt-3 space-y-3">
+                  <div className="mt-3 space-y-2.5">
                     {section.body.map((paragraph, pIndex) => (
                       <p
                         key={pIndex}
-                        className="text-sm sm:text-[15px] text-[#241B19] leading-relaxed"
+                        className="text-sm text-[#241B19] leading-relaxed"
                       >
                         {paragraph}
                       </p>
                     ))}
                   </div>
                   {section.links && section.links.length > 0 && (
-                    <div className="flex flex-wrap gap-3 mt-4">
+                    <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-[#C18A32]/20">
                       {section.links.map((link) => (
                         <Link
                           key={link.label}
                           href={link.href}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#650D1B] hover:text-[#4A101B] transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#650D1B] hover:text-[#C18A32] transition-colors"
                         >
                           <span>{link.label}</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#C18A32]" />
@@ -165,7 +165,7 @@ export default function TrustCentrePage() {
 
       {/* Bottom CTA */}
       <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto bg-[#4A101B] border-2 border-[#C18A32]/50 rounded-2xl p-6 sm:p-8 text-center">
+        <div className="max-w-7xl mx-auto bg-gradient-to-r from-[#4A101B] via-[#650D1B] to-[#4A101B] border-2 border-[#C18A32]/50 rounded-3xl p-6 sm:p-8 text-center shadow-lg">
           <SectionHeading
             title="Still Have a Question?"
             description="If anything here is unclear — about a policy, a piece you own, or a purchase you are considering — talk to us directly. We would rather over-explain than leave you guessing."
@@ -175,14 +175,14 @@ export default function TrustCentrePage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#C18A32] hover:bg-[#D8A84E] text-[#241B19] text-sm font-bold px-6 py-3 rounded-full transition-colors"
+              className="inline-flex items-center gap-2 bg-[#D8A84E] hover:bg-[#E6BE75] text-[#4A101B] text-sm font-bold px-6 py-3 rounded-full transition-colors"
             >
               Contact Us
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/faqs"
-              className="inline-flex items-center gap-2 border border-[#D8A84E]/60 text-[#ffffff] text-sm font-bold px-6 py-3 rounded-full hover:bg-[#650D1B] transition-colors"
+              className="inline-flex items-center gap-2 border border-[#D8A84E]/60 text-[#FFF8ED] text-sm font-bold px-6 py-3 rounded-full hover:bg-[#4A101B] transition-colors"
             >
               View FAQs
             </Link>

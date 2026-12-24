@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/jewellery-guide/gold-hallmark-guide",
     "/jewellery-guide/diamond-guide",
     "/trust-centre",
+    "/calculators",
+    "/live-metal-rates",
+    "/terms",
+    "/privacy",
+    "/refund-policy",
   ];
 
   return routes.map((route) => ({

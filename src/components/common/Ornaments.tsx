@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export function LotusLogo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-3 group ${className}`}>
-      <div className="relative w-11 h-11 flex-shrink-0 flex items-center justify-center">
+    <Link href="/" className={`inline-flex items-center gap-2 group ${className}`}>
+      <div className="relative w-9 h-9 sm:w-12 sm:h-12 flex-shrink-0 flex items-center justify-center">
         <svg
           viewBox="0 0 100 80"
           fill="none"
@@ -72,10 +72,10 @@ export function LotusLogo({ className = "" }: { className?: string }) {
         <span className="font-serif text-[22px] sm:text-[24px] font-bold text-[#650D1B] leading-tight tracking-tight">
           Shri Swami
         </span>
-        <span className="font-serif text-[18px] sm:text-[20px] font-semibold text-[#650D1B] leading-none tracking-normal">
+        <span className="font-serif text-[11px] sm:text-[12px] font-semibold text-[#805319] leading-tight tracking-[.23em] uppercase">
           Jewellers
         </span>
-        <span className="text-[9.5px] sm:text-[10px] text-[#65564E] font-medium tracking-tight mt-0.5 whitespace-nowrap">
+        <span className="hidden text-[10px] xl:block text-[#65564E] font-medium tracking-tight mt-0.5 whitespace-nowrap">
           Legacy of Trust. Art of Craftsmanship.
         </span>
       </div>

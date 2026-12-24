@@ -14,6 +14,8 @@ import {
   ShieldCheck,
   MessageSquare,
   PenTool,
+  MessageCircle,
+  ArrowRight,
 } from "lucide-react";
 import { LaurelWreathIcon, AnvilStakeIcon, CrossedToolsIcon } from "@/components/common/CustomIcons";
 import servicesData from "@/data/services.json";
@@ -41,7 +43,7 @@ export default function ServicesPage() {
   return (
     <div className="w-full text-[#241B19] bg-[#fafaf9]">
       {/* 1. HERO SECTION (FULL WIDTH BANNER) */}
-      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
+      <section className="relative w-full h-[90vh] max-h-[600px] min-h-[1px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
         {/* Full-width banner background image matching screenshot exact */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -90,35 +92,126 @@ export default function ServicesPage() {
               };
 
               return (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
-                        {icons[service.slug] || <Diamond className="w-4 h-4 text-[#650D1B]" />}
-                      </div>
-                      <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-xs text-[#65564E] leading-relaxed mt-1">
-                        {service.description}
-                      </p>
+                <React.Fragment key={service.slug}>
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    className="group bg-[#ffffff] rounded-2xl border border-[#D8A84E]/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col text-left"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-2xl">
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
-                  </div>
-                </Link>
+                    <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="w-9 h-9 rounded-full bg-[#fafaf9] border border-[#D8A84E] flex items-center justify-center -mt-8 mb-2 shadow-sm relative z-10">
+                          {icons[service.slug] || <Diamond className="w-4 h-4 text-[#650D1B]" />}
+                        </div>
+                        <h3 className="font-serif text-base font-bold text-[#4A101B] group-hover:text-[#650D1B] transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs text-[#65564E] leading-relaxed mt-1">
+                          {service.description}
+                        </p>
+                      </div>
+                      <div>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="inline-flex items-center gap-2 w-full justify-center text-xs sm:text-sm font-bold text-[#650D1B] hover:text-[#4A101B] group-hover:gap-2.5 transition-all border border-[#C18A32]/40 px-4 py-2 rounded-full"
+                        >
+                          {service.ctaText}
+                          <ArrowRight className="w-4 h-4 text-[#C18A32]" />
+                        </Link>
+                      </div>
+                    </div>
+                  </Link>
+                  <a
+                    key={`wa-${service.slug}`}
+                    href={`https://wa.me/918595355297?text=${encodeURIComponent(
+                      `Hello Shri Swami Jewellers, I am interested in ${service.title}.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 w-full justify-center bg-[#ffffff] hover:bg-[#f4f4f5] text-[#4A101B] border border-[#4A101B]/80 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                    <span>Discuss on WhatsApp</span>
+                  </a>
+                </React.Fragment>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Service Process Steps */}
+      <section className="w-full py-6 bg-[#fafaf9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4">
+          <div className="text-center space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#650D1B] uppercase tracking-wider">
+              <span className="h-px w-8 bg-[#650D1B]" />
+              <span>Karigar Process</span>
+              <span className="h-px w-8 bg-[#650D1B]" />
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A101B]">
+              From Your Idea to a Finished Creation
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative text-center">
+            {[
+              {
+                step: 1,
+                title: "Share Photo or Idea",
+                description: "Send us a photo, old sketch, or describe your requirement.",
+                icon: <MessageSquare className="w-5 h-5 text-[#C18A32]" />,
+              },
+              {
+                step: 2,
+                title: "Karigar Guidance",
+                description: "Our master artisans review and discuss feasibility with you.",
+                icon: <Users className="w-5 h-5 text-[#C18A32]" />,
+              },
+              {
+                step: 3,
+                title: "Craft & Approval",
+                description: "We craft the piece and share progress for your approval.",
+                icon: <PenTool className="w-5 h-5 text-[#C18A32]" />,
+              },
+              {
+                step: 4,
+                title: "Handover",
+                description: "Receive your beautifully finished jewellery with trust.",
+                icon: <Diamond className="w-5 h-5 text-[#C18A32]" />,
+              },
+            ].map((step, idx) => (
+              <div
+                key={step.title}
+                className="flex flex-col items-center space-y-2 relative group"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#C18A32] shadow-xs">
+                  {step.icon}
+                </div>
+
+                {idx < 3 && (
+                  <span className="hidden lg:block absolute -right-2 text-[#C18A32] text-xl font-light pointer-events-none top-3">
+                    →
+                  </span>
+                )}
+
+                <h3 className="font-serif text-sm font-bold text-[#4A101B]">
+                  {step.title}
+                </h3>
+
+                <p className="text-[11px] text-[#65564E] leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

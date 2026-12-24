@@ -17,6 +17,8 @@ import {
   ExternalLink,
   Loader2,
   Clock,
+  Upload,
+  MessageSquare,
 } from "lucide-react";
 import contactData from "@/data/contact.json";
 import { OrnamentalDivider } from "@/components/common/Ornaments";
@@ -28,6 +30,7 @@ export default function ContactView() {
     phone: "",
     service: contactData.form.services[0],
     message: "",
+    imagePreview: null as string | null,
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,10 +42,30 @@ export default function ContactView() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        setError("Please upload an image under 5MB");
+        return;
+      }
+      if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) {
+        setError("Please upload a PNG, JPEG or WebP image");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        setFormData({ ...formData, imagePreview: reader.result as string });
+        setError("");
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.message.trim()) {
-      setError("Please fill out your Name, Email, Phone Number, and Message.");
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.message.trim()) {
+      setError("Please fill in your Name, Phone Number, and Message.");
       return;
     }
     setError("");
@@ -52,7 +75,14 @@ export default function ContactView() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim() || undefined,
+          phone: formData.phone.trim(),
+          service: formData.service,
+          message: formData.message.trim(),
+          imagePreview: formData.imagePreview,
+        }),
       });
 
       const data = await res.json();
@@ -75,14 +105,16 @@ export default function ContactView() {
       phone: "",
       service: contactData.form.services[0],
       message: "",
+      imagePreview: null,
     });
     setIsSubmitted(false);
+    setError("");
   };
 
   return (
     <div className="w-full text-[#241B19] bg-[#fafaf9]">
       {/* 1. HERO SECTION (FULL WIDTH BANNER BACKGROUND) */}
-      <section className="relative w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[300px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
+      <section className="relative w-full h-[90vh] max-h-[600px] min-h-[1px] bg-[#fafaf9] border-b border-[#e7e5e4] overflow-hidden flex items-center">
         {/* Full-width banner background image matching screenshot exact */}
         <div className="absolute inset-0 w-full h-full">
           <Image
@@ -208,7 +240,7 @@ export default function ContactView() {
           </div>
 
           {/* Right Column: SEND US A MESSAGE FORM (7 cols) */}
-          <div className="lg:col-span-7 bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/40 shadow-xl p-5 sm:p-7 text-left">
+          <div id="contact-form" className="scroll-mt-24 lg:col-span-7 bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/40 shadow-xl p-5 sm:p-7 text-left">
             <div className="text-center mb-6">
               <div className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
                 <span className="w-5 h-[1px] bg-[#C18A32]" />
@@ -243,22 +275,6 @@ export default function ContactView() {
                     />
                   </div>
 
-                  {/* Email */}
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Your Email *"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Phone */}
                   <div className="relative">
                     <Phone className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
@@ -272,36 +288,93 @@ export default function ContactView() {
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                     />
                   </div>
+                </div>
 
-                  {/* Service dropdown */}
-                  <div className="relative">
-                    <LayoutGrid className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
-                    <select
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
-                    >
-                      {contactData.form.services.map((srv) => (
-                        <option key={srv} value={srv}>
-                          {srv}
-                        </option>
-                      ))}
-                    </select>
+                {/* Service */}
+                <div className="relative">
+                  <LayoutGrid className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                  >
+                    {contactData.form.services.map((srv) => (
+                      <option key={srv} value={srv}>
+                        {srv}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Optional Photo Upload */}
+                <div>
+                  <label className="block text-xs font-semibold text-[#241B19] mb-1">
+                    Attach Photo or Sketch (Optional, up to 5MB)
+                  </label>
+                  <div className="border border-dashed border-[#C18A32] rounded-xl p-3 text-center bg-[#fafaf9]">
+                    <label className="cursor-pointer flex flex-col items-center justify-center gap-1">
+                      <Upload className="w-5 h-5 text-[#C18A32]" />
+                      <span className="text-xs font-medium text-[#650D1B]">
+                        Click to upload photo or sketch
+                      </span>
+                      <span className="text-[10px] text-[#65564E]">PNG, JPG up to 5MB</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        className="hidden"
+                      />
+                    </label>
+                    {formData.imagePreview && (
+                      <div className="mt-3 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={formData.imagePreview}
+                            alt="Preview"
+                            className="w-12 h-12 object-cover rounded-lg border border-[#C18A32]"
+                          />
+                          <span className="text-xs text-[#65564E] font-medium">Photo Attached</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, imagePreview: null })}
+                          className="text-xs text-red-600 hover:underline"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 {/* Message */}
-                <div>
+                <div className="relative">
+                  <MessageSquare className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
                   <textarea
-                    rows={4}
+                    rows={3}
                     name="message"
-                    placeholder="Your Message *"
+                    placeholder="Tell us about your jewellery requirement..."
                     value={formData.message}
                     onChange={handleChange}
-                    required
-                    className="w-full p-4 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                   />
+                </div>
+
+                {/* WhatsApp Direct Option */}
+                <div className="pt-2 border-t border-[#e7e5e4]/50">
+                  <p className="text-xs text-[#65564E] mb-3">Prefer to message directly?</p>
+                  <a
+                    href={`https://wa.me/918595355297?text=${encodeURIComponent(
+                      `Hello Shri Swami Jewellers, I have an enquiry regarding ${formData.service}. My name is ${formData.name || "a customer"}.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 w-full justify-center bg-[#ffffff] hover:bg-[#f4f4f5] text-[#4A101B] border border-[#4A101B]/80 font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition-all shadow-sm"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                    <span>Send WhatsApp Message Instead →</span>
+                  </a>
                 </div>
 
                 {/* Submit button */}
@@ -394,7 +467,7 @@ export default function ContactView() {
 
                 <div className="flex items-center gap-2 text-xs text-[#65564E] bg-[#fafaf9] px-3 py-1.5 rounded-full border border-[#D8A84E]/40 font-medium">
                   <Clock className="w-3.5 h-3.5 text-[#C18A32]" />
-                  <span>Mon – Sat: 10:30 AM – 8:30 PM</span>
+                  <span>Mon – Sat: 10:00 AM – 8:00 PM</span>
                 </div>
               </div>
             </div>

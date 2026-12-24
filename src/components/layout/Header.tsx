@@ -24,6 +24,24 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const drawer = React.useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const dialog = drawer.current;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog?.showModal();
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setMobileMenuOpen(false);
+    desktop.addEventListener("change", close);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.body.style.overflow = overflow;
+      dialog?.close();
+    };
+  }, [mobileMenuOpen]);
+
   // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -46,16 +64,16 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 bg-[#ffffff]/95 backdrop-blur-md transition-all duration-300 border-b border-[#e7e5e4] ${
+        className={`sticky top-0 z-40 bg-[#fffdf9] transition-all duration-300 border-b border-[#e5d5bc] ${
           isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3.5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 flex items-center justify-between">
           {/* Brand Logo */}
           <LotusLogo />
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {navData.mainNav.map((item) => {
               if (item.children) {
                 const parentActive = isParentActive(item);
@@ -64,14 +82,25 @@ export default function Header() {
                   <div
                     key={item.label}
                     className="relative"
+                    onFocus={() => setOpenDropdown(item.label)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        event.currentTarget.querySelector("a")?.focus();
+                        setOpenDropdown(null);
+                      }
+                    }}
                     onMouseEnter={() => setOpenDropdown(item.label)}
                     onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <Link
                       href={item.href}
-                      className={`inline-flex items-center gap-1 text-[14px] font-medium transition-colors py-0.5 ${
+                      aria-expanded={isOpen}
+                      className={`inline-flex items-center gap-1 text-[14px] font-medium transition-colors py-2 ${
                         parentActive
-                          ? "text-[#650D1B] font-bold border-b-2 border-[#650D1B]"
+                          ? "text-[#650D1B] font-semibold shadow-[inset_0_-2px_#bc914a]"
                           : "text-[#241B19] hover:text-[#650D1B]"
                       }`}
                     >
@@ -85,7 +114,7 @@ export default function Header() {
 
                     {/* Dropdown Menu */}
                     {isOpen && (
-                      <div className="absolute top-full left-0 mt-2 w-72 bg-[#ffffff] border border-[#C18A32]/40 rounded-xl shadow-xl p-2 z-50">
+                      <div className="absolute top-full left-0 w-72 bg-[#ffffff] border border-[#C18A32]/40 rounded-sm shadow-xl p-2 z-50">
                         <div className="py-1">
                           {item.children.map((child) => (
                             <Link
@@ -131,9 +160,9 @@ export default function Header() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`text-[14px] transition-colors py-0.5 ${
+                  className={`text-[14px] transition-colors py-2 ${
                     active
-                      ? "text-[#650D1B] font-bold border-b-2 border-[#650D1B]"
+                      ? "text-[#650D1B] font-semibold shadow-[inset_0_-2px_#bc914a]"
                       : "text-[#241B19] font-medium hover:text-[#650D1B]"
                   }`}
                 >
@@ -147,7 +176,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3">
             <button
               onClick={() => setEnquiryModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-[13px] font-semibold px-5 py-2 rounded-full shadow-xs hover:shadow transition-all group"
+              className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-[13px] font-semibold px-5 py-3 rounded-sm hover:shadow transition-all group"
             >
               <span>{navData.enquireButton.label}</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -158,13 +187,13 @@ export default function Header() {
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={() => setEnquiryModalOpen(true)}
-              className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-1.5 rounded-full"
+              className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-2 rounded-sm"
             >
               Enquire
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Menu"
+              aria-label="Toggle Menu" aria-expanded={mobileMenuOpen}
               className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5] transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -175,15 +204,18 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          {/* Overlay */}
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-
-          {/* Drawer content */}
-          <div className="fixed top-0 right-0 bottom-0 w-5/6 max-w-sm bg-[#ffffff] shadow-2xl z-50 flex flex-col p-6 overflow-y-auto animate-slideLeft">
+        <dialog
+          ref={drawer}
+          aria-label="Main navigation"
+          onCancel={() => setMobileMenuOpen(false)}
+          onClick={event => {
+            if (event.target === event.currentTarget || (event.target as Element).closest("a")) {
+              setMobileMenuOpen(false);
+            }
+          }}
+          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent backdrop:bg-black/60"
+        >
+          <div className="ml-auto flex h-full w-[90%] max-w-sm flex-col overflow-y-auto bg-[#fffdf9] p-5 shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-[#e7e5e4]">
               <LotusLogo />
               <button
@@ -287,7 +319,7 @@ export default function Header() {
               </div>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
 
       {/* Global Interactive Enquiry Modal */}

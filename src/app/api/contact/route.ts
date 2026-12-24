@@ -3,6 +3,15 @@ import { saveContactSubmission, getContactSubmissions } from "@/lib/submissions"
 import { sendContactNotification, sendContactConfirmation } from "@/lib/mailer";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 import { isAdminAuthorized } from "@/lib/admin-auth";
+import {
+  sanitizeName,
+  sanitizeEmail,
+  sanitizePhone,
+  sanitizeService,
+  sanitizeMessage,
+  validateEmail,
+  validatePhone,
+} from "@/lib/validation";
 
 const RATE_LIMIT = { limit: 10, windowMs: 60_000 }; // 10 submissions per minute per IP
 
@@ -22,45 +31,36 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, email, phone, service, message } = body;
 
+    // Sanitize inputs
+    const cleanName = sanitizeName(name);
+    const cleanEmail = sanitizeEmail(email);
+    const cleanPhone = sanitizePhone(phone);
+    const cleanService = sanitizeService(service);
+    const cleanMessage = sanitizeMessage(message);
+
     // Validate inputs
-    if (!name || typeof name !== "string" || !name.trim()) {
+    if (!cleanName) {
       return NextResponse.json(
         { success: false, error: "Name is required." },
         { status: 400 }
       );
     }
 
-    if (!email || typeof email !== "string" || !email.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Email is required." },
-        { status: 400 }
-      );
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
+    if (!cleanEmail || !validateEmail(cleanEmail)) {
       return NextResponse.json(
         { success: false, error: "Please enter a valid email address." },
         { status: 400 }
       );
     }
 
-    if (!phone || typeof phone !== "string" || !phone.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Phone number is required." },
-        { status: 400 }
-      );
-    }
-
-    const cleanPhone = phone.replace(/[^0-9+]/g, "");
-    if (cleanPhone.length < 8) {
+    if (!cleanPhone || !validatePhone(cleanPhone)) {
       return NextResponse.json(
         { success: false, error: "Please enter a valid phone number (at least 8 digits)." },
         { status: 400 }
       );
     }
 
-    if (!message || typeof message !== "string" || !message.trim()) {
+    if (!cleanMessage) {
       return NextResponse.json(
         { success: false, error: "Message is required." },
         { status: 400 }
@@ -68,11 +68,11 @@ export async function POST(request: NextRequest) {
     }
 
     const submission = await saveContactSubmission({
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      phone: phone.trim(),
-      service: service || "General Enquiry",
-      message: message.trim(),
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      service: cleanService || "General Enquiry",
+      message: cleanMessage,
     });
 
     try {

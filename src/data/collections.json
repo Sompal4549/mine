@@ -1,55 +1,87 @@
 {
   "hero": {
-    "sectionSubtitle": "OUR COLLECTIONS",
-    "title": "Timeless Creations of Heritage & Grace",
-    "description": "Discover curated handcrafted jewellery celebrating six decades of authentic Indian artistry, from royal bridal sets to everyday gold essentials.",
+    "sectionSubtitle": "HAMARE SANGRAH",
+    "title": "Har Occasion Ke Liye Sahi Gahna",
+    "description": "Paramparik gold jewellery se lekar bridal sets, durlabh regional designs aur jhumkas tak — har collection aapki pasand aur zaroorat ko dhyan mein rakhte hue taiyaar kiya gaya hai.",
     "necklaceImage": "/images/home/hero-necklace.jpg"
   },
   "collections": [
     {
-      "id": "lightweight-daily",
-      "name": "Lightweight & Daily Wear Essentials",
-      "subtitle": "Chains, Nose Pins & Pure Silver Payal",
-      "description": "Featherlight 22K daily gold chains, sparkling diamond nose pins, and 92.5 pure silver payals designed for everyday elegance, comfort, and affordable luxury.",
-      "image": "/images/gallery/gal-silver-payal.jpg",
-      "tag": "Daily Wear & Gifting",
-      "itemsCount": "50+ Light Designs"
+      "id": "traditional-jewellery",
+      "name": "Traditional Jewellery",
+      "subtitle": "Parivarik Parampara Ka Hisa",
+      "description": "Woh gahne jo aapke parivar ki yaadon ka hissa ban jate hain. Rasm-riwaj aur rasmo ke anusar banaye gaye paramparik designs, jo har ghar ki shaan banate hain.",
+      "image": "/images/gallery/gal-bangles-pair.jpg",
+      "tag": "Traditional Roots",
+      "itemsCount": "50+ Designs",
+      "cta": "Dekhiye Collection",
+      "href": "/gallery?cat=traditional-jewellery"
     },
     {
-      "id": "heritage-bridal",
-      "name": "The Heritage Bridal Collection",
-      "subtitle": "Royalty for Your Most Cherished Day",
-      "description": "Elaborate 22K gold chokers, multilayered haars, matching jhumkas and mathapattis set with uncut polki, rubies, and freshwater pearls.",
+      "id": "bridal-jewellery",
+      "name": "Bridal Jewellery",
+      "subtitle": "Dulhan Ke Liye Sabse Khaas Din",
+      "description": "Shaadi ke har ritual ke liye sahi haar, jhumka aur matha patti. Dulhan ki sundarta ko aur badhate hue bridal designs, jo dulhan ke liye yaadgaar ban jate hain.",
       "image": "/images/services/custom-gal-3.jpg",
       "tag": "Bridal Masterpiece",
-      "itemsCount": "24+ Exclusive Designs"
+      "itemsCount": "24+ Designs",
+      "cta": "Bridal Collection Dekhein",
+      "href": "/gallery?cat=bridal-jewellery"
     },
     {
-      "id": "regional-rare",
-      "name": "Rare & Regional Traditions",
-      "subtitle": "Ancestral Bhojpuri, Maithil & Awadhi Motifs",
-      "description": "Authentic Hansuli, Dholna, Thappa kadas, and classical temple nakshi patterns recreated with ancestral precision.",
+      "id": "rare-regional-designs",
+      "name": "Rare & Regional Designs",
+      "subtitle": "Durlabh Prantin Ke Motifs",
+      "description": "Bhojpuri, Maithil, Awadhi aur anya prantin ki woh durlabh naakshi jo aaj bhi haathon se sanjhaayi jaati hai. Aapki jadon ko jeevant rakhte hue.",
       "image": "/images/services/cust-gal-3.jpg",
       "tag": "Ancestral Roots",
-      "itemsCount": "18+ Cultural Designs"
+      "itemsCount": "18+ Designs",
+      "cta": "Jaaniye Rare Designs Ke Baare Mein",
+      "href": "/services/custom-jewellery-design"
     },
     {
-      "id": "antique-kadas",
-      "name": "Hand-forged Kadas & Bangles",
-      "subtitle": "Solid 22K Gold Heirloom Ornaments",
-      "description": "Hand-embossed floral and elephant head (Gajraaj) kadas forged to withstand generations of wear without bending or denting.",
+      "id": "custom-jewellery-creations",
+      "name": "Custom Jewellery Creations",
+      "subtitle": "Aapka Khayal, Aapka Design",
+      "description": "Aapka photo, screenshot, sketch ya idea — hum usse sach jewellery mein badalte hain. Aapki pasand hamari prathmikta hai.",
+      "image": "/images/services/custom-necklace-velvet.jpg",
+      "tag": "Personalised",
+      "itemsCount": "Custom On Demand",
+      "cta": "Custom Design Shuru Karein",
+      "href": "/services/custom-jewellery-design"
+    },
+    {
+      "id": "gold-necklaces",
+      "name": "Gold Necklaces",
+      "subtitle": "Har Outfit Ke Liye Sahi Haar",
+      "description": "Rojana pehne jaane wale halke haar se lekar shaadi ke bhare haar tak — har occasion ke liye gold necklace designs, jo aapki sujh ko nikhare.",
+      "image": "/images/gallery/gal-necklace-ruby.jpg",
+      "tag": "Gold Essentials",
+      "itemsCount": "40+ Designs",
+      "cta": "Gold Necklaces Dekhein",
+      "href": "/gallery?cat=gold-necklaces"
+    },
+    {
+      "id": "jhumkas-earrings",
+      "name": "Jhumkas & Earrings",
+      "subtitle": "Kaanon Ki Shobha Badhate Designs",
+      "description": "Paramparik jhumkas se lekar aadhunik earrings tak — har style ke liye sahi design, jo aapki sundarta ko aur nikharta hai.",
+      "image": "/images/gallery/gal-jhumkas.jpg",
+      "tag": "Ear Ornaments",
+      "itemsCount": "30+ Designs",
+      "cta": "Jhumkas Dekhein",
+      "href": "/gallery?cat=jhumkas-earrings"
+    },
+    {
+      "id": "bangles-ornaments",
+      "name": "Bangles & Traditional Ornaments",
+      "subtitle": "Haathon Ki Shaan, Peedhiyon Tak",
+      "description": "Haath-forged kadas, bangles aur paramparik aabhushan jo peedhiyon tak chalate hain. Mazboot aur sundar, jo parivar ki shaan banate hain.",
       "image": "/images/gallery/gal-bangles-pair.jpg",
-      "tag": "Generational Strength",
-      "itemsCount": "32+ Timeless Pairs"
-    },
-    {
-      "id": "gemstone-rings",
-      "name": "Precious Gemstone Rings & Pendants",
-      "subtitle": "Natural Rubies, Emeralds & Certified Diamonds",
-      "description": "Custom bezel and prong set gemstone creations that blend vintage royal court aesthetics with contemporary comfort.",
-      "image": "/images/gallery/gal-ring-ruby.jpg",
-      "tag": "Bespoke Luxury",
-      "itemsCount": "40+ Handset Pieces"
+      "tag": "Heirloom Bangles",
+      "itemsCount": "32+ Designs",
+      "cta": "Bangles Dekhein",
+      "href": "/gallery?cat=bangles-ornaments"
     }
   ]
 }

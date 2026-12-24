@@ -1,6 +1,6 @@
 {
   "name": "Shri Swami Jewellers",
-  "tagline": "Legacy of Trust. Art of Craftsmanship.",
+  "tagline": "Aapki Pasand, Hamari Karigari.",
   "foundingYear": 1966,
   "founder": "Shri Swamy Nath Sah",
   "phone": "+918595355297",
@@ -37,23 +37,23 @@
     "instagram": "https://instagram.com/shriswamijewellers",
     "facebook": "https://facebook.com/shriswamijewellers",
     "youtube": "https://youtube.com/@shriswamijewellers",
-    "whatsapp": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20have%20an%20enquiry"
+    "whatsapp": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20discuss%20my%20jewellery%20requirement."
   },
   "regions": [
     {
       "name": "Delhi NCR",
       "tag": "Store & Doorstep Service",
-      "description": "Complete showroom, custom design consultations and urgent doorstep repair across Delhi NCR."
+      "description": "Complete showroom, custom design consultations aur urgent doorstep repair across Delhi NCR."
     },
     {
       "name": "Chhapra",
       "state": "Bihar",
-      "description": "Generations of trust serving families across Saran division for authentic regional designs."
+      "description": "Saran division ke pariwar ko generations ka trust, authentic regional designs ke saath."
     },
     {
       "name": "Siwan",
       "state": "Bihar",
-      "description": "Trusted craftsmanship for heirloom jewellery, bridal sets, and traditional restorations."
+      "description": "Heirloom jewellery, bridal sets, aur traditional restorations ke liye trusted craftsmanship."
     }
   ],
   "ancestralRoots": "Shitalpur, Ekma, Saran, Bihar"

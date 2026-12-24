@@ -1,18 +1,18 @@
 {
   "hero": {
-    "sectionSubtitle": "CONTACT US",
-    "title": "We're Here to Help",
-    "description": "Have a question, request or need assistance? Our team at Shri Swami Jewellers is just a call or message away.",
+    "sectionSubtitle": "HAMARE SAATH JUDEN",
+    "title": "Hum Sunne Ke Liye Taiyaar Hain",
+    "description": "Koi sawal, request ya madad ki zaroorat? Shri Swami Jewellers ki team bas ek call ya message door hai. Aapki pasand hamari prathmikta hai.",
     "necklaceImage": "/images/banners/hero-necklace.webp"
   },
   "getInTouch": {
-    "sectionSubtitle": "GET IN TOUCH",
+    "sectionSubtitle": "BAAT KAREIN",
     "channels": [
       {
         "type": "phone",
-        "title": "Call Us",
+        "title": "Call Karein",
         "primary": "+91 85953 55297",
-        "secondary": "+91 76782 21037 | +91 98998 02818 (Mon – Sat: 10:00 AM – 8:00 PM)",
+        "secondary": "+91 76782 21037 | +91 98998 02818 (Som – Shanivar: Subah 10:00 se Raat 8:00 baje tak)",
         "actionUrl": "tel:+918595355297",
         "numbers": [
           { "display": "+91 85953 55297", "tel": "tel:+918595355297", "wa": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20have%20an%20enquiry" },
@@ -23,10 +23,10 @@
       },
       {
         "type": "whatsapp",
-        "title": "Chat on WhatsApp",
+        "title": "WhatsApp Par Baat Karein",
         "primary": "+91 85953 55297 / 7678221037 / 9899802818",
-        "secondary": "All 3 numbers available on WhatsApp for instant assistance",
-        "actionText": "Chat on WhatsApp",
+        "secondary": "Sabhi 3 number WhatsApp par instant help ke liye available hain",
+        "actionText": "WhatsApp Par Baat Karein",
         "actionUrl": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20have%20an%20enquiry",
         "numbers": [
           { "display": "+91 85953 55297", "wa": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20have%20an%20enquiry" },
@@ -37,25 +37,25 @@
       },
       {
         "type": "address",
-        "title": "Visit Our Store",
+        "title": "Store Aayein",
         "primary": "123, Heritage Market,",
-        "secondary": "Delhi – 110001",
+        "secondary": "Dilli – 110001",
         "actionUrl": "https://maps.google.com/?q=123+Heritage+Market+Delhi",
         "icon": "mapPin"
       },
       {
         "type": "email",
-        "title": "Email Us",
+        "title": "Email Karein",
         "primary": "somfrontenddeveloper@gmail.com",
-        "secondary": "Quick response within 24 hours",
+        "secondary": "Jaldi response ke liye",
         "actionUrl": "mailto:somfrontenddeveloper@gmail.com",
         "icon": "mail"
       }
     ]
   },
   "form": {
-    "sectionSubtitle": "SEND US A MESSAGE",
-    "subtitle": "Fill in the form below and we'll get back to you shortly.",
+    "sectionSubtitle": "HAMARE SAATH MESSAGE BHEJEIN",
+    "subtitle": "Niche diye gaye form ko bharein, hum jaldi aapko wapas call karenge.",
     "services": [
       "Custom Jewellery Design",
       "Jewellery Repair & Restoration",
@@ -63,21 +63,21 @@
       "Traditional Jewellery Making",
       "Urgent Doorstep Jewellery Repair",
       "Rare Regional Design Recreation",
-      "Other Enquiry"
+      "Any Other Enquiry"
     ],
-    "buttonText": "Send Message"
+    "buttonText": "Message Bhejein"
   },
   "findUs": {
-    "sectionSubtitle": "FIND US",
-    "title": "Visit Our Store",
-    "description": "Experience the legacy and craftsmanship in person at our store.",
-    "buttonText": "Get Directions",
+    "sectionSubtitle": "HUMEIN Dhundhein",
+    "title": "Store Aayein",
+    "description": "Legacy aur karigari ko dekhne ke liye apne store par aayein.",
+    "buttonText": "Directions Leayein",
     "mapUrl": "https://maps.google.com/?q=123+Heritage+Market+Delhi",
     "mapEmbedUrl": "https://maps.google.com/maps?q=123+Heritage+Market+Delhi&t=&z=14&ie=UTF8&iwloc=&output=embed",
     "storeImage": "/images/contact/storefront-building.webp",
     "regionalBranches": [
       {
-        "city": "Delhi NCR (Flagship Showroom)",
+        "city": "Delhi NCR (Main Showroom)",
         "address": "123, Heritage Market, Connaught Place / Karol Bagh corridor, Delhi – 110001",
         "phone": "+91 85953 55297"
       },
@@ -93,30 +93,30 @@
       },
       {
         "city": "Ancestral Roots",
-        "address": "Shitalpur, Ekma, Saran, Bihar — Where the legacy began in 1966 with Shri Swamy Nath Sah",
+        "address": "Shitalpur, Ekma, Saran, Bihar — Jahan iski shuruat hui thi 1966 mein Shri Swamy Nath Sah dwara",
         "phone": "+91 85953 55297 / +91 76782 21037"
       }
     ]
   },
   "trustBadges": [
     {
-      "title": "Trusted Since 1966",
-      "subtitle": "Over 60 Years of Legacy",
+      "title": "1966 Se Trusted",
+      "subtitle": "60 Saal Ki Virasat",
       "icon": "diamond"
     },
     {
       "title": "Premium Quality",
-      "subtitle": "Assured Purity",
+      "subtitle": "Pure Gold Ka Bharosa",
       "icon": "shieldCheck"
     },
     {
       "title": "Personalized Service",
-      "subtitle": "With Care",
+      "subtitle": "Dil Se Dekh Bhaal",
       "icon": "handshake"
     },
     {
-      "title": "Tradition & Trust",
-      "subtitle": "In Every Piece",
+      "title": "Parampara Aur Trust",
+      "subtitle": "Har Tukde Mein",
       "icon": "gem"
     }
   ]

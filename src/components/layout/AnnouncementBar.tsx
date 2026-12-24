@@ -1,31 +1,21 @@
-import React from "react";
-import { Phone, MapPin, Clock } from "lucide-react";
-import siteData from "@/data/site.json";
+﻿import Link from "next/link";
+import { Activity, MapPin, Phone } from "lucide-react";
+import site from "@/data/site.json";
 
 export default function AnnouncementBar() {
   return (
-    <div className="w-full bg-[#520914] text-white text-[11px] sm:text-[12px] py-1.5 px-4 sm:px-8 select-none border-b border-[#C18A32]/30 shadow-xs relative z-30">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        {/* LEFT: Serving Locations & Legacy */}
-        <div className="flex items-center gap-2 text-[#ffffff]/95 text-[11px] sm:text-xs">
-          <MapPin className="w-3.5 h-3.5 text-[#D8A84E] flex-shrink-0" />
-          <span>Serving Delhi NCR • Chhapra • Siwan</span>
-          <span className="text-[#D8A84E]/50 mx-1">|</span>
-          <span className="text-[#D8A84E] font-medium hidden sm:inline">Legacy Since 1966</span>
-        </div>
-
-        {/* RIGHT: Working Hours & Clean Direct Contact */}
-        <div className="flex items-center gap-4 text-[11px] sm:text-xs">
-          <div className="hidden md:flex items-center gap-1.5 text-[#f4f4f5]/90">
-            <Clock className="w-3.5 h-3.5 text-[#D8A84E]" />
-            <span>Mon – Sat: 10:30 AM – 8:30 PM</span>
-          </div>
-          <a
-            href={`tel:${siteData.phone}`}
-            className="flex items-center gap-1.5 text-[#f4f4f5] hover:text-[#D8A84E] font-medium transition-colors"
-          >
-            <Phone className="w-3 h-3 text-[#D8A84E]" />
-            <span>{siteData.phone}</span>
+    <div className="bg-[#460b18] text-[11px] font-medium text-[#fff6e8] sm:text-xs">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-8 xl:px-14">
+        <Link href="/contact" className="flex min-h-9 items-center gap-2 hover:underline">
+          <MapPin size={14} className="text-[#ecc889]" /> Delhi NCR · Chhapra · Siwan
+        </Link>
+        <span className="hidden lg:block">Three generations of craftsmanship · Since 1966</span>
+        <div className="flex items-center gap-5">
+          <Link href="/live-metal-rates" className="flex min-h-9 items-center gap-2 text-[#f5d69e] hover:underline">
+            <Activity size={14} /> Live Rates
+          </Link>
+          <a href={`tel:${site.phone}`} className="hidden items-center gap-2 border-l border-white/30 pl-5 hover:underline sm:flex">
+            <Phone size={13} /> {site.displayPhone}
           </a>
         </div>
       </div>

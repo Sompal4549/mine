@@ -1,58 +1,58 @@
 {
   "custom-jewellery-design": {
     "slug": "custom-jewellery-design",
-    "badge": "OUR SERVICES",
+    "badge": "HAMARI SEVAAYEN",
     "title": "Custom Jewellery Design",
-    "heroSubtitle": "Turn your ideas into timeless jewellery with our expert craftsmanship.",
+    "heroSubtitle": "Aapka khayal, aapka design. Hum usse sach jewellery mein badalenge.",
     "heroImage": "/images/services/services-hero-banner.webp",
-    "introHeading": "Your Vision, Our Craftsmanship",
+    "introHeading": "Aapka Vichaar, Hamari Karigari",
     "introDescription": [
-      "At Shri Swami Jewellers, we believe every piece of jewellery should tell a story — your story. Our custom jewellery design service allows you to bring your unique ideas, inspirations or family heirlooms to life, crafted with precision and care."
+      "Har gahna ek kahani sunata hai — aapki kahani. Shri Swami Jewellers mein hum aapke alag vichaar, prerna ya parivarik heirloom ko jeevant karte hain, dekh bhaal aur satarkta ke saath."
     ],
     "features": [
-      "Personalized designs for every occasion",
-      "Blend of traditional and contemporary styles",
-      "Expert guidance from our veteran artisans",
-      "Premium quality and perfect finish"
+      "Aapki pasand ke anusar personalised design",
+      "Paramparik aur aadhunik style ka mishran",
+      "Veteran karigaron se expert margdarshan",
+      "Premium quality aur perfect finish"
     ],
     "featureImage": "/images/services/custom-necklace-velvet.jpg",
-    "ctaButtonText": "Start Your Custom Design",
-    "processTitle": "Our Custom Design Process",
-    "processSubtitle": "A seamless journey from your idea to a masterpiece",
+    "ctaButtonText": "Apna Design WhatsApp Par Bhejein",
+    "processTitle": "Hamara Custom Design Process",
+    "processSubtitle": "Aapke vichaar se ek masterpiece tak ka saral safar",
     "processSteps": [
       {
         "step": 1,
-        "title": "1. Share Your Idea",
-        "description": "Tell us your design preferences or share a reference image.",
+        "title": "1. Apna Vichaar Share Karein",
+        "description": "Apna design preference ya reference image share karein.",
         "icon": "message"
       },
       {
         "step": 2,
-        "title": "2. Design & Concept",
-        "description": "Our experts create a custom design for you.",
+        "title": "2. Design Aur Concept",
+        "description": "Hamare expert aapke liye custom design taiyaar karenge.",
         "icon": "diamond"
       },
       {
         "step": 3,
-        "title": "3. Review & Refine",
-        "description": "Get the design, suggest changes if needed.",
+        "title": "3. Review Aur Refine",
+        "description": "Design lein, zaroor anusar badlav sujhaayein.",
         "icon": "necklace"
       },
       {
         "step": 4,
         "title": "4. Crafting",
-        "description": "Our artisans bring the design to life.",
+        "description": "Hamare karigar design ko jeevant karenge.",
         "icon": "hammer"
       },
       {
         "step": 5,
-        "title": "5. Wear Forever",
-        "description": "Receive your unique piece with complete trust.",
+        "title": "5. Hamesha Ke Liye Pehnein",
+        "description": "Apna unique piece bharose ke saath praapt karein.",
         "icon": "gift"
       }
     ],
-    "galleryTitle": "Our Custom Designs Gallery",
-    "gallerySubtitle": "A glimpse of our bespoke creations",
+    "galleryTitle": "Hamare Custom Designs Gallery",
+    "gallerySubtitle": "Hamari bespoke creations ki ek jhalak",
     "galleryImages": [
       {
         "src": "/images/services/custom-gal-1.jpg",
@@ -75,32 +75,32 @@
         "title": "Multi-tier Bridal Diamond Set"
       }
     ],
-    "whyChooseHeading": "Why Custom Design With Shri Swami Jewellers?",
+    "whyChooseHeading": "Shri Swami Jewellers Se Custom Design Kyun Banwayein?",
     "whyChoosePillars": [
       {
         "title": "Bespoke Tailoring",
-        "description": "Every curve and stone position modeled to your exact preferences.",
+        "description": "Har curve aur stone position aapke exact preference ke anusar.",
         "icon": "diamond"
       },
       {
         "title": "Rare Regional Patterns",
-        "description": "Expertise in Bhojpuri, Maithil, Bihari and classical Awadhi motifs.",
+        "description": "Bhojpuri, Maithil, Bihari aur classical Awadhi motifs mein maharat.",
         "icon": "crown"
       },
       {
         "title": "Transparent Gold Weight",
-        "description": "Exact accounting of net gold weight and gemstone caratage.",
+        "description": "Net gold weight aur gemstone caratage ka sahi hisaab.",
         "icon": "shield"
       },
       {
         "title": "Lifetime Polish & Care",
-        "description": "Complimentary cleaning and prong checks for all custom creations.",
+        "description": "Sabhi custom creations ke liye complimentary cleaning aur prong checks.",
         "icon": "award"
       }
     ],
     "bottomCta": {
-      "title": "Have a Unique Design in Mind?",
-      "subtitle": "Let's create something extraordinary together.",
+      "title": "Kuch Unique Design Mein Hai?",
+      "subtitle": "Milkar kuch extraordinary banate hain.",
       "buttonText": "Chat on WhatsApp",
       "giftBoxImage": "/images/services/gift-box.jpg",
       "whatsappMessage": "Hello Shri Swami Jewellers, I want to create a custom jewellery design.",
@@ -108,106 +108,106 @@
     },
     "faqs": [
       {
-        "question": "Can I bring my own sketch, photo or Pinterest reference?",
-        "answer": "Yes, absolutely! You can share any photo, sketch, or heirloom piece. Our master artisans will translate it into a production CAD sketch and discuss exact dimensions and metal weight."
+        "question": "Kya main apna sketch, photo ya Pinterest reference la sakta hoon?",
+        "answer": "Haan, bilkul! Aap koi bhi photo, sketch ya heirloom piece share kar sakte hain. Hamare master artisans ise production CAD sketch mein badalenge aur exact dimensions aur metal weight discuss karenge."
       },
       {
-        "question": "Can I use my old family gold for making a new custom design?",
-        "answer": "Yes. We can melt and purify your old family gold or credit its market purity value towards your new custom ornament, carrying forward your sentimental family heritage."
+        "question": "Kya main apna purana parivarik gold naye custom design mein use kar sakta hoon?",
+        "answer": "Haan. Hum aapka purana gold melt aur purify kar sakte hain ya uski market purity value naye custom ornament ki taraf credit kar sakte hain, apne pariwari virasat ko aage badhate hue."
       },
       {
-        "question": "How long does a custom jewellery design take?",
-        "answer": "Typical custom creations take between 7 to 14 days depending on the intricacy of hand-carving and stone setting. Urgent wedding orders can be expedited."
+        "question": "Custom jewellery design mein kitna time lagta hai?",
+        "answer": "Typical custom creations mein 7 se 14 din lagte hain, hand-carving aur stone setting ki intricacy ke hisaab se. Urgent wedding orders ko expedite kiya ja sakta hai."
       }
     ],
     "heroBanner": "/images/banners/hero-craftsmanship.webp"
   },
   "jewellery-repair": {
     "slug": "jewellery-repair",
-    "badge": "JEWELLERY REPAIR & RESTORATION",
-    "title": "Bring Your Jewellery Back to Life",
-    "heroSubtitle": "With expert care and craftsmanship, we restore the beauty and value of your precious jewellery.",
+    "badge": "JEWELLERY REPAIR AUR RESTORATION",
+    "title": "Apne Gahne Ko Phir Se Chamkayein",
+    "heroSubtitle": "Expert dekh bhaal aur karigari ke saath, hum aapke keemti gahne ki sundarta aur value wapas laate hain.",
     "heroImage": "/images/services/services-hero-banner.webp",
-    "introHeading": "Our Repair Services",
+    "introHeading": "Hamara Repair Process",
     "introDescription": [
-      "From minor fixes to complete restoration, we handle all types of jewellery with utmost care."
+      "Minor fixes se lekar complete restoration tak, hum sabhi prakar ke gahno ko dekh bhaal ke saath handle karte hain."
     ],
     "repairOfferings": [
       {
         "title": "Chain & Clasp Repair",
         "icon": "diamond",
-        "description": "Fixing snapped gold chains, broken safety hooks, and spring clasps."
+        "description": "Toote gold chain, broken safety hook, aur spring clasps theek karna."
       },
       {
         "title": "Ring Resizing",
         "icon": "ring",
-        "description": "Enlarging or reducing ring sizes seamlessly without compromising settings."
+        "description": "Ring size bade ya chhote karna, settings ko compromise kiye bina."
       },
       {
         "title": "Bangle Repair",
         "icon": "circle",
-        "description": "Reshaping dented or bent kadas, soldering worn joints, and hinge tightening."
+        "description": "Dente ya mote kadas ko reshape karna, worn joints solder karna, aur hinge tight karna."
       },
       {
         "title": "Stone Setting & Replacement",
         "icon": "sparkles",
-        "description": "Resetting loose diamonds, replacing fallen rubies, emeralds or pearls."
+        "description": "Loose diamonds reset karna, gira huye rubies, emeralds ya pearls replace karna."
       },
       {
         "title": "Polish & Refurbishment",
         "icon": "award",
-        "description": "Deep ultrasonic grime removal, high-luster polishing, and micro-gold plating."
+        "description": "Deep ultrasonic grime removal, high-luster polishing, aur micro-gold plating."
       },
       {
         "title": "Antique Jewellery Restoration",
         "icon": "crown",
-        "description": "Restoring fragile 50+ year old family heirlooms preserving original antique charm."
+        "description": "50+ saal purane parivarik heirlooms ko restore karna, unki asli antique charm save karte hue."
       }
     ],
-    "ctaButtonText": "Get a Free Repair Estimate",
+    "ctaButtonText": "Repair Estimate Leayein",
     "beforeAfter": {
-      "title": "Before & After Restoration",
+      "title": "Pehle Aur Baad - Restoration",
       "subtitle": "Expert Repair. Lasting Beauty.",
       "beforeImage": "/images/services/repair-before.jpg",
       "afterImage": "/images/services/repair-after.jpg",
       "combinedImage": "/images/services/repair-before-after-combined.jpg"
     },
-    "processTitle": "Our Repair Process",
-    "processSubtitle": "Simple, transparent, and trusted restoration workflow",
+    "processTitle": "Hamara Repair Process",
+    "processSubtitle": "Simple, transparent, aur trusted restoration workflow",
     "processSteps": [
       {
         "step": 1,
-        "title": "1. Share Your Issue",
-        "description": "Upload a photo or visit our store",
+        "title": "1. Apni Samasya Share Karein",
+        "description": "Photo upload karein ya store visit karein",
         "icon": "camera"
       },
       {
         "step": 2,
         "title": "2. Expert Assessment",
-        "description": "We evaluate the condition",
+        "description": "Hum condition evaluate karenge",
         "icon": "search"
       },
       {
         "step": 3,
         "title": "3. Professional Repair",
-        "description": "With precision & care",
+        "description": "Satarkta aur dekh bhaal ke saath",
         "icon": "tools"
       },
       {
         "step": 4,
         "title": "4. Quality Check",
-        "description": "Ensuring perfection",
+        "description": "Perfection ensure karna",
         "icon": "shieldCheck"
       },
       {
         "step": 5,
         "title": "5. Safe Return",
-        "description": "Your jewellery, as good as new",
+        "description": "Aapka gahna, jaise naya",
         "icon": "package"
       }
     ],
-    "whyChooseHeading": "Why Choose Shri Swami Jewellers?",
-    "whyChooseSubtitle": "Because your jewellery deserves the best care.",
+    "whyChooseHeading": "Shri Swami Jewellers Kyun Chunein?",
+    "whyChooseSubtitle": "Kyunki aapke gahne ki sabse acchi dekh bhaal hogi.",
     "whyChoosePillars": [
       {
         "title": "Expert Craftsmanship",
@@ -216,30 +216,30 @@
       },
       {
         "title": "Trusted for Generations",
-        "description": "60 years of family trust — zero risk of metal swapping or dilution.",
+        "description": "60 saal ka pariwari bharosa — zero risk of metal swapping ya dilution.",
         "icon": "shield"
       },
       {
         "title": "Careful Handling of Every Piece",
-        "description": "Individual velvet trays and digital weight verification before & after.",
+        "description": "Individual velvet trays aur digital weight verification before & after.",
         "icon": "award"
       },
       {
         "title": "Transparent Pricing",
-        "description": "Clear estimate upfront with no hidden surcharges or surprise costs.",
+        "description": "Clear estimate upfront bina kisi hidden surcharge ya surprise cost ke.",
         "icon": "handshake"
       }
     ],
     "bottomCta": {
-      "title": "Restore the Beauty of Your Jewellery Today",
-      "subtitle": "Visit our store or get in touch for expert repair services.",
+      "title": "Aaj Hi Apne Gahne Ki Sundarta Wapas Lainein",
+      "subtitle": "Store visit karein ya expert repair services ke liye sampark karein.",
       "buttonText": "Chat on WhatsApp",
       "whatsappMessage": "Hello Shri Swami Jewellers, I need jewellery repair/restoration assistance.",
       "bgBanner": "/images/banners/banner-repair-cta.webp"
     },
     "doorstepService": {
       "title": "Urgent Doorstep Jewellery Repair",
-      "description": "Can't visit our store? Jewellery broke right before an event? Our mobile craftsman carries specialized portable tools right to your home in Delhi NCR, Chhapra or Siwan for emergency clasp repairs, minor soldering, and ring resizing.",
+      "description": "Store nahi aa sakte? Gahna kisi event se pehle toot gaya? Hamara mobile craftsman portable tools lekar aapke ghar Delhi NCR, Chhapra ya Siwan mein aayega — emergency clasp repairs, minor soldering, aur ring resizing ke liye.",
       "features": [
         "Same-Day Dispatch",
         "Repair in Front of You",
@@ -248,16 +248,16 @@
     },
     "faqs": [
       {
-        "question": "Is it safe to give antique or delicate family jewellery for repair?",
-        "answer": "Yes. We photograph and weigh your ornament in your presence before starting work. Every repair is carried out in-house by master goldsmiths under strict supervision."
+        "question": "Kya nazuk ya purane parivarik gahne ko repair ke liye dena safe hai?",
+        "answer": "Haan. Hum aapke samne hi ornament ko photograph aur weigh karenge. Sabhi repair in-house master goldsmiths dwara strict supervision mein kiye jayenge."
       },
       {
-        "question": "How quickly can you do urgent doorstep repair?",
-        "answer": "For emergency requests in Delhi NCR, Chhapra, and Siwan, our goldsmith can arrive within 2 to 4 hours based on location to fix clasps, broken chains, and urgent earring pins."
+        "question": "Urgent doorstep repair kitni jaldi ho sakta hai?",
+        "answer": "Delhi NCR, Chhapra, aur Siwan mein emergency requests ke liye, hamara goldsmith 2 se 4 ghante mein pahunch sakta hai location ke hisaab se, clasps, toote chain, aur urgent earring pins theek karne ke liye."
       },
       {
-        "question": "What is the cost of repairing a broken gold chain or ring resize?",
-        "answer": "Basic solder and clasp fixes start from ₹250 to ₹500. Exact charges depend on whether gold solder or extra metal addition is needed, and we quote transparently upfront."
+        "question": "Tute gold chain ya ring resize ki cost kya hai?",
+        "answer": "Basic solder aur clasp fixes ₹250 se ₹500 se shuru hote hain. Exact charges is baat par depend karenge ki gold solder ya extra metal addition chahiye ya nahi, aur hum upfront transparently quote karenge."
       }
     ],
     "heroBanner": "/images/banners/hero-repair.webp"
@@ -265,36 +265,36 @@
   "jewellery-customization": {
     "slug": "jewellery-customization",
     "badge": "JEWELLERY CUSTOMIZATION",
-    "title": "Your Dream Jewellery, Our Craftsmanship",
-    "heroSubtitle": "Turn your ideas into timeless jewellery with our bespoke customization services.",
+    "title": "Aapka Sapna, Hamari Karigari",
+    "heroSubtitle": "Aapke vichaar ko sach jewellery mein badalne ke liye hamari bespoke customization services.",
     "heroImage": "/images/services/services-hero-banner.webp",
     "whyChooseCustomization": {
-      "title": "Why Choose Our Customization Service?",
+      "title": "Hamari Customization Service Kyun Chunein?",
       "pillars": [
         {
           "title": "Personalized Designs",
-          "description": "Create jewellery that reflects your style",
+          "description": "Aapka style reflect karne wala gahna banwayein",
           "icon": "diamond"
         },
         {
           "title": "Traditional Expertise",
-          "description": "Blend tradition with modern taste",
+          "description": "Parampara ko aadhi swaad ke saath milayein",
           "icon": "temple"
         },
         {
           "title": "Premium Quality",
-          "description": "Exceptional craftsmanship with finest quality",
+          "description": "Sabse acchi quality ke saath expert karigari",
           "icon": "shield"
         },
         {
           "title": "Endless Possibilities",
-          "description": "From heirloom pieces to contemporary designs",
+          "description": "Heirloom pieces se lekar contemporary designs tak",
           "icon": "infinity"
         }
       ]
     },
-    "processTitle": "Our Customization Process",
-    "processSubtitle": "A simple and seamless journey from idea to reality",
+    "processTitle": "Hamara Customization Process",
+    "processSubtitle": "Vichaar se reality tak ka saral aur seamless safar",
     "processSteps": [
       {
         "step": 1,
@@ -328,7 +328,7 @@
       }
     ],
     "galleryTitle": "Custom Creations Gallery",
-    "gallerySubtitle": "A glimpse of our bespoke jewellery",
+    "gallerySubtitle": "Hamari bespoke jewellery ki ek jhalak",
     "galleryImages": [
       {
         "src": "/images/services/cust-gal-1.jpg",
@@ -357,79 +357,79 @@
       }
     ],
     "bottomCta": {
-      "title": "Have a Unique Design in Mind?",
-      "subtitle": "Let's create something extraordinary together.",
+      "title": "Kuch Unique Design Mein Hai?",
+      "subtitle": "Milkar kuch extraordinary banate hain.",
       "buttonText": "Chat on WhatsApp",
-      "subtext": "or fill the enquiry form",
+      "subtext": "ya enquiry form bharein",
       "whatsappMessage": "Hello Shri Swami Jewellers, I want to customize my existing jewellery.",
       "bgBanner": "/images/banners/banner-custom-cta.webp"
     },
     "faqs": [
       {
-        "question": "Can I convert heavy traditional jewellery into modern lightweight wearable pieces?",
-        "answer": "Yes! Many clients bring heavy wedding necklaces and we split or remodel them into elegant everyday pendants, lightweight bracelets, or contemporary cocktail rings."
+        "question": "Kya main bhare traditional jewellery ko modern lightweight wearable pieces mein convert kar sakta hoon?",
+        "answer": "Haan! Bahut se clients bhare wedding necklaces laate hain aur hum unhein elegant everyday pendants, lightweight bracelets, ya contemporary cocktail rings mein split ya remodel karte hain."
       },
       {
-        "question": "How do you ensure the purity of the remade gold jewellery?",
-        "answer": "We melt the gold in your presence or run an authorized XRF spectrometer test to record the exact karats (22K / 18K) before remodeling, ensuring 100% purity guarantee."
+        "question": "Remade gold jewellery ki purity kaise ensure karte hain?",
+        "answer": "Hum gold ko aapke samne melt karte hain ya authorized XRF spectrometer test karte hain exact karats (22K / 18K) record karne ke liye, 100% purity guarantee ke saath remodeling se pehle."
       }
     ],
     "heroBanner": "/images/banners/hero-craftsmanship.webp"
   },
   "jewellery-making": {
     "slug": "jewellery-making",
-    "badge": "OUR SERVICES",
+    "badge": "HAMARI SEVAAYEN",
     "title": "Traditional Jewellery Making",
-    "heroSubtitle": "Handcrafted jewellery using traditional techniques with fine detailing and long-lasting quality.",
+    "heroSubtitle": "Paramparik techniques se haath se banaye gaye gahne, fine detailing aur lambe samay tak chalne wali quality ke saath.",
     "heroImage": "/images/services/services-hero-banner.webp",
-    "introHeading": "Ancestral Craftsmanship Preserved Since 1966",
+    "introHeading": "1966 Se Sanrakshit Parivarik Karigari",
     "introDescription": [
-      "Founded by Shri Swamy Nath Sah six decades ago, our workshop upholds the sacred art of traditional Indian goldsmithing. Every bangle, kada, and necklace is hand-forged using classical hammers, dies, and hand filigree work that machine manufacturing can never replicate."
+      "Shri Swamy Nath Sah dwara chheh dashak pehle shuru kiya gaya hamara workshop, traditional Indian goldsmithing ki pavitra kala ko banaaye hue hai. Har bangle, kada, aur necklace haath-se forged hota hai classical hammers, dies, aur hand filigree work ke saath jo machine manufacturing kabhi replicate nahi kar sakti."
     ],
     "features": [
-      "100% Hand-forged pure 22K and 18K Hallmarked gold",
-      "Intricate filigree (Tarakashi) and traditional embossing (Thappa)",
-      "Authentic Jadau, Polki, and natural gemstone setting",
-      "Built for generational longevity and family heirloom inheritance"
+      "100% Hand-forged pure 22K aur 18K Hallmarked gold",
+      "Intricate filigree (Tarakashi) aur traditional embossing (Thappa)",
+      "Authentic Jadau, Polki, aur natural gemstone setting",
+      "Generational longevity aur family heirloom inheritance ke liye bana"
     ],
     "featureImage": "/images/about/gold-bangles-craft.jpg",
-    "ctaButtonText": "Order Handcrafted Jewellery",
-    "processTitle": "Our Traditional Making Process",
-    "processSubtitle": "The sacred metallurgical transformation from raw gold to royal masterpiece",
+    "ctaButtonText": "Handcrafted Jewellery Order Karein",
+    "processTitle": "Hamara Traditional Making Process",
+    "processSubtitle": "Raw gold se royal masterpiece tak ka pavitra metallurgical transformation",
     "processSteps": [
       {
         "step": 1,
         "title": "1. Purity Assay & Smelting",
-        "description": "Crucible smelting of pure certified 24K and 22K gold bullion.",
+        "description": "Pure certified 24K aur 22K gold bullion ka crucible smelting.",
         "icon": "flame"
       },
       {
         "step": 2,
         "title": "2. Hand Wire Drawing & Forging",
-        "description": "Traditional anvil hammering and manual rolling to create metal sheets.",
+        "description": "Traditional anvil hammering aur manual rolling metal sheets banane ke liye.",
         "icon": "hammer"
       },
       {
         "step": 3,
         "title": "3. Hand Carving & Filigree",
-        "description": "Micro-soldering delicate gold wires and embossing regional motifs.",
+        "description": "Delicate gold wires ka micro-soldering aur regional motifs ka embossing.",
         "icon": "sparkles"
       },
       {
         "step": 4,
         "title": "4. Stone Inlay & Jadau Work",
-        "description": "Traditional 24K gold foil (kundan) setting of rubies, emeralds, and polki.",
+        "description": "Traditional 24K gold foil (kundan) setting rubies, emeralds, aur polki ka.",
         "icon": "diamond"
       },
       {
         "step": 5,
         "title": "5. BIS Hallmarking & Luster Polish",
-        "description": "Final inspection, govt BIS hallmarking stamp, and mirror hand buffing.",
+        "description": "Final inspection, govt BIS hallmarking stamp, aur mirror hand buffing.",
         "icon": "shieldCheck"
       }
     ],
     "galleryTitle": "Master Creations Gallery",
-    "gallerySubtitle": "Traditional hand-forged jewellery from our workshop",
+    "gallerySubtitle": "Hamare workshop se traditional hand-forged jewellery",
     "galleryImages": [
       {
         "src": "/images/gallery/gal-bangles-pair.jpg",
@@ -452,44 +452,44 @@
         "title": "Handcrafted Ruby Ring"
       }
     ],
-    "whyChooseHeading": "Why Choose Handmade Over Machine Jewellery?",
+    "whyChooseHeading": "Machine Jewellery Se Handmade Kyun Behtar Hai?",
     "whyChoosePillars": [
       {
         "title": "Superior Density & Strength",
-        "description": "Hand-forged gold is denser, resists bending, and does not crack like cast machine gold.",
+        "description": "Hand-forged gold zyada dense hota hai, bend resist karta hai, aur machine gold ki tarah crack nahi hota.",
         "icon": "shield"
       },
       {
         "title": "Unique Soul & Individuality",
-        "description": "No two handmade ornaments are identical; each bears the unique touch of the master artisan.",
+        "description": "Koi bhi do handmade ornaments identical nahi hote; har ek mein master artisan ka unique touch hota hai.",
         "icon": "gem"
       },
       {
         "title": "True Heirloom Value",
-        "description": "Crafted to be passed down through mother to daughter for three or more generations.",
+        "description": "Maa se beti ko peedhiyon tak pass karne ke liye bana gaya.",
         "icon": "award"
       },
       {
         "title": "Preserving Indian Heritage",
-        "description": "Supporting native artisans who keep ancient goldsmithing skills alive.",
+        "description": "Native artisans ko support karna jo prachin goldsmithing skills ko zinda rakhte hain.",
         "icon": "users"
       }
     ],
     "bottomCta": {
-      "title": "Commission a Handcrafted Masterpiece",
-      "subtitle": "Talk directly to our master craftsmen to create your family heirloom.",
+      "title": "Ek Handcrafted Masterpiece Commission Karein",
+      "subtitle": "Apne family heirloom ko banana ke liye seedhe master karigaron se baat karein.",
       "buttonText": "Chat on WhatsApp",
       "whatsappMessage": "Hello Shri Swami Jewellers, I want to commission handcrafted traditional jewellery.",
       "bgBanner": "/images/banners/banner-custom-cta.webp"
     },
     "faqs": [
       {
-        "question": "Is your handcrafted jewellery certified with BIS Hallmarking?",
-        "answer": "Yes, 100%. Every ornament we forge is stamped with government BIS Hallmarking including 6-digit HUID code, 22K (916) or 18K (750) purity marks."
+        "question": "Kya aapka handcrafted jewellery BIS Hallmarking certified hai?",
+        "answer": "Haan, 100%. Har ornament jisne hum forge kiya hai, usme government BIS Hallmarking stamp hota hai jisme 6-digit HUID code, 22K (916) ya 18K (750) purity marks shamil hote hain."
       },
       {
-        "question": "Can you replicate rare ancestral Bihari designs?",
-        "answer": "Yes! Originating from Shitalpur, Ekma (Saran, Bihar), our family has specialized in traditional Bhojpuri, Maithil, and Awadhi jewellery such as Hansuli, Dholna, Tikka, Nath, and traditional Kadas for over six decades."
+        "question": "Kya aap rare ancestral Bihari designs replicate kar sakte hain?",
+        "answer": "Haan! Shitalpur, Ekma (Saran, Bihar) mein utpann, hamara pariwar chheh dashakon se traditional Bhojpuri, Maithil, aur Awadhi jewellery jaise Hansuli, Dholna, Tikka, Nath, aur traditional Kadas mein specialized hai."
       }
     ],
     "heroBanner": "/images/banners/hero-craftsmanship.webp"

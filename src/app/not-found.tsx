@@ -26,7 +26,7 @@ export default function NotFound() {
             Page Not Found
           </h2>
           <p className="text-xs sm:text-sm text-[#65564E] leading-relaxed">
-            The page you are looking for might have been moved or does not exist. Explore our timeless collections or return to the home page.
+            The page you are looking for might have been moved or does not exist. Explore our traditional collections or return to the home page.
           </p>
         </div>
 

@@ -9,12 +9,12 @@
       "href": "/"
     },
     {
-      "label": "Collections",
-      "href": "/collections"
-    },
-    {
       "label": "About",
       "href": "/about"
+    },
+    {
+      "label": "Collections",
+      "href": "/collections"
     },
     {
       "label": "Services",
@@ -71,13 +71,18 @@
           "href": "/jewellery-guide/diamond-guide",
           "description": "The 4Cs, certification and care"
         },
-        {
-          "label": "Live Metal Rates",
-          "href": "/live-metal-rates",
-          "description": "Real-time gold, silver, platinum prices in INR"
-        },
-        {
-          "label": "Trust Centre",
+{
+  "label": "Live Metal Rates",
+  "href": "/live-metal-rates",
+  "description": "Real-time gold, silver, platinum prices in INR"
+},
+{
+  "label": "Price Calculators",
+  "href": "/calculators",
+  "description": "Gold price calculator, jewellery pricing & wedding budget planner"
+},
+{
+  "label": "Trust Centre",
           "href": "/trust-centre",
           "description": "Our heritage, policies and transparency"
         }
@@ -111,6 +116,9 @@
       { "label": "Trust Centre", "href": "/trust-centre" },
       { "label": "Jewellery Care Guide", "href": "/jewellery-care" },
       { "label": "Frequently Asked Questions", "href": "/faqs" },
+      { "label": "Terms & Conditions", "href": "/terms" },
+      { "label": "Privacy Policy", "href": "/privacy" },
+      { "label": "Refund & Exchange Policy", "href": "/refund-policy" },
       { "label": "Contact & Visit Store", "href": "/contact" }
     ],
     "services": [

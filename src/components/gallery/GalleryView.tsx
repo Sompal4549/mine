@@ -2,16 +2,26 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Play, Image as ImageIcon, PlayCircle, Eye } from "lucide-react";
+import { Play, Image as ImageIcon, PlayCircle, Eye, MessageCircle } from "lucide-react";
 import galleryData from "@/data/gallery.json";
 import GalleryLightbox from "@/components/common/GalleryLightbox";
 import VideoModal from "@/components/common/VideoModal";
 import SectionHeading from "@/components/common/SectionHeading";
 import { OrnamentalDivider } from "@/components/common/Ornaments";
 
-export default function GalleryView() {
+const categoryAliases = new Map([
+  ["bridal-jewellery", "bridal"],
+  ["traditional-jewellery", "traditional"],
+  ["gold-necklaces", "necklaces"],
+  ["jhumkas-earrings", "earrings"],
+  ["bangles-ornaments", "bangles"],
+]);
+const categories = [...galleryData.categories, { id: "traditional", label: "Traditional" }];
+
+export default function GalleryView({ category = "all" }: { category?: string }) {
+  const initial = categoryAliases.get(category) ?? category;
   const [activeMediaTab, setActiveMediaTab] = useState<"images" | "videos">("images");
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState(categories.some(c => c.id === initial) ? initial : "all");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
@@ -20,6 +30,7 @@ export default function GalleryView() {
   // Filter items based on active category
   const filteredItems = galleryData.items.filter((item) => {
     if (activeCategory === "all") return true;
+    if (activeCategory === "traditional") return ["bridal", "bangles", "earrings", "necklaces"].includes(item.category);
     return item.tags?.includes(activeCategory) || item.category === activeCategory;
   });
 
@@ -113,7 +124,7 @@ export default function GalleryView() {
       {activeMediaTab === "images" && (
         <section className="px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            {galleryData.categories.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
@@ -174,10 +185,23 @@ export default function GalleryView() {
                     <span className="text-[11px] text-white/80 line-clamp-1 mt-0.5">
                       {item.description}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-[#D8A84E] font-semibold mt-1">
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Click to view full photo</span>
-                    </span>
+                    <div className="mt-2 flex flex-col gap-2">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#D8A84E] font-semibold">
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Click to view full photo</span>
+                      </span>
+                      <a
+                        href={`https://wa.me/918595355297?text=${encodeURIComponent(
+                          `Hello Shri Swami Jewellers, I want to recreate this style: ${item.title}.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] text-[#D8A84E] font-semibold border border-[#D8A84E]/50 px-3 py-1.5 rounded-full hover:bg-[#D8A84E] hover:text-[#ffffff] transition-colors"
+                      >
+                        <MessageCircle className="w-3 h-3 text-[#D8A84E]" />
+                        <span>Recreate This Style</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               ))}

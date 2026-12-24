@@ -24,6 +24,21 @@ export default function EnquiryModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  // Close modal on Escape key for keyboard accessibility
+  React.useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    if (isOpen) {
+      document.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -109,14 +124,14 @@ export default function EnquiryModal({
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B] flex items-center justify-center gap-2">
                 <span className="w-4 h-[1px] bg-[#C18A32]" />
-                ENQUIRE NOW
+                HAMARE SAATH SHURU KAREIN
                 <span className="w-4 h-[1px] bg-[#C18A32]" />
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#650D1B] mt-1">
-                Begin Your Journey With Us
+                Aapki Jewellery Ki Kahani
               </h3>
               <p className="text-xs sm:text-sm text-[#65564E] mt-1.5">
-                Share your requirements, sketch, or broken jewellery photo with our master artisans.
+                Apni requirements, sketch, ya toote hue gahne ki photo apne master karigaron ke saath share karein.
               </p>
             </div>
 
@@ -268,7 +283,7 @@ export default function EnquiryModal({
                   </>
                 ) : (
                   <>
-                    <span>Submit Enquiry</span>
+                    <span>Message Bhejein</span>
                     <Sparkles className="w-4 h-4 text-[#D8A84E]" />
                   </>
                 )}
@@ -283,7 +298,7 @@ export default function EnquiryModal({
                   rel="noopener noreferrer"
                   className="text-xs text-[#25D366] hover:underline font-semibold"
                 >
-                  Or Click to Send via WhatsApp directly →
+                  Ya WhatsApp Par Seedhe Baat Karein →
                 </a>
               </div>
             </form>
