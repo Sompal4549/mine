@@ -1,3 +1,4 @@
+import TrustTopics from "@/components/common/TrustTopics";
 import React from "react";
 import Link from "next/link";
 import {
@@ -87,77 +88,21 @@ export default function TrustCentrePage() {
         </div>
       </section>
 
-      {/* In-page navigation */}
-      <section className="px-4 sm:px-8">
-        <nav
-          aria-label="Trust Centre sections"
-          className="max-w-7xl mx-auto bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-4 sm:p-5 shadow-xs"
-        >
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#C18A32] mb-3">
-            Quick Jump to Policy
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {trustData.sections.map((section) => (
-              <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="inline-block text-xs font-semibold text-[#4A101B] bg-[#FAF4E8] hover:bg-[#650D1B] hover:text-[#FFF8ED] border border-[#C18A32]/30 px-3 py-1.5 rounded-full transition-colors"
-                >
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </section>
-
-      {/* Sections */}
-      <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-          {trustData.sections.map((section) => (
-            <article
-              key={section.id}
-              id={section.id}
-              className="scroll-mt-24 bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#C18A32]/70 transition-all"
-            >
-              <div className="flex items-start gap-3 sm:gap-4">
-                <span className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#650D1B] text-[#D8A84E] flex items-center justify-center shadow-xs">
-                  {ICONS[section.icon]}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B]">
-                    {section.title}
-                  </h2>
-                  <div className="mt-3 space-y-2.5">
-                    {section.body.map((paragraph, pIndex) => (
-                      <p
-                        key={pIndex}
-                        className="text-sm text-[#241B19] leading-relaxed"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                  {section.links && section.links.length > 0 && (
-                    <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-[#C18A32]/20">
-                      {section.links.map((link) => (
-                        <Link
-                          key={link.label}
-                          href={link.href}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#650D1B] hover:text-[#C18A32] transition-colors"
-                        >
-                          <span>{link.label}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#C18A32]" />
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <TrustTopics>
+        {trustData.sections.map(section => (
+          <details key={section.id} id={section.id} className="group scroll-mt-40">
+            <summary className="flex cursor-pointer items-center gap-3 py-4 font-serif text-lg font-bold text-[#590f1e]">
+              <span className="shrink-0">{ICONS[section.icon]}</span>
+              {section.title}
+              <span className="ml-auto text-2xl group-open:rotate-45" aria-hidden>+</span>
+            </summary>
+            <div className="pb-6 space-y-3 leading-7 text-[#57423b] sm:pl-9">
+              {section.body.map(p => <p key={p}>{p}</p>)}
+              {section.links?.map(link => <Link className="flex gap-2 items-center font-semibold text-[#650d1b] underline" key={link.href} href={link.href}>{link.label}<ArrowRight size={16}/></Link>)}
+            </div>
+          </details>
+        ))}
+      </TrustTopics>
 
       {/* Bottom CTA */}
       <section className="px-4 sm:px-8">

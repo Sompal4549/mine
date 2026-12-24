@@ -19,7 +19,7 @@ interface Bucket {
 const MAX_BUCKETS = 5000;
 const inMemoryBuckets = new Map<string, Bucket>();
 
-let redisClient: any = null;
+let redisClient: import("@upstash/redis").Redis | null | undefined;
 const REDIS_URL = process.env.REDIS_URL;
 const REDIS_TOKEN = process.env.REDIS_TOKEN;
 
@@ -57,7 +57,6 @@ async function checkRateLimitRedis(
 ): Promise<RateLimitResult> {
   const client = await initRedis();
   if (!client) throw new Error("Redis client not initialized");
-  const now = Date.now();
   const windowKey = `ratelimit:${key}`;
   const ttlSeconds = Math.ceil(windowMs / 1000);
 
@@ -118,14 +117,14 @@ function checkRateLimitInMemory(
  * @param limit  Max requests per window
  * @param windowMs Window length in milliseconds
  */
-export function checkRateLimit(
+export async function checkRateLimit(
   key: string,
   limit: number,
   windowMs: number
-): RateLimitResult {
+): Promise<RateLimitResult> {
   if (REDIS_URL && REDIS_TOKEN) {
     try {
-      return checkRateLimitRedis(key, limit, windowMs);
+      return await checkRateLimitRedis(key, limit, windowMs);
     } catch (err) {
       console.error("Redis rate limit failed, falling back to in-memory:", err);
     }

@@ -32,7 +32,7 @@ export default function GalleryLightbox({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose, onNext, onPrev]);
 
-  if (!isOpen || images.length === 0) return null;
+  if (!isOpen || !images[currentIndex]) return null;
 
   const current = images[currentIndex];
 
@@ -66,13 +66,14 @@ export default function GalleryLightbox({
       </button>
 
       {/* Main Image Container */}
-      <div className="relative max-w-4xl max-h-[85vh] flex flex-col items-center">
-        <div className="relative w-full max-h-[70vh] aspect-[4/3] rounded-xl overflow-hidden border-2 border-[#C18A32]/40 shadow-2xl">
+      <div className="relative w-full max-w-[758px] max-h-[85vh] flex flex-col items-center">
+        <div className="relative w-full max-h-[70vh] aspect-[3/2] rounded-xl overflow-hidden border-2 border-[#C18A32]/40 shadow-2xl">
           <Image
             src={current.src}
             alt={current.alt || "Shri Swami Jewellers piece"}
             fill
             className="object-contain"
+            sizes="(max-width: 800px) 95vw, 758px"
             priority
           />
         </div>

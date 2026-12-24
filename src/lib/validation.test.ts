@@ -96,6 +96,13 @@ describe("validation", () => {
       expect(validatePhone("8595355297")).toBe(true);
     });
 
+    it("counts digits only and permits one leading plus", () => {
+      expect(validatePhone("+1234567")).toBe(false);
+      expect(validatePhone("++++++++")).toBe(false);
+      expect(validatePhone("1234+5678")).toBe(false);
+      expect(validatePhone("+12 345-678")).toBe(true);
+    });
+
     it("rejects short phones", () => {
       expect(validatePhone("12345")).toBe(false);
       expect(validatePhone("")).toBe(false);

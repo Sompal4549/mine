@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
-import { LotusLogo } from "@/components/common/Ornaments";
+import { BrandLogo } from "@/components/common/Ornaments";
 import site from "@/data/site.json";
 import nav from "@/data/navigation.json";
 
@@ -26,7 +26,7 @@ export default function Footer() {
     <footer className="border-t border-[#c49a59] bg-[#320911] text-[#f9eade]">
       <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-14">
         <div className="flex flex-col items-start justify-between gap-6 border-b border-[#e7be82]/30 pb-8 md:flex-row md:items-center">
-          <LotusLogo className="[&_span]:!text-[#f6dbab] [&_svg]:!text-[#e4b871]" />
+          <BrandLogo inverted />
           <p className="max-w-lg font-serif text-xl leading-snug text-[#f5d69e] md:text-right lg:text-2xl">
             Founded by {site.founder} in Shitalpur, Bihar. Three generations of jewellery craftsmanship since {site.foundingYear}.
           </p>
@@ -55,7 +55,7 @@ export default function Footer() {
                 <a className="flex items-center gap-1 text-xs text-[#f5d69e] hover:underline" href={`https://wa.me/${number.slice(1)}`} aria-label={`WhatsApp ${display}`}><MessageCircle size={14} />Chat</a>
               </div>
             ))}
-            <a href={`mailto:${site.email}`} className="mt-4 block break-all hover:underline">{site.email}</a>
+            <Link href="/contact#visit" className="mt-4 block underline">Request store directions</Link>
             <div className="mt-5 flex flex-wrap gap-4 text-xs text-[#f5d69e]">
               {(["instagram", "facebook", "youtube"] as const).map(key => (
                 <a key={key} href={site.socials[key]} className="capitalize hover:underline">{key}</a>

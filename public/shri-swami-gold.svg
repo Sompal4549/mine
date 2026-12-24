@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 82"><defs>
+ <linearGradient id="gold" x2=".85" y2="1"><stop stop-color="#ffdb86"/><stop offset=".32" stop-color="#da9c37"/><stop offset=".58" stop-color="#ffd989"/><stop offset=".8" stop-color="#e2ab4d"/><stop offset="1" stop-color="#92500b"/></linearGradient>
+ <path id="vine" d="M39 66C20 64 6 51 4 31Q14 35 17 42C10 39 12 51 25 54C3 35 27 11 32 28C35 39 22 39 24 32Q25 29 29 31C27 23 16 32 22 43Q27 52 39 55V59Q22 56 16 49Q24 60 39 62ZM19 24Q9 24 10 13Q20 15 19 24M22 19Q23 9 31 9Q31 17 22 19"/>
+ <path id="s" d="M16 0v8h-.9C14 1 5-1 4 5c-1 5 14 6 14 15 0 6-6 10-13 8L1 27v-8h1c1 8 12 11 12 3C14 16 0 15 0 7 0 2 5-1 10 0q5 1 6 0"/>
+</defs>
+<g fill="url(#gold)">
+ <use href="#vine"/><use href="#vine" transform="translate(80 0) scale(-1 1)"/>
+ <path d="M40 0Q53 11 40 21Q27 11 40 0M40 18C31 29 15 44 40 57C65 44 49 29 40 18"/>
+ <circle cx="6" cy="24" r="3"/><circle cx="74" cy="24" r="3"/>
+ <circle cx="21" cy="64" r="3"/><circle cx="59" cy="64" r="3"/>
+ <circle cx="30" cy="68" r="2.5"/><circle cx="50" cy="68" r="2.5"/>
+</g>
+<path fill="#fff1ca" d="M40 24C33 33 23 43 40 53C57 43 47 33 40 24"/>
+<path fill="#f09b77" d="M40 28C34 36 27 43 40 50C53 43 46 36 40 28M40 65Q51 77 40 80Q29 77 40 65"/>
+<path fill="#d3434d" d="M40 32Q30 44 39 46Z"/>
+<g transform="translate(94 15) scale(1.12)" fill="#fff1cd">
+<use href="#s" transform="scale(1.25)"/>
+<g transform="translate(25 7)">
+<path d="M0 0h10v1H7v11h12V1h-3V0h10v1h-3v26h3v1H16v-1h3V14H7v13h3v1H0v-1h3V1H0Z"/>
+<path transform="translate(29)" fill-rule="evenodd" d="M0 0H11C23 0 24 12 14 15Q22 27 26 27V28H21Q17 28 10 16H7V27H10V28H0V27H3V1H0ZM7 1.5V14.5H10C19 14.5 19 1.5 10 1.5Z"/>
+<path d="M56 0h10v1h-3v26h3v1H56v-1h3V1h-3Z"/>
+<use href="#s" transform="translate(80 -7) scale(1.25)"/>
+<path transform="translate(103)" d="M0 0h10v1H7l7 20 5-14-2-6h-3V0h11v1h-3l7 20 7-20h-4V0h9v1h-3L28 29h-1L20 10l-7 19h-1L2 1H0Z"/>
+<path transform="translate(140)" fill-rule="evenodd" d="M0 28v-1h3L14-1h1l11 28h3v1H18v-1h3l-3-8H8l-3 8h4v1ZM9 17h8L13 6Z"/>
+<path transform="translate(171)" d="M0 0h7l10 21 9-21h7v1h-3l1 26h3v1H23v-1h3L25 6 15 28 5 6 4 27h4v1H0v-1h2L3 1H0Z"/>
+<path d="M208 0h10v1h-3v26h3v1h-10v-1h3V1h-3Z"/>
+</g></g>
+<g fill="#f2cc85">
+<text x="231" y="76" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" font-weight="600">JEWELLERS</text>
+<path d="M94 69l43-1 5 1-5 1zM366 69l-43-1-5 1 5 1zM141 69l5-4 5 4-5 4zM319 69l-5-4-5 4 5 4z"/>
+</g></svg>

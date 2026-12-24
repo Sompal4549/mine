@@ -4,16 +4,16 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gallery & Videos",
+  title: "Jewellery Gallery",
   description:
-    "Explore our handcrafted gold jewellery gallery, bridal sets, jhumkas, antique kadas, repair before & after comparisons and workshop videos.",
+    "Explore our handcrafted gold jewellery gallery, bridal sets, jhumkas, antique kadas, and repair before & after comparisons.",
   path: "/gallery",
-  imageAlt: "Shri Swami Jewellers gold jewellery gallery and workshop videos",
+  imageAlt: "Shri Swami Jewellers gold jewellery gallery",
   keywords: [
     "gold jewellery gallery",
     "bridal set photos",
     "jewellery repair before after",
-    "jewellery making videos",
+    "jewellery craftsmanship",
   ],
 });
 

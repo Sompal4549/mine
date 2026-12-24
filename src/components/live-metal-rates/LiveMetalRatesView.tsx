@@ -183,7 +183,7 @@ function MetalBadge({
 
   return (
     <div
-      className={`w-10 h-10 rounded-xl border flex items-center justify-center font-serif text-xs font-extrabold shadow-xs ${styles}`}
+      className={`w-10 h-10 rounded-xl border flex items-center justify-center font-serif text-sm font-extrabold shadow-xs ${styles}`}
     >
       {code}
     </div>
@@ -210,7 +210,7 @@ function SourceBadge({ source }: { source: string }) {
   const isIBJA = source.toLowerCase().includes("ibja");
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap ${
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-bold uppercase tracking-wider whitespace-nowrap ${
         isIBJA
           ? "bg-[#E8F5E9] text-[#1A5C2E] border border-[#C8E6C9]"
           : "bg-[#FFF8E1] text-[#9E6E20] border border-[#FFECB3]"
@@ -251,72 +251,25 @@ function RateCard({
   const isAvailable = rate.value !== null;
 
   return (
-    <article
-      className={`group relative rounded-2xl border p-5 transition-all duration-300 hover:shadow-lg ${
-        isFeatured
-          ? "bg-gradient-to-br from-[#FFF9F0] to-[#F5EBDD] border-[#C18A32]/70 shadow-sm"
-          : "bg-[#FFF8ED] border-[#C18A32]/35 shadow-xs"
-      }`}
-    >
-      <div className="flex items-center justify-between mb-3">
-        <MetalBadge code={badgeCode} variant={variant} />
-        <div
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ${status.borderColor} ${status.bgColor}`}
-        >
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${status.dotColor} ${
-              rate.status === "PROVISIONAL" || rate.status === "FINAL"
-                ? "animate-pulse"
-                : ""
-            }`}
-          />
-          <span
-            className={`text-[10px] font-bold ${status.color} uppercase tracking-wide`}
-          >
-            {status.label}
-          </span>
-        </div>
-      </div>
-
-      <h3 className="font-serif text-lg font-bold text-[#4A101B] tracking-tight">
-        {label}
-      </h3>
-      <p className="text-xs text-[#65564E] mt-0.5 mb-4">{subtitle}</p>
-
-      {isAvailable && displayValue !== null ? (
-        <div className="space-y-2">
+    <article className={isFeatured ? "bg-[#fff8ed]" : ""}>
+      <div className="grid gap-3 p-5 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_1fr_auto] items-center">
+        <div className="flex items-center gap-3">
+          <MetalBadge code={badgeCode} variant={variant} />
           <div>
-            <p className="font-serif text-2xl sm:text-3xl font-bold text-[#650D1B] leading-tight tracking-tight tabular-nums">
-              ₹{formatINR(displayValue)}
-            </p>
-            <p className="text-xs text-[#65564E] font-medium mt-0.5">
-              {displayUnit}
-            </p>
+            <h3 className="font-serif text-xl font-bold text-[#4A101B]">{label}</h3>
+            <p className="text-sm text-[#65564E]">{subtitle}</p>
           </div>
-          {rate.am_pm && (
-            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#650D1B] bg-[#FAF4E8] px-2.5 py-0.5 rounded-full border border-[#C18A32]/25">
-              <Clock className="w-3 h-3 text-[#C18A32]" />
-              <span>{rate.am_pm} Session</span>
-            </div>
-          )}
         </div>
-      ) : (
-        <div className="py-4 text-center bg-[#FAF4E8] rounded-xl border border-[#C18A32]/20">
-          <AlertTriangle className="w-5 h-5 text-[#C18A32] mx-auto mb-1" />
-          <p className="text-xs text-[#65564E] font-medium">
-            {rate.status === "MISSING"
-              ? "Rate not available"
-              : "Trading day closed"}
-          </p>
+        <div className="flex flex-wrap gap-2 items-center text-sm text-[#65564E] sm:row-start-2 lg:row-auto">
+          <strong className={status.color}>{status.label}</strong>
+          <SourceBadge source={rate.source} />
+          {rate.date && <span>{formatDate(rate.date)} {rate.am_pm}</span>}
         </div>
-      )}
-
-      <div className="mt-4 pt-3 border-t border-[#C18A32]/20 flex items-center justify-between gap-2 text-[11px] text-[#65564E]">
-        <span className="inline-flex items-center gap-1.5 font-medium truncate">
-          <Clock className="w-3.5 h-3.5 text-[#C18A32] flex-shrink-0" />
-          {rate.date ? formatDate(rate.date) : "N/A"}
-        </span>
-        <SourceBadge source={rate.source} />
+        <p className="text-[#650D1B] sm:text-right sm:row-span-2 lg:row-span-1 lg:min-w-56">
+          {isAvailable && displayValue !== null ? <>
+            <strong className="text-2xl tabular-nums">₹{formatINR(displayValue)}</strong> {displayUnit}
+          </> : rate.status === "MISSING" ? "Rate not available" : "Trading day closed"}
+        </p>
       </div>
     </article>
   );
@@ -357,7 +310,7 @@ function InternationalSpotCard({
             }`}
           />
           <span
-            className={`text-[10px] font-bold ${status.color} uppercase tracking-wide`}
+            className={`text-sm font-bold ${status.color} uppercase tracking-wide`}
           >
             {status.label}
           </span>
@@ -367,13 +320,13 @@ function InternationalSpotCard({
       <h3 className="font-serif text-lg font-bold text-[#4A101B] tracking-tight">
         {title}
       </h3>
-      <p className="text-xs text-[#65564E] mt-0.5 mb-4">{unitNote}</p>
+      <p className="text-sm text-[#65564E] mt-0.5 mb-4">{unitNote}</p>
 
       {isAvailable ? (
         <div className="space-y-2">
           {metal.pricePerGramInr !== null && (
             <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF4E8] border border-[#C18A32]/25">
-              <span className="text-xs text-[#65564E] font-medium">Per Gram</span>
+              <span className="text-sm text-[#65564E] font-medium">Per Gram</span>
               <span className="font-serif text-lg font-bold text-[#650D1B] tabular-nums">
                 ₹{formatINR(metal.pricePerGramInr)}
               </span>
@@ -381,7 +334,7 @@ function InternationalSpotCard({
           )}
           {metal.pricePerOunceInr !== null && (
             <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF4E8] border border-[#C18A32]/25">
-              <span className="text-xs text-[#65564E] font-medium">
+              <span className="text-sm text-[#65564E] font-medium">
                 Per Troy Ounce
               </span>
               <span className="font-serif text-base font-bold text-[#4A101B] tabular-nums">
@@ -391,7 +344,7 @@ function InternationalSpotCard({
           )}
           {metal.pricePerKgInr !== null && (
             <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF4E8] border border-[#C18A32]/25">
-              <span className="text-xs text-[#65564E] font-medium">
+              <span className="text-sm text-[#65564E] font-medium">
                 Per Kilogram
               </span>
               <span className="font-serif text-base font-bold text-[#4A101B] tabular-nums">
@@ -403,13 +356,13 @@ function InternationalSpotCard({
       ) : (
         <div className="py-6 text-center bg-[#FAF4E8] rounded-xl border border-[#C18A32]/20">
           <AlertTriangle className="w-5 h-5 text-[#C18A32] mx-auto mb-1" />
-          <p className="text-xs text-[#65564E] font-medium">
+          <p className="text-sm text-[#65564E] font-medium">
             {metal.message || "Rate unavailable"}
           </p>
         </div>
       )}
 
-      <div className="mt-4 pt-3 border-t border-[#C18A32]/20 flex items-center justify-between gap-2 text-[11px] text-[#65564E]">
+      <div className="mt-4 pt-3 border-t border-[#C18A32]/20 flex items-center justify-between gap-2 text-sm text-[#65564E]">
         <span className="inline-flex items-center gap-1.5 font-medium truncate">
           <Clock className="w-3.5 h-3.5 text-[#C18A32] flex-shrink-0" />
           {metal.lastUpdated ? formatTime(metal.lastUpdated) : "N/A"}
@@ -480,8 +433,8 @@ export default function LiveMetalRatesView() {
   const indianGold18k = findIndianRate("18K");
   const indianGold14k = findIndianRate("14K");
   const indianSilverWholesale = findIndianRate("Silver 999 (IBJA Wholesale)");
-  const indianPt999Wholesale = findIndianRate("Pt999 (IBJA Wholesale)");
-  const indianPt950Retail = findIndianRate("Pt950 (Retail)");
+  const estimatedPt999 = findIndianRate("Pt999 (Estimate)");
+  const estimatedPt950 = findIndianRate("Pt950 (Estimate)");
 
   const intlGold = rates?.internationalRates.find((r) => r.symbol === "XAU");
   const intlSilver = rates?.internationalRates.find((r) => r.symbol === "XAG");
@@ -494,7 +447,7 @@ export default function LiveMetalRatesView() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl space-y-3 text-left">
-              <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+              <p className="text-sm font-semibold uppercase tracking-[.2em] text-[#855725]">
                 Live Bullion Benchmark &middot; India
               </p>
 
@@ -503,14 +456,14 @@ export default function LiveMetalRatesView() {
               </h1>
 
               <p className="text-[15px] text-[#58443b] leading-7 max-w-xl">
-                Real-time Indian IBJA wholesale benchmarks for Gold, Silver &amp; Platinum alongside international live spot prices in INR.
+                IBJA gold and silver benchmarks, platinum estimates and international spot prices in INR.
               </p>
             </div>
 
             {/* Unit Selector Pills + Refresh */}
             <div className="flex flex-wrap items-center gap-3">
               {rates && (
-                <div className="inline-flex items-center gap-1.5 text-xs text-[#65564E] px-3 py-2 rounded-full bg-[#FFF8ED] border border-[#C18A32]/35">
+                <div className="inline-flex items-center gap-1.5 text-sm text-[#65564E] px-3 py-2 rounded-full bg-[#FFF8ED] border border-[#C18A32]/35">
                   <Activity className="w-3.5 h-3.5 text-[#C18A32]" />
                   <span>Synced: {formatTime(rates.lastUpdated)}</span>
                 </div>
@@ -532,7 +485,7 @@ export default function LiveMetalRatesView() {
                     key={u.value}
                     type="button"
                     onClick={() => setSelectedUnit(u.value)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-all ${
                       selectedUnit === u.value
                         ? "bg-[#650D1B] text-[#FFF8ED] shadow-xs"
                         : "text-[#65564E] hover:text-[#4A101B]"
@@ -547,7 +500,7 @@ export default function LiveMetalRatesView() {
                 type="button"
                 onClick={fetchRates}
                 disabled={loading}
-                className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF8ED] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition-all disabled:opacity-50"
+                className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#FFF8ED] text-sm sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition-all disabled:opacity-50"
                 aria-label="Refresh metal rates"
               >
                 <RefreshCw
@@ -561,7 +514,7 @@ export default function LiveMetalRatesView() {
       </section>
 
       {/* 2. MAIN RATES CONTENT */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 space-y-8">
         {error && (
           <div
             className="bg-[#FBE9E7] border border-[#FFCCBC] rounded-2xl p-4 flex items-center gap-3"
@@ -589,13 +542,13 @@ export default function LiveMetalRatesView() {
                   >
                     Gold — IBJA Wholesale Benchmarks
                   </h2>
-                  <p className="text-xs text-[#65564E]">
+                  <p className="text-sm text-[#65564E]">
                     Official daily Indian Bullion &amp; Jewellers Association rates ({getRateUnitLabel(selectedUnit)})
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="divide-y divide-[#ecdcc5] rounded-2xl border border-[#ecdcc5] overflow-hidden bg-white">
                 <RateCard
                   rate={indianGold24k}
                   label="24K Gold (999)"
@@ -644,15 +597,15 @@ export default function LiveMetalRatesView() {
                     id="indian-silver-platinum-heading"
                     className="font-serif text-lg sm:text-xl font-bold text-[#4A101B]"
                   >
-                    Silver &amp; Platinum — Indian Benchmarks
+                    Silver Benchmark &amp; Platinum Estimates
                   </h2>
-                  <p className="text-xs text-[#65564E]">
-                    IBJA Silver 999 &amp; Platinum wholesale / retail indicative rates
+                  <p className="text-sm text-[#65564E]">
+                    IBJA Silver 999 and platinum estimates based on international spot prices
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="divide-y divide-[#ecdcc5] rounded-2xl border border-[#ecdcc5] overflow-hidden bg-white">
                 <RateCard
                   rate={indianSilverWholesale}
                   label="Silver 999 (Fine)"
@@ -662,17 +615,17 @@ export default function LiveMetalRatesView() {
                   unit={selectedUnit}
                 />
                 <RateCard
-                  rate={indianPt999Wholesale}
-                  label="Platinum Pt999"
-                  subtitle="IBJA wholesale platinum"
+                  rate={estimatedPt999}
+                  label="Platinum Pt999 (Estimate)"
+                  subtitle="Gold-API.com spot + 5% assumed premium"
                   badgeCode="Pt"
                   variant="platinum"
                   unit={selectedUnit}
                 />
                 <RateCard
-                  rate={indianPt950Retail}
-                  label="Platinum Pt950 (Retail)"
-                  subtitle="95% purity × Pt999 benchmark"
+                  rate={estimatedPt950}
+                  label="Platinum Pt950 (Estimate)"
+                  subtitle="95% of the Pt999 estimate"
                   badgeCode="950"
                   variant="platinum"
                   unit={selectedUnit}
@@ -693,7 +646,7 @@ export default function LiveMetalRatesView() {
                   >
                     International Live Spot Rates
                   </h2>
-                  <p className="text-xs text-[#65564E]">
+                  <p className="text-sm text-[#65564E]">
                     Global bullion spot market converted to Indian Rupees (INR)
                   </p>
                 </div>
@@ -727,14 +680,14 @@ export default function LiveMetalRatesView() {
             {/* CTA BANNER TO CALCULATORS */}
             <section className="bg-gradient-to-r from-[#4A101B] via-[#650D1B] to-[#4A101B] rounded-3xl border-2 border-[#C18A32]/50 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-lg text-[#FFF8ED]">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#D8A84E]">
+                <span className="text-sm font-bold uppercase tracking-widest text-[#D8A84E]">
                   Plan Your Purchase
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
                   Want to Calculate Jewellery Price with Today&apos;s Rate?
                 </h3>
-                <p className="text-xs sm:text-sm text-[#F5EBDD]/85 max-w-xl">
-                  Use our Price Calculator to estimate net gold value, making charges, 3% GST, and wedding jewellery budget automatically synced with today&apos;s live IBJA rate.
+                <p className="text-sm sm:text-sm text-[#F5EBDD]/85 max-w-xl">
+                  Use our Price Calculator to estimate net gold value, making charges, 3% GST, and wedding jewellery budget using the available reference rates.
                 </p>
               </div>
               <Link
@@ -748,12 +701,12 @@ export default function LiveMetalRatesView() {
             </section>
 
             {/* DISCLAIMER */}
-            <div className="bg-[#FFF8ED] rounded-2xl border border-[#C18A32]/30 p-4 text-xs text-[#65564E] leading-relaxed">
+            <div className="bg-[#FFF8ED] rounded-2xl border border-[#C18A32]/30 p-4 text-sm text-[#65564E] leading-relaxed">
               <strong className="text-[#4A101B]">Note:</strong> Rates shown are indicative bullion benchmarks (sourced via IBJA / snapdata.dev and Gold-API.com) and exclude making charges, stone charges, and 3% GST. Actual retail billing rates may vary slightly by city and design.
             </div>
           </>
         ) : null}
-      </main>
+      </div>
     </div>
   );
 }

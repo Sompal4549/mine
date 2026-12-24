@@ -82,27 +82,6 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <section className="bg-white px-4 py-12 text-center lg:py-16">
-        <h2 className="font-serif text-4xl font-semibold text-[#590f1e] lg:text-5xl">Explore by Category</h2>
-        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-3 gap-x-3 gap-y-6 md:grid-cols-6 md:gap-6">
-          {[
-            ["bridal", "Bridal Sets", "bridal"],
-            ["necklaces", "Necklaces", "necklace"],
-            ["earrings", "Earrings", "jhumkas"],
-            ["bangles", "Bangles", "bangles"],
-            ["rings", "Rings", "ring"],
-            ["silver", "Silver & Payal", "payal"],
-          ].map(([id, label, photo]) => (
-            <Link key={id} href={`/gallery?cat=${id}`} className="group text-[#590f1e]">
-              <div className="relative mb-3 aspect-square overflow-hidden rounded-full ring-1 ring-[#d4b583] ring-offset-4">
-                <Image src={`/images/home/${photo}.webp`} alt="" fill quality={92} sizes="(max-width:768px) 32vw, 180px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
-              </div>
-              <span className="font-serif text-lg font-semibold md:text-xl">{label}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       <PremiumCollections />
       <PremiumServices />
 

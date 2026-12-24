@@ -2,7 +2,7 @@
  * Database adapter for submission persistence.
  *
  * Production path: Prisma + PostgreSQL (Neon / Supabase / self-hosted).
- * Local dev fallback: JSON files under src/data/submissions (clearly guarded).
+ * Local contacts go to .local-data. Existing records stay readable.
  *
  * Set DATABASE_URL to enable the Prisma path. Without it, the adapter falls
  * back to JSON files and logs a warning so deployments never silently lose data.
@@ -23,21 +23,21 @@ import fs from "fs/promises";
 import path from "path";
 
 const DATA_DIR = path.join(process.cwd(), "src", "data", "submissions");
-const CONTACTS_FILE = path.join(DATA_DIR, "contacts.json");
+const LEGACY_CONTACTS_FILE = path.join(DATA_DIR, "contacts.json");
+const CONTACTS_FILE = path.join(process.cwd(), ".local-data", "contacts.json");
 const ENQUIRIES_FILE = path.join(DATA_DIR, "enquiries.json");
 
-async function ensureJsonFiles() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  for (const file of [CONTACTS_FILE, ENQUIRIES_FILE]) {
-    try {
-      await fs.access(file);
-    } catch {
-      await fs.writeFile(file, JSON.stringify([], null, 2), "utf8");
-    }
+async function ensureJsonFile(file: string) {
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
+  try {
+    await fs.writeFile(file, "[]", { flag: "wx", mode: 0o600 });
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "EEXIST") throw err;
   }
 }
 
 export interface ContactSubmissionInput {
+  imagePreview?: string | null;
   name: string;
   email: string;
   phone: string;
@@ -55,6 +55,7 @@ export interface EnquirySubmissionInput {
 }
 
 export interface StoredContact {
+  imagePreview?: string | null;
   id: string;
   name: string;
   email: string;
@@ -98,6 +99,7 @@ async function saveContactPrisma(input: ContactSubmissionInput): Promise<StoredC
       phone: input.phone,
       service: input.service,
       message: input.message,
+      imagePreview: input.imagePreview ?? null,
       status: "new",
     },
   });
@@ -108,6 +110,7 @@ async function saveContactPrisma(input: ContactSubmissionInput): Promise<StoredC
     phone: row.phone,
     service: row.service,
     message: row.message,
+    imagePreview: row.imagePreview ?? null,
     status: row.status,
     createdAt: row.createdAt.toISOString(),
   };
@@ -125,6 +128,7 @@ async function getContactsPrisma(): Promise<StoredContact[]> {
     phone: row.phone,
     service: row.service,
     message: row.message,
+    imagePreview: row.imagePreview ?? null,
     status: row.status,
     createdAt: row.createdAt.toISOString(),
   }));
@@ -179,22 +183,16 @@ async function getEnquiriesPrisma(): Promise<StoredEnquiry[]> {
 /* ------------------------------------------------------------------ */
 
 async function readJson<T>(file: string): Promise<T[]> {
-  await ensureJsonFiles();
+  if (file !== LEGACY_CONTACTS_FILE) await ensureJsonFile(file);
   const content = await fs.readFile(file, "utf8");
-  try {
-    return JSON.parse(content);
-  } catch {
-    return [];
-  }
+  return JSON.parse(content);
 }
 
 async function writeJson<T>(file: string, data: T[]): Promise<void> {
-  await ensureJsonFiles();
   await fs.writeFile(file, JSON.stringify(data, null, 2), "utf8");
 }
 
 async function saveContactJson(input: ContactSubmissionInput): Promise<StoredContact> {
-  await ensureJsonFiles();
   const id = makeId("contact");
   const entry: StoredContact = {
     id,
@@ -203,6 +201,7 @@ async function saveContactJson(input: ContactSubmissionInput): Promise<StoredCon
     phone: input.phone,
     service: input.service,
     message: input.message,
+    imagePreview: input.imagePreview ?? null,
     status: "new",
     createdAt: nowIso(),
   };
@@ -213,11 +212,16 @@ async function saveContactJson(input: ContactSubmissionInput): Promise<StoredCon
 }
 
 async function getContactsJson(): Promise<StoredContact[]> {
-  return readJson<StoredContact>(CONTACTS_FILE);
+  const contacts = await readJson<StoredContact>(CONTACTS_FILE);
+  try {
+    return contacts.concat(await readJson<StoredContact>(LEGACY_CONTACTS_FILE));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return contacts;
+    throw err;
+  }
 }
 
 async function saveEnquiryJson(input: EnquirySubmissionInput): Promise<StoredEnquiry> {
-  await ensureJsonFiles();
   const id = makeId("enquiry");
   const entry: StoredEnquiry = {
     id,
@@ -251,6 +255,8 @@ export async function saveContactSubmission(
     try {
       return await saveContactPrisma(data);
     } catch (err) {
+      // An attachment must stay in the configured database, even on serverless hosts.
+      if (data.imagePreview) throw err;
       console.error("Prisma contact save failed, falling back to JSON:", err);
       return await saveContactJson(data);
     }

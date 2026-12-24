@@ -3,7 +3,7 @@
     "sectionSubtitle": "HAMARI SEVAAYEN",
     "title": "Sirf Gahne Nahi, Har Zaroorat Ka Hal.",
     "description": "Chahe naya gahna banana ho, purana theek karana ho, ya koi durlabh design dhundhna ho — hum har zaroorat ka hal aapke paas hi uplabdha karate hain. 60 saal ka pariwarik bharosa, aapke saath.",
-    "necklaceImage": "/images/banners/hero-necklace.webp"
+    "necklaceImage": "/images/home/sketch.webp"
   },
   "mainServices": [
     {
@@ -11,7 +11,7 @@
       "slug": "custom-jewellery-design",
       "title": "Custom Jewellery Design",
       "description": "Aapka khayal, aapka design. Photo, screenshot, sketch ya sirf ek vichaar — hum usse sach jewellery mein badalenge.",
-      "image": "/images/home/sketch.webp",
+      "image": "/images/services/jhumka-design.webp",
       "icon": "diamond",
       "ctaText": "Custom Design Shuru Karein"
     },
@@ -29,7 +29,7 @@
       "slug": "jewellery-customization",
       "title": "Jewellery Customization",
       "description": "Purane gahne ko naye roop mein dilayein. Resize, redesign ya remodel — aapki pasand ke anusar.",
-      "image": "/images/home/necklace.webp",
+      "image": "/images/services/ring-sizing.webp",
       "icon": "sliders",
       "ctaText": "Customization Ke Baare Mein Jaaniye"
     },
@@ -38,7 +38,7 @@
       "slug": "jewellery-making",
       "title": "Jewellery Making",
       "description": "Haath se banaye gaye paramparik gahne, jo peedhiyon tak chalein. 1966 se wohi karigari.",
-      "image": "/images/home/bangles.webp",
+      "image": "/images/services/chain-making.webp",
       "icon": "crown",
       "ctaText": "Handcrafted Jewellery Mangwayein"
     }

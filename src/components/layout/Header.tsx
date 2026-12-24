@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle } from "lucide-react";
-import { LotusLogo } from "@/components/common/Ornaments";
+import { BrandLogo } from "@/components/common/Ornaments";
 import navData from "@/data/navigation.json";
 import siteData from "@/data/site.json";
 import EnquiryModal from "@/components/common/EnquiryModal";
@@ -70,7 +70,7 @@ export default function Header() {
       >
         <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 flex items-center justify-between">
           {/* Brand Logo */}
-          <LotusLogo />
+          <BrandLogo />
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
@@ -217,7 +217,7 @@ export default function Header() {
         >
           <div className="ml-auto flex h-full w-[90%] max-w-sm flex-col overflow-y-auto bg-[#fffdf9] p-5 shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-[#e7e5e4]">
-              <LotusLogo />
+              <BrandLogo />
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2 text-[#650D1B] hover:bg-[#f4f4f5] rounded-full"

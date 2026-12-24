@@ -1,5 +1,6 @@
+import Link from "next/link";
 import React from "react";
-import Image from "next/image";
+import EditorialHero from "@/components/common/EditorialHero";
 import { CheckCircle2 } from "lucide-react";
 import careData from "@/data/jewellery-care.json";
 import type { Metadata } from "next";
@@ -23,66 +24,27 @@ export default function JewelleryCarePage() {
   return (
     <div className="space-y-8 pb-12">
       {/* Editorial Luxury Hero */}
-      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[30vw] lg:items-center">
-        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Image
-            src={careData.hero.necklaceImage}
-            alt="Jewellery Care Guide"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
-        </div>
+      <EditorialHero image={careData.hero.necklaceImage} eyebrow={careData.hero.sectionSubtitle} title={careData.hero.title} description={careData.hero.description} />
 
-        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-14 lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
-            {careData.hero.sectionSubtitle} &middot; 1966
-          </p>
-          <h1 className="mx-auto mt-3 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
-            {careData.hero.title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
-            {careData.hero.description}
-          </p>
-        </div>
-      </section>
-
-      {/* Sections */}
-      <section className="px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto space-y-5">
-          {careData.sections.map((sec, idx) => (
-            <div
-              key={sec.title}
-              className="bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/35 p-4 sm:p-6 shadow-sm"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center text-[#650D1B] font-serif font-bold text-lg">
-                  {idx + 1}
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#650D1B]">
-                    {sec.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#C18A32] font-semibold italic">
-                    {sec.subtitle}
-                  </p>
-                </div>
-              </div>
-
-              <ul className="space-y-3 pt-2 text-xs sm:text-sm text-[#65564E] leading-relaxed">
-                {sec.tips.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-[#C18A32] flex-shrink-0 mt-0.5" />
-                    <span>{tip}</span>
-                  </li>
-                ))}
-              </ul>
+      <div className="mx-auto max-w-5xl divide-y divide-[#e4d4bf] px-6">
+        {careData.sections.map((section, i) => (
+          <section key={section.title} className="grid gap-6 py-10 md:grid-cols-[2fr_3fr] md:gap-12">
+            <div>
+              <span className="text-sm font-semibold tracking-widest text-[#855725]">0{i + 1}</span>
+              <h2 className="my-3 font-serif text-3xl font-semibold text-[#590f1e]">{section.title}</h2>
+              <p className="text-sm leading-6 text-[#694c3b]">{section.subtitle}</p>
             </div>
-          ))}
-        </div>
-      </section>
+            <ul className="space-y-5">
+              {section.tips.map(tip => (
+                <li key={tip} className="flex gap-3 text-[15px] leading-7">
+                  <CheckCircle2 size={18} className="mt-1 shrink-0 text-[#986530]" />{tip}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div className="text-center"><Link href="/services/jewellery-repair" className="inline-block bg-[#590f1e] px-6 py-4 text-sm text-white">Discuss a repair</Link></div>
     </div>
   );
 }

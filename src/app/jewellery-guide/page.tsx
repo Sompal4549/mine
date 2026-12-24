@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import guideData from "@/data/jewellery-guide.json";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
@@ -40,55 +41,20 @@ export default function JewelleryGuidePage() {
         </div>
       </section>
 
-      {/* Categories & articles */}
-      <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto space-y-8">
-          {guideData.hub.categories.map((category) => (
-            <div key={category.id} className="space-y-4">
-              <div className="border-b border-[#C18A32]/30 pb-3">
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B]">
-                  {category.title}
-                </h2>
-                <p className="text-sm text-[#65564E] mt-1">{category.description}</p>
-              </div>
-
-              {category.articles.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {category.articles.map((article) => (
-                    <Link
-                      key={article.slug}
-                      href={article.href}
-                      className="group bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-5 sm:p-6 hover:border-[#C18A32] hover:shadow-lg transition-all flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-[#650D1B] text-[#D8A84E] flex items-center justify-center flex-shrink-0 shadow-xs">
-                            <BookOpen className="w-4 h-4" />
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#C18A32] group-hover:translate-x-1 transition-transform" />
-                        </div>
-                        <h3 className="font-serif text-lg font-bold text-[#4A101B] mt-4 group-hover:text-[#650D1B]">
-                          {article.title}
-                        </h3>
-                        <p className="text-sm text-[#65564E] leading-relaxed mt-2">
-                          {article.description}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#650D1B] mt-4 pt-3 border-t border-[#C18A32]/20">
-                        <span>Read Guide</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#C18A32]" />
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-[#65564E] italic">
-                  New articles in this section are being prepared.
-                </p>
-              )}
+      <section aria-label="Buying guides" className="mx-auto grid max-w-7xl gap-7 px-5 py-6 md:grid-cols-3">
+        {guideData.hub.categories.flatMap(category => category.articles.map(article => (
+          <Link key={article.slug} href={article.href} className="group flex flex-col bg-white">
+            <div className="relative aspect-[3/2]">
+              <Image src={article.slug === "gold-purity-guide" ? "/images/about/kada-engraving.webp" : article.slug === "gold-hallmark-guide" ? "/images/services/ring-sizing.webp" : "/images/gallery/gal-gold-nosepin.jpg"} alt="" fill sizes="(min-width: 768px) 33vw, 95vw" className="object-cover" />
             </div>
-          ))}
-        </div>
+            <div className="flex flex-1 flex-col p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#805321]">{category.title}</p>
+              <h2 className="my-4 font-serif text-3xl font-semibold text-[#590f1e]">{article.title}</h2>
+              <p className="mb-6 text-[15px] leading-7">{article.description}</p>
+              <span className="mt-auto inline-flex items-center gap-3 text-sm font-semibold text-[#590f1e] group-hover:underline">Read guide <ArrowRight size={16} /></span>
+            </div>
+          </Link>
+        )))}
       </section>
 
       {/* Bottom CTA */}

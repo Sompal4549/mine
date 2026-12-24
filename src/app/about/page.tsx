@@ -42,10 +42,10 @@ export default function AboutPage() {
       </section>
 
       <section id="founder" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-6 py-14 md:grid-cols-2 lg:gap-20 lg:py-24">
-        <figure className="relative mb-7">
-          <Image src={hero.villageSketch} width={760} height={505} unoptimized alt="Illustration of the family roots in Shitalpur, Bihar" className="w-full" />
-          <Image src={founder.image} width={228} height={166} alt={founder.name} unoptimized className="absolute -bottom-10 right-2 w-[40%] max-w-[175px] rotate-3 border-[6px] border-white shadow-lg" />
-          <figcaption className="mt-3 max-w-[55%] font-serif text-lg italic text-[#795027]">Shitalpur, Saran, Bihar</figcaption>
+        <figure className="grid grid-cols-[1fr_40%] items-center gap-x-4 gap-y-4">
+          <Image src={hero.villageSketch} width={760} height={505} unoptimized alt="Illustration of the family roots in Shitalpur, Bihar" className="col-span-2 w-full" />
+          <Image id="founder-portrait" src={founder.image} width={228} height={166} alt={founder.name} unoptimized className="col-start-2 row-start-2 w-full max-w-[175px] justify-self-end border-4 border-white shadow-md" />
+          <figcaption className="col-start-1 row-start-2 font-serif text-lg italic text-[#795027]">Shitalpur, Saran, Bihar</figcaption>
         </figure>
         <div>
           <p className={eyebrow}>{founder.sectionSubtitle}</p>

@@ -207,8 +207,8 @@ export async function GET() {
         value: gp.value,
         original_value: gp.value,
         original_unit: "per gram",
-        status: isTradingDay ? "PROVISIONAL" : "FINAL",
-        is_trading_day: isTradingDay,
+        status: gp.value === null ? "MISSING" : isTradingDay ? "PROVISIONAL" : "FINAL",
+        is_trading_day: gp.value !== null && isTradingDay,
         date: ibjaData?.generated_at ? new Date(ibjaData.generated_at).toISOString().split("T")[0] : dateStr,
         am_pm: "AM",
         source: ibjaSource,
@@ -234,72 +234,44 @@ export async function GET() {
       original_unit: "per gram",
       status: silverValuePerGram !== null ? (isTradingDay ? "PROVISIONAL" : "FINAL") : "MISSING",
       is_trading_day: silverValuePerGram !== null ? isTradingDay : false,
-      date: ibjaData?.generated_at ? new Date(ibjaData.generated_at).toISOString().split("T")[0] : dateStr,
+      date: silverData?.generated_at ? new Date(silverData.generated_at).toISOString().split("T")[0] : dateStr,
       am_pm: null,
       source: ibjaSource,
-      timestamp: ibjaData?.generated_at ?? timestamp,
+      timestamp: silverData?.generated_at ?? timestamp,
       currency: "INR",
       unit: "per gram",
     })
 
-    // Pt999 IBJA wholesale — IBJA doesn't publish platinum via snapdata.dev
-    // Use international XPT spot from Gold-API.com with clear disclosure
-    const intlPt = internationalRates.find(r => r.symbol === "XPT")
-    const ibjaPtValue = intlPt?.pricePerGramInr
-      ? Math.round((intlPt.pricePerGramInr * 1.05) * 100) / 100  // ~5% premium over spot for wholesale
-      : null
+    // Indicative platinum prices use a 5% premium over international spot.
+    const spot = internationalRates.find(rate => rate.symbol === "XPT")
+    const spotPrice = spot?.pricePerGramInr
+    const pt999 = spotPrice && spotPrice > 0 ? Math.round(spotPrice * 1.05 * 100) / 100 : null
+    const pt950 = pt999 === null ? null : calculatePt950Rate(pt999).valuePerGram
 
-    indianRates.push({
-      purity: "Pt999 (IBJA Wholesale)",
-      instrument_id: "XPT.999.INR.G",
-      value: ibjaPtValue,
-      original_value: ibjaPtValue,
-      original_unit: "per gram",
-      status: ibjaPtValue !== null ? (isTradingDay ? "PROVISIONAL" : "FINAL") : "MISSING",
-      is_trading_day: ibjaPtValue !== null ? isTradingDay : false,
-      date: dateStr,
-      am_pm: "AM",
-      source: ibjaPtValue !== null ? "Gold-API.com international spot (converted to INR/gram)" : "IBJA platinum rates not available via current data sources",
-      timestamp,
-      currency: "INR",
-      unit: "per gram",
-    })
-
-    // Pt950 calculated from Pt999 IBJA wholesale rate (95% purity)
-    // Only calculate if Pt999 wholesale is available
-    let pt950Value: number | null = null
-    let pt950Original: number | null = null
-    let pt950Source = ""
-
-    if (ibjaPtValue !== null) {
-      const calc = calculatePt950Rate(ibjaPtValue)
-      pt950Value = calc.valuePerGram
-      pt950Original = ibjaPtValue
-      pt950Source = "Derived from IBJA Pt999 wholesale × 0.95 purity"
+    for (const estimate of [
+      { purity: "Pt999 (Estimate)", instrument_id: "XPT.999.INR.G", value: pt999, source: "Gold-API.com XPT spot per gram + 5% assumed premium" },
+      { purity: "Pt950 (Estimate)", instrument_id: "XPT.950.INR.G.RETAIL", value: pt950, source: "95% of estimated Pt999 (Gold-API.com XPT spot + 5%)" },
+    ]) {
+      indianRates.push({
+        ...estimate,
+        original_value: spotPrice ?? null,
+        original_unit: "per gram",
+        status: estimate.value === null ? "MISSING" : "ESTIMATED",
+        is_trading_day: false,
+        date: typeof spot?.lastUpdated === "string" ? spot.lastUpdated.split("T")[0] : dateStr,
+        am_pm: null,
+        timestamp: spot?.lastUpdated ?? timestamp,
+        currency: "INR",
+        unit: "per gram",
+      })
     }
-
-    indianRates.push({
-      purity: "Pt950 (Retail)",
-      instrument_id: "XPT.950.INR.G.RETAIL",
-      value: pt950Value,
-      original_value: pt950Original,
-      original_unit: "per gram",
-      status: ibjaPtValue !== null ? "FINAL" : "MISSING",
-      is_trading_day: ibjaPtValue !== null ? false : false,
-      date: dateStr,
-      am_pm: null,
-      source: pt950Source,
-      timestamp: timestamp,
-      currency: "INR",
-      unit: "per gram",
-    })
 
     return NextResponse.json({
       indianRates,
       internationalRates,
       lastUpdated: timestamp,
       indianStatus: isTradingDay ? "PROVISIONAL" : "FINAL",
-      provider: "IBJA benchmark (Gold & Silver via snapdata.dev) + Gold-API.com international spot (Platinum)",
+      provider: "IBJA benchmark (Gold & Silver via snapdata.dev) + Platinum estimates using Gold-API.com spot + 5%",
     })
   } catch {
     return NextResponse.json({ error: "Failed to fetch metal rates" }, { status: 500 })

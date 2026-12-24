@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import EditorialHero from "@/components/common/EditorialHero";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -69,48 +70,27 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
 
   return (
     <div className="w-full bg-white text-[#544038]">
-      {/* 1. EDITORIAL LUXURY HERO (Matches Home & About) */}
-      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[34vw] lg:items-center">
-        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Image
-            src={hero.necklaceImage}
-            alt="Shri Swami Jewellers Curated Collections"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-right brightness-[1.04] contrast-[1.06] saturate-[1.1]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-16 lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
-            {hero.sectionSubtitle} &middot; 1966
-          </p>
-          <h1 className="mx-auto mt-4 max-w-xl text-balance font-serif text-[2.5rem] font-semibold leading-[1.05] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.9rem,4.3vw,4.6rem)]">
-            {hero.title}
-          </h1>
-          <p className="mx-auto mt-5 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
-            {hero.description}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
-            <a
-              href="#collections-showcase"
-              className="inline-flex min-h-12 items-center gap-3 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
-            >
-              Explore Collections <ArrowDown size={16} />
-            </a>
-            <a
-              href="https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20would%20like%20to%20explore%20your%20jewellery%20collections."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
-            >
-              <MessageCircle size={16} /> WhatsApp Us
-            </a>
-          </div>
-        </div>
-      </section>
+      <EditorialHero
+        image={hero.necklaceImage}
+        eyebrow={hero.sectionSubtitle}
+        title={hero.title}
+        description={hero.description}
+      >
+        <a
+          href="#collections-showcase"
+          className="inline-flex min-h-12 items-center gap-3 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+        >
+          Explore Collections <ArrowDown size={16} />
+        </a>
+        <a
+          href="https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20would%20like%20to%20explore%20your%20jewellery%20collections."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+        >
+          <MessageCircle size={16} /> WhatsApp Us
+        </a>
+      </EditorialHero>
 
       {/* 2. TRUST & SHOPPING UTILITY BAR (Matches Home) */}
       <nav

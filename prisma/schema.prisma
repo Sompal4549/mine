@@ -18,6 +18,7 @@ model ContactSubmission {
   phone     String
   service   String
   message   String
+  imagePreview String?
   status    String   @default("new")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -4,7 +4,6 @@
  * legitimate user content.
  */
 
-const MAX_FIELD_LENGTH = 2000;
 const MAX_NAME_LENGTH = 120;
 const MAX_SERVICE_LENGTH = 100;
 const MAX_MESSAGE_LENGTH = 2000;
@@ -15,6 +14,7 @@ const MAX_PHONE_LENGTH = 30;
 export function sanitizeString(value: string, maxLength: number): string {
   if (typeof value !== "string") return "";
   let cleaned = value
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "")
     .replace(/<[^>]*>/g, "") // strip HTML tags
     .replace(/[&\u00A0]/g, " ") // neutralize entities / nbsp
     .replace(/\s+/g, " ") // collapse whitespace
@@ -50,6 +50,6 @@ export function validateEmail(email: string): boolean {
 }
 
 export function validatePhone(value: string): boolean {
-  const clean = value.replace(/[^0-9+]/g, "");
-  return clean.length >= 8;
+  const clean = value.replace(/[\s()-]/g, "");
+  return /^\+?\d{8,}$/.test(clean);
 }

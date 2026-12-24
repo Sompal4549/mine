@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { prepareContactPhoto } from "@/lib/contact-photo";
 import { saveContactSubmission, getContactSubmissions } from "@/lib/submissions";
 import { sendContactNotification, sendContactConfirmation } from "@/lib/mailer";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
@@ -17,7 +18,7 @@ const RATE_LIMIT = { limit: 10, windowMs: 60_000 }; // 10 submissions per minute
 
 export async function POST(request: NextRequest) {
   try {
-    const rate = checkRateLimit(`contact:${clientIp(request.headers)}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
+    const rate = await checkRateLimit(`contact:${clientIp(request.headers)}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
     if (!rate.success) {
       return NextResponse.json(
         {
@@ -67,7 +68,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    let imagePreview: string | null;
+    try {
+      imagePreview = await prepareContactPhoto(body.imagePreview);
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Upload a valid JPG, PNG or WebP photo up to 5 MB and 50 megapixels." },
+        { status: 400 }
+      );
+    }
+
     const submission = await saveContactSubmission({
+      imagePreview,
       name: cleanName,
       email: cleanEmail,
       phone: cleanPhone,

@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { validatePhone } from "@/lib/validation";
+import site from "@/data/site.json";
+import EditorialHero from "@/components/common/EditorialHero";
 import {
   Phone,
   MessageCircle,
-  MapPin,
   Mail,
   User,
   Send,
@@ -14,9 +15,7 @@ import {
   ShieldCheck,
   Handshake,
   LayoutGrid,
-  ExternalLink,
   Loader2,
-  Clock,
   Upload,
   MessageSquare,
 } from "lucide-react";
@@ -32,6 +31,7 @@ export default function ContactView() {
     imagePreview: null as string | null,
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [readingPhoto, setReadingPhoto] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -44,6 +44,8 @@ export default function ContactView() {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      e.target.value = "";
+      setFormData(prev => ({ ...prev, imagePreview: null }));
       if (file.size > 5 * 1024 * 1024) {
         setError("Please upload an image under 5MB");
         return;
@@ -52,9 +54,12 @@ export default function ContactView() {
         setError("Please upload a PNG, JPEG or WebP image");
         return;
       }
+      setReadingPhoto(true);
       const reader = new FileReader();
+      reader.onloadend = () => setReadingPhoto(false);
+      reader.onerror = () => setError("Could not read this photo. Please choose another file.");
       reader.onload = () => {
-        setFormData({ ...formData, imagePreview: reader.result as string });
+        setFormData(prev => ({ ...prev, imagePreview: reader.result as string }));
         setError("");
       };
       reader.readAsDataURL(file);
@@ -63,11 +68,17 @@ export default function ContactView() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.message.trim()) {
-      setError("Please fill in your Name, Phone Number, and Message.");
+    if (readingPhoto || isSubmitting) return;
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setError("Please fill in your Name, Phone Number, Email, and Message.");
       return;
     }
     setError("");
+    if (!validatePhone(formData.phone)) {
+      setError("Please enter at least 8 digits, with an optional leading +.");
+      document.getElementById("contact-phone")?.focus();
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -76,7 +87,7 @@ export default function ContactView() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name.trim(),
-          email: formData.email.trim() || undefined,
+          email: formData.email.trim(),
           phone: formData.phone.trim(),
           service: formData.service,
           message: formData.message.trim(),
@@ -112,126 +123,33 @@ export default function ContactView() {
 
   return (
     <div className="w-full text-[#544038] bg-[#fafaf9]">
-      {/* 1. EDITORIAL LUXURY HERO */}
-      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[30vw] lg:items-center">
-        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Image
-            src={contactData.hero.necklaceImage}
-            alt="Contact Shri Swami Jewellers"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-14 lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
-            {contactData.hero.sectionSubtitle} &middot; 1966
-          </p>
-          <h1 className="mx-auto mt-3 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
-            {contactData.hero.title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
-            {contactData.hero.description}
-          </p>
-        </div>
-      </section>
-
-      {/* 2. TWO-COLUMN CONTACT SECTION (GET IN TOUCH + SEND US A MESSAGE) */}
-      <section className="w-full py-6 bg-[#fafaf9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: GET IN TOUCH (5 cols) */}
-          <div className="lg:col-span-5 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-              <span>{contactData.getInTouch.sectionSubtitle}</span>
-              <span className="w-5 h-[1px] bg-[#C18A32]" />
-            </div>
-
-            <div className="space-y-4">
-              {contactData.getInTouch.channels.map((ch) => {
-                const isPhone = ch.type === "phone";
-                const isWhatsapp = ch.type === "whatsapp";
-                const isAddress = ch.type === "address";
-                const isEmail = ch.type === "email";
-
-                return (
-                  <div
-                    key={ch.title}
-                    className="flex items-start gap-4 p-4 rounded-2xl bg-[#ffffff] border border-[#C18A32]/35 shadow-xs hover:shadow-sm transition-all"
-                  >
-                    <div className="w-12 h-12 rounded-full bg-[#fafaf9] border border-[#C18A32] flex items-center justify-center flex-shrink-0 text-[#650D1B] mt-0.5">
-                      {isPhone && <Phone className="w-5 h-5 text-[#650D1B]" />}
-                      {isWhatsapp && <MessageCircle className="w-5 h-5 text-[#25D366]" />}
-                      {isAddress && <MapPin className="w-5 h-5 text-[#650D1B]" />}
-                      {isEmail && <Mail className="w-5 h-5 text-[#650D1B]" />}
-                    </div>
-
-                    <div className="flex-1">
-                      <h4 className="font-serif text-base font-bold text-[#650D1B]">
-                        {ch.title}
-                      </h4>
-                      {isEmail ? (
-                        <a
-                          href={ch.actionUrl}
-                          className="text-sm font-semibold text-[#241B19] hover:text-[#650D1B] underline mt-0.5 block"
-                        >
-                          {ch.primary}
-                        </a>
-                      ) : (
-                        <p className="text-sm font-semibold text-[#241B19] mt-0.5">
-                          {ch.primary}
-                        </p>
-                      )}
-                      {ch.secondary && (
-                        <p className="text-xs text-[#65564E] mt-0.5">{ch.secondary}</p>
-                      )}
-
-                      {/* Multiple numbers pills for Phone */}
-                      {isPhone && (ch as { numbers?: { display: string; tel: string }[] }).numbers && (
-                        <div className="flex flex-wrap gap-2 pt-2.5">
-                          {(ch as { numbers?: { display: string; tel: string }[] }).numbers?.map((n) => (
-                            <a
-                              key={n.display}
-                              href={n.tel}
-                              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#650D1B] bg-[#f4f4f5] px-2.5 py-1 rounded-full border border-[#C18A32]/40 hover:bg-[#650D1B] hover:text-white transition-colors"
-                            >
-                              <Phone className="w-2.5 h-2.5" />
-                              <span>{n.display}</span>
-                            </a>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Multiple numbers pills for WhatsApp */}
-                      {isWhatsapp && (ch as { numbers?: { display: string; wa: string }[] }).numbers && (
-                        <div className="flex flex-wrap gap-2 pt-2.5">
-                          {(ch as { numbers?: { display: string; wa: string }[] }).numbers?.map((n) => (
-                            <a
-                              key={n.display}
-                              href={n.wa}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#128C7E] bg-[#25D366]/15 px-3 py-1 rounded-full border border-[#25D366]/40 hover:bg-[#25D366] hover:text-white transition-colors"
-                            >
-                              <MessageCircle className="w-3 h-3 text-[#25D366]" />
-                              <span>Chat {n.display}</span>
-                            </a>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+      <EditorialHero image="/images/home/sketch.webp" eyebrow={contactData.hero.sectionSubtitle} title={contactData.hero.title} description={contactData.hero.description}>
+        <a href="#contact-form" className="bg-[#590f1e] px-5 py-4 text-sm font-semibold text-white">Send a message</a>
+        <a href="#visit" className="py-3 font-semibold text-[#590f1e] underline">Plan a visit</a>
+      </EditorialHero>
+      <section className="bg-white px-5 py-12">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-12">
+          <div id="visit" className="scroll-mt-28 lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#805321]">Delhi NCR &amp; Bihar</p>
+            <h2 className="my-4 font-serif text-4xl font-semibold text-[#590f1e]">Plan your visit</h2>
+            <p className="mb-5 leading-7">Call or request the current address and map pin before travelling. Please confirm opening hours with the team.</p>
+            {site.regions.map(({ name }, i) => {
+              const phone = site.phoneNumbers[i];
+              return (
+                <div key={name} className="border-t border-[#dfcfb8] py-5">
+                  <h3 className="font-serif text-2xl font-semibold text-[#590f1e]">{name}</h3>
+                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                    <a href={"tel:" + phone.number} className="inline-flex min-h-11 items-center gap-2"><Phone size={16} />{phone.display}</a>
+                    <a href={"https://wa.me/" + phone.number.slice(1) + "?text=" + encodeURIComponent("Please share the current address, hours and map pin for " + name + ".")} className="inline-flex min-h-11 items-center gap-2 text-[#590f1e] underline">
+                      <MessageCircle size={16} /> Request directions
+                    </a>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
-
-          {/* Right Column: SEND US A MESSAGE FORM (7 cols) */}
-          <div id="contact-form" className="scroll-mt-24 lg:col-span-7 bg-[#ffffff] rounded-3xl border-2 border-[#C18A32]/40 shadow-xl p-5 sm:p-7 text-left">
-            <div className="text-center mb-6">
+          <div id="contact-form" className="scroll-mt-24 lg:col-span-7 bg-[#ffffff] border border-[#ddc9a9] p-5 sm:p-7 text-left">
+            <div className="text-left mb-6">
               <div className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
                 <span className="w-5 h-[1px] bg-[#C18A32]" />
                 <span>{contactData.form.sectionSubtitle}</span>
@@ -243,7 +161,7 @@ export default function ContactView() {
             </div>
 
             {error && (
-              <div className="mb-4 p-3 bg-red-100 border border-red-300 rounded-xl text-xs text-red-700">
+              <div role="alert" className="mb-4 p-3 bg-red-100 border border-red-300 rounded-xl text-xs text-red-700">
                 {error}
               </div>
             )}
@@ -251,40 +169,58 @@ export default function ContactView() {
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Name */}
-                  <div className="relative">
+                  <div className="space-y-2"><label htmlFor="contact-name" className="block text-sm font-semibold">Full name *</label>
+                    <div className="relative">
                     <User className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
                     <input
                       type="text"
-                      name="name"
+                      id="contact-name" name="name" autoComplete="name" maxLength={120}
                       placeholder="Your Name *"
                       value={formData.name}
                       onChange={handleChange}
                       required
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                     />
-                  </div>
+                  </div></div>
 
-                  {/* Phone */}
-                  <div className="relative">
+                  <div className="space-y-2"><label htmlFor="contact-phone" className="block text-sm font-semibold">Phone number *</label>
+                    <div className="relative">
                     <Phone className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
                     <input
                       type="tel"
-                      name="phone"
+                      id="contact-phone" name="phone" autoComplete="tel" maxLength={30}
                       placeholder="Your Phone Number *"
                       value={formData.phone}
                       onChange={handleChange}
                       required
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
                     />
-                  </div>
+                  </div></div>
                 </div>
 
-                {/* Service */}
+                <label htmlFor="contact-email" className="block text-sm font-semibold">Email address *</label>
+                <div className="relative">
+
+                  <Mail aria-hidden="true" className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    placeholder="Your Email Address *"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    maxLength={254}
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:border-[#C18A32]"
+                  />
+                </div>
+
+                <label htmlFor="contact-service" className="block text-sm font-semibold">Service</label>
                 <div className="relative">
                   <LayoutGrid className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
                   <select
-                    name="service"
+                    id="contact-service" name="service"
                     value={formData.service}
                     onChange={handleChange}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#e7e5e4] bg-[#fafaf9] text-sm text-[#241B19] focus:outline-none focus:border-[#C18A32]"
@@ -303,17 +239,18 @@ export default function ContactView() {
                     Attach Photo or Sketch (Optional, up to 5MB)
                   </label>
                   <div className="border border-dashed border-[#C18A32] rounded-xl p-3 text-center bg-[#fafaf9]">
-                    <label className="cursor-pointer flex flex-col items-center justify-center gap-1">
+                    <label className="cursor-pointer focus-within:ring-2 flex flex-col items-center justify-center gap-1">
                       <Upload className="w-5 h-5 text-[#C18A32]" />
                       <span className="text-xs font-medium text-[#650D1B]">
-                        Click to upload photo or sketch
+                        {readingPhoto ? "Preparing photo…" : "Click to upload photo or sketch"}
                       </span>
-                      <span className="text-[10px] text-[#65564E]">PNG, JPG up to 5MB</span>
+                      <span className="text-[10px] text-[#65564E]">PNG, JPG, WebP up to 5 MB</span>
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/png,image/jpeg,image/webp"
+                        disabled={readingPhoto || isSubmitting}
                         onChange={handleImageChange}
-                        className="hidden"
+                        className="sr-only"
                       />
                     </label>
                     {formData.imagePreview && (
@@ -338,12 +275,12 @@ export default function ContactView() {
                   </div>
                 </div>
 
-                {/* Message */}
+                <label htmlFor="contact-message" className="block text-sm font-semibold">Message *</label>
                 <div className="relative">
                   <MessageSquare className="w-4 h-4 text-[#C18A32] absolute left-3.5 top-3.5 pointer-events-none" />
                   <textarea
                     rows={3}
-                    name="message"
+                    id="contact-message" name="message" required maxLength={2000}
                     placeholder="Tell us about your jewellery requirement..."
                     value={formData.message}
                     onChange={handleChange}
@@ -367,10 +304,10 @@ export default function ContactView() {
                   </a>
                 </div>
 
-                {/* Submit button */}
+                <p className="text-sm leading-6">We use these details and any attached photo to respond to your enquiry. <a href="/privacy" className="underline">Privacy policy</a></p>
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || readingPhoto}
                   className="w-full bg-[#650D1B] hover:bg-[#4A101B] disabled:opacity-75 disabled:cursor-not-allowed text-[#ffffff] py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group active:scale-98"
                 >
                   {isSubmitting ? (
@@ -387,7 +324,7 @@ export default function ContactView() {
                 </button>
               </form>
             ) : (
-              <div className="text-center py-10 space-y-4">
+              <div role="status" className="text-center py-10 space-y-4">
                 <CheckCircle2 className="w-16 h-16 text-[#C18A32] mx-auto animate-bounce" />
                 <h3 className="font-serif text-2xl font-bold text-[#650D1B]">
                   Thank You, {formData.name}!
@@ -411,147 +348,6 @@ export default function ContactView() {
       </section>
 
       {/* 3. FIND US SECTION (VISIT OUR STORE SHOWCASE & LIVE INTERACTIVE MAP) */}
-      <section className="w-full py-3 sm:py-4 bg-[#fafaf9] space-y-4 sm:space-y-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-4 sm:space-y-5">
-          {/* A. VISIT OUR STORE SHOWCASE BANNER (CONTENT ON LEFT, STOREFRONT ARTWORK ON RIGHT & BACKGROUND) */}
-          <div className="relative w-full rounded-3xl overflow-hidden bg-[#ffffff] border-2 border-[#D8A84E]/40 px-5 sm:px-8 py-3.5 sm:py-4 shadow-xs min-h-[170px] sm:min-h-[190px] flex items-center">
-            {/* Storefront Building Artwork positioned on the right & background */}
-            <div className="absolute right-0 bottom-0 top-0 w-full sm:w-3/5 lg:w-1/2 pointer-events-none">
-              <Image
-                src="/images/contact/storefront-building.webp"
-                alt="Shri Swami Jewellers Heritage Storefront"
-                fill
-                priority
-                className="object-contain object-right-bottom"
-              />
-            </div>
-            {/* Subtle soft gradient overlay so text is 100% readable on all screen sizes */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#ffffff] via-[#ffffff]/95 sm:via-[#ffffff]/80 to-transparent pointer-events-none" />
-
-            {/* Content on the Left */}
-            <div className="relative z-10 max-w-xl space-y-2 sm:space-y-2.5 text-left">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-                <span className="w-5 h-[1px] bg-[#C18A32]" />
-                <span>{contactData.findUs.sectionSubtitle}</span>
-                <span className="w-5 h-[1px] bg-[#C18A32]" />
-              </div>
-
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4A101B] leading-tight">
-                {contactData.findUs.title}
-              </h2>
-
-              <p className="text-xs sm:text-sm text-[#65564E] leading-relaxed max-w-md">
-                {contactData.findUs.description}
-              </p>
-
-              <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                <a
-                  href={contactData.findUs.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-xs sm:text-sm font-bold px-5 py-2 rounded-full shadow-md hover:shadow-lg transition-all group"
-                >
-                  <MapPin className="w-4 h-4 text-[#D8A84E] transition-transform group-hover:scale-110" />
-                  <span>{contactData.findUs.buttonText} →</span>
-                </a>
-
-                <div className="flex items-center gap-2 text-xs text-[#65564E] bg-[#fafaf9] px-3 py-1.5 rounded-full border border-[#D8A84E]/40 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-[#C18A32]" />
-                  <span>Mon – Sat: 10:00 AM – 8:00 PM</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* B. PROPER LIVE INTERACTIVE GOOGLE MAP & STORE LOCATIONS */}
-          <div className="bg-[#ffffff] rounded-3xl border-2 border-[#D8A84E]/40 p-4 sm:p-6 shadow-xs">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* Left: Proper Live Interactive Google Map (7 cols) */}
-              <div className="lg:col-span-7 flex flex-col justify-between space-y-3">
-                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[320px] rounded-2xl overflow-hidden border border-[#D8A84E]/50 shadow-md bg-[#fafaf9]">
-                  <iframe
-                    title="Shri Swami Jewellers Live Google Maps Location"
-                    src="https://maps.google.com/maps?q=123+Heritage+Market+Delhi&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="absolute inset-0 w-full h-full"
-                  />
-                </div>
-                <div className="flex items-center justify-between text-xs text-[#65564E] px-1">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-[#C18A32]" />
-                    Interactive Map (Zoom &amp; Pan enabled)
-                  </span>
-                  <a
-                    href={contactData.findUs.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[#650D1B] hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Open in Google Maps App</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Right: Regional Store Showrooms (5 cols) */}
-              <div className="lg:col-span-5 space-y-4 text-left flex flex-col justify-between">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#650D1B]">
-                    <span className="w-4 h-[1px] bg-[#C18A32]" />
-                    <span>OUR SHOWROOMS</span>
-                    <span className="w-4 h-[1px] bg-[#C18A32]" />
-                  </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B]">
-                    Visit Our Locations
-                  </h3>
-                </div>
-
-                <div className="space-y-3">
-                  {contactData.findUs.regionalBranches.map((branch: any) => (
-                    <div
-                      key={branch.city}
-                      className="p-3.5 bg-[#fafaf9] rounded-xl border border-[#D8A84E]/30 space-y-1 hover:border-[#C18A32] transition-colors"
-                    >
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-serif text-sm font-bold text-[#650D1B]">
-                          {branch.city}
-                        </h4>
-                        <a
-                          href={`tel:${branch.phone}`}
-                          className="text-xs text-[#65564E] hover:text-[#650D1B] font-semibold"
-                        >
-                          {branch.phone}
-                        </a>
-                      </div>
-                      <p className="text-xs text-[#65564E] leading-relaxed">
-                        {branch.address}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="p-3.5 bg-[#650D1B] text-[#ffffff] rounded-xl text-xs flex items-center justify-between gap-2 shadow-xs">
-                  <span>Doorstep Repair available in Delhi NCR, Chhapra &amp; Siwan</span>
-                  <a
-                    href="https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20book%20a%20doorstep%20repair"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[#D8A84E] hover:underline flex-shrink-0"
-                  >
-                    Book Visit →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 4. BOTTOM 4 TRUST BADGES (FULL WIDTH) */}
       <section className="w-full bg-[#f4f4f5] border-t border-b border-[#e7e5e4] py-5 select-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">

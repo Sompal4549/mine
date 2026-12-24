@@ -22,7 +22,7 @@ export default function VideoModal({ isOpen, onClose, video }: VideoModalProps) 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen || !video) return null;
+  if (!isOpen || !video?.videoUrl) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fadeIn">
@@ -45,7 +45,7 @@ export default function VideoModal({ isOpen, onClose, video }: VideoModalProps) 
         {/* Video Player */}
         <div className="relative aspect-video w-full bg-black">
           <iframe
-            src={`${video.videoUrl || "https://www.youtube.com/embed/dQw4w9WgXcQ"}?autoplay=1`}
+            src={video.videoUrl}
             title={video.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

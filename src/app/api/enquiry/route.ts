@@ -18,7 +18,7 @@ const MAX_IMAGE_PREVIEW_BYTES = 1_400_000; // base64 length cap ≈ 1MB raw imag
 
 export async function POST(request: NextRequest) {
   try {
-    const rate = checkRateLimit(`enquiry:${clientIp(request.headers)}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
+    const rate = await checkRateLimit(`enquiry:${clientIp(request.headers)}`, RATE_LIMIT.limit, RATE_LIMIT.windowMs);
     if (!rate.success) {
       return NextResponse.json(
         {
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
     try {
       await sendEnquiryNotification({
         name: submission.name,
-        email: submission.email,
+        email: submission.email ?? undefined,
         phone: submission.phone,
         service: submission.service,
         message: submission.message,
@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
     try {
       await sendEnquiryConfirmation({
         name: submission.name,
-        email: submission.email,
+        email: submission.email ?? undefined,
         phone: submission.phone,
         service: submission.service,
         submissionId: submission.id,

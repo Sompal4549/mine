@@ -127,7 +127,7 @@
       "title": "Privacy Policy",
       "icon": "lock",
       "body": [
-        "When you contact us through this website — via the contact form, enquiry form or WhatsApp — we collect only the information you provide: your name, phone number, email address (if given), and the details of your enquiry.",
+        "When you contact us through this website — via the contact form, enquiry form or WhatsApp — we collect only the information you provide: your name, phone number, email address (if given), the details of your enquiry and any reference photo you choose to upload.",
         "We use this information for one purpose: to respond to your enquiry. We do not sell, rent or share your personal information with third parties for marketing.",
         "Enquiry submissions are notified to our team by email. Server logs may record standard technical information (such as IP address and browser type) for security and abuse prevention.",
         "To request deletion of your enquiry data, contact us with the submission ID or the phone number/email used in the enquiry."
@@ -168,7 +168,7 @@
       "icon": "map",
       "body": [
         "We serve customers from our Delhi showroom and our locations in Chhapra and Siwan, Bihar, with doorstep repair service across Delhi NCR.",
-        "Phone and WhatsApp numbers, store addresses, working hours and directions are available on our contact page. Walk-ins are welcome during working hours; for custom design consultations, contacting us in advance helps us give you dedicated time with a craftsman."
+        "Contact our team by phone or WhatsApp to confirm the current address, hours and directions before your visit."
       ],
       "links": [
         { "label": "Contact & visit store", "href": "/contact" }

@@ -114,7 +114,8 @@
         "custom"
       ],
       "image": "/images/gallery/gal-necklace-ruby.jpg",
-      "description": "Exquisite 22K hallmarked antique choker set with natural rubies and cascading south sea pearls."
+      "description": "Exquisite 22K hallmarked antique choker set with natural rubies and cascading south sea pearls.",
+      "illustration": "/images/gallery/design-1.webp"
     },
     {
       "id": "gal-2",
@@ -125,7 +126,8 @@
         "custom"
       ],
       "image": "/images/gallery/gal-jhumkas.jpg",
-      "description": "Intricate flower-stud jhumkas with delicate seed pearl latkans and antique gold finish."
+      "description": "Intricate flower-stud jhumkas with delicate seed pearl latkans and antique gold finish.",
+      "illustration": "/images/gallery/design-2.webp"
     },
     {
       "id": "gal-3",
@@ -135,7 +137,8 @@
         "bangles"
       ],
       "image": "/images/gallery/gal-bangles-pair.jpg",
-      "description": "Hand-forged 22K solid gold bangles featuring traditional temple leaf and floral motifs."
+      "description": "Hand-forged 22K solid gold bangles featuring traditional temple leaf and floral motifs.",
+      "illustration": "/images/gallery/design-3.webp"
     },
     {
       "id": "gal-4",
@@ -146,7 +149,8 @@
         "custom"
       ],
       "image": "/images/gallery/gal-ring-ruby.jpg",
-      "description": "Vibrant pigeon-blood ruby center enveloped by brilliant-cut diamond petals in 18K yellow gold."
+      "description": "Vibrant pigeon-blood ruby center enveloped by brilliant-cut diamond petals in 18K yellow gold.",
+      "illustration": "/images/gallery/design-4.webp"
     },
     {
       "id": "gal-5",
@@ -156,7 +160,8 @@
         "necklaces"
       ],
       "image": "/images/gallery/gal-pendant-necklace.jpg",
-      "description": "Authentic temple jewelry pendant depicting sacred motifs with natural ruby and pearl accents."
+      "description": "Authentic temple jewelry pendant depicting sacred motifs with natural ruby and pearl accents.",
+      "illustration": "/images/gallery/design-5.webp"
     },
     {
       "id": "gal-6",
@@ -167,7 +172,8 @@
         "custom"
       ],
       "image": "/images/gallery/gal-diamond-flower-bangle.jpg",
-      "description": "Contemporary diamond cluster flowers set along a carved antique gold band with secure screw lock."
+      "description": "Contemporary diamond cluster flowers set along a carved antique gold band with secure screw lock.",
+      "illustration": "/images/gallery/design-6.webp"
     },
     {
       "id": "gal-7",
@@ -179,7 +185,8 @@
         "earrings"
       ],
       "image": "/images/gallery/gal-bridal-set.jpg",
-      "description": "Complete wedding bridal ensemble including grand choker, matching earrings and traditional maang tikka."
+      "description": "Complete wedding bridal ensemble including grand choker, matching earrings and traditional maang tikka.",
+      "illustration": "/images/gallery/design-7.webp"
     },
     {
       "id": "gal-8",
@@ -190,7 +197,8 @@
         "custom"
       ],
       "image": "/images/gallery/gal-emerald-necklace.jpg",
-      "description": "Heirloom style necklace crafted with deep green Colombian emerald center and fine filigree chain."
+      "description": "Heirloom style necklace crafted with deep green Colombian emerald center and fine filigree chain.",
+      "illustration": "/images/gallery/design-8.webp"
     },
     {
       "id": "gal-9",
@@ -200,7 +208,8 @@
         "repair"
       ],
       "image": "/images/gallery/gal-soldering.jpg",
-      "description": "Micro-soldering under magnification repairing snapped gold link chains without visible joint marks."
+      "description": "Micro-soldering under magnification repairing snapped gold link chains without visible joint marks.",
+      "illustration": "/images/gallery/design-9.webp"
     },
     {
       "id": "gal-10",
@@ -211,7 +220,8 @@
         "custom"
       ],
       "image": "/images/gallery/gal-bangle-carved.jpg",
-      "description": "Master artisan detailing deep-relief floral engravings on solid 22K gold bangle."
+      "description": "Master artisan detailing deep-relief floral engravings on solid 22K gold bangle.",
+      "illustration": "/images/gallery/design-10.webp"
     },
     {
       "id": "gal-11",
@@ -222,7 +232,8 @@
       ],
       "image": "/images/gallery/gal-before-after.jpg",
       "isBeforeAfter": true,
-      "description": "Restoring a 50-year-old tarnished broken necklace to its original imperial shine and structure."
+      "description": "Restoring a 50-year-old tarnished broken necklace to its original imperial shine and structure.",
+      "illustration": "/images/gallery/design-11.webp"
     },
     {
       "id": "gal-12",
@@ -233,38 +244,14 @@
         "rings"
       ],
       "image": "/images/gallery/gal-torch-ring.jpg",
-      "description": "Thermal heat shield soldering resizing a delicate ring without affecting gemstone brilliance."
+      "description": "Thermal heat shield soldering resizing a delicate ring without affecting gemstone brilliance.",
+      "illustration": "/images/gallery/design-12.webp"
     }
   ],
   "featuredVideos": {
     "sectionSubtitle": "FEATURED VIDEOS",
     "title": "Watch Our Craftsmanship in Action",
     "subtitle": "See how your favourite jewellery is designed, crafted, repaired and brought to life at Shri Swami Jewellers.",
-    "videos": [
-      {
-        "id": "vid-1",
-        "title": "From Sketch to Jewellery",
-        "subtitle": "The journey of a custom design",
-        "duration": "02:18",
-        "thumbnail": "/images/gallery/video-sketch.jpg",
-        "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
-      },
-      {
-        "id": "vid-2",
-        "title": "Jewellery Making Process",
-        "subtitle": "A look at our traditional craftsmanship",
-        "duration": "03:27",
-        "thumbnail": "/images/gallery/video-making.jpg",
-        "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
-      },
-      {
-        "id": "vid-3",
-        "title": "Jewellery Repair & Restoration",
-        "subtitle": "Bringing your jewellery back to life",
-        "duration": "01:46",
-        "thumbnail": "/images/gallery/video-repair.jpg",
-        "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
-      }
-    ]
+    "videos": []
   }
 }

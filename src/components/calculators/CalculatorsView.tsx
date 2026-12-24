@@ -16,7 +16,6 @@ import {
   Phone,
   ChevronDown,
   Check,
-  TrendingUp,
 } from "lucide-react";
 
 const EXPERT_NUMBERS = [
@@ -32,7 +31,7 @@ function ExpertAdviceCard({ message }: { message: string }) {
     <div className="rounded-2xl bg-gradient-to-br from-[#4A101B] via-[#650D1B] to-[#4A101B] text-[#FFF8ED] border border-[#C18A32]/50 p-4 sm:p-5 space-y-3 shadow-md">
       <div className="space-y-3">
         <div>
-          <p className="text-[11px] text-[#D8A84E] font-bold uppercase tracking-wider">
+          <p className="text-sm text-[#D8A84E] font-bold uppercase tracking-wider">
             Free Jewellery Consultation
           </p>
           <p className="text-xs text-[#F5EBDD]/85 mt-0.5">
@@ -43,7 +42,7 @@ function ExpertAdviceCard({ message }: { message: string }) {
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center gap-2 bg-[#D8A84E] hover:bg-[#E6BE75] text-[#4A101B] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full transition-colors shadow-sm"
+            className="inline-flex items-center justify-center gap-2 bg-[#D8A84E] hover:bg-[#E6BE75] text-[#4A101B] text-sm sm:text-base font-bold px-4 py-2.5 rounded-full transition-colors shadow-sm"
           >
             <Phone className="w-3.5 h-3.5" />
             <span>Get Free Expert Advice</span>
@@ -52,7 +51,7 @@ function ExpertAdviceCard({ message }: { message: string }) {
 
           <Link
             href="/contact#contact-form"
-            className="inline-flex items-center justify-center gap-2 border border-[#D8A84E]/70 hover:bg-[#D8A84E]/15 text-[#FFF8ED] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full transition-colors"
+            className="inline-flex items-center justify-center gap-2 border border-[#D8A84E]/70 hover:bg-[#D8A84E]/15 text-[#FFF8ED] text-sm sm:text-base font-bold px-4 py-2.5 rounded-full transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5 text-[#D8A84E]" />
             <span>Have a Query?</span>
@@ -111,6 +110,9 @@ const PURITY_INFO: Record<
 
 type PurityKey = keyof typeof PURITY_INFO;
 type MetalType = "gold" | "silver" | "platinum";
+type ReferenceRate = { instrument_id: string; value: number; date: string; status: string };
+const instruments = { gold: "XAU.24K.INR.G", silver: "XAG.999.INR.G", platinum: "XPT.999.INR.G" };
+const sampleRates = { gold: 12535, silver: 115, platinum: 3200 };
 type CalculatorTab = "gold" | "jewellery" | "wedding" | "purity";
 
 const SILVER_PURITY: Record<"999" | "925", { factor: number; label: string }> = {
@@ -151,15 +153,19 @@ export default function CalculatorsView() {
   const [activeTab, setActiveTab] = useState<CalculatorTab>("gold");
   const [selectedMetal, setSelectedMetal] = useState<MetalType>("gold");
 
-  // Live IBJA benchmark states
-  const [live24kRate, setLive24kRate] = useState<number | null>(null);
-  const [liveSilverRate, setLiveSilverRate] = useState<number | null>(null);
-  const [livePlatinumRate, setLivePlatinumRate] = useState<number | null>(null);
+  const [rates, setRates] = useState<ReferenceRate[]>([]);
   const [rateLoading, setRateLoading] = useState(true);
-  const [goldRate, setGoldRate] = useState<number>(12535);
-  const [silverRate, setSilverRate] = useState<number>(115);
-  const [platinumRate, setPlatinumRate] = useState<number>(3200);
-  const [goldWeight, setGoldWeight] = useState<number>(10);
+  const [overrides, setOverrides] = useState<Partial<Record<MetalType, number>>>({});
+  const rateMetal = activeTab === "wedding" ? "gold" : selectedMetal;
+  const reference = (metal: MetalType) => rates.find(rate => rate.instrument_id === instruments[metal]);
+  const currentRate = (metal: MetalType) => overrides[metal] ?? reference(metal)?.value ?? sampleRates[metal];
+  const goldRate = currentRate("gold");
+  const silverRate = currentRate("silver");
+  const platinumRate = currentRate("platinum");
+  const manual = overrides[rateMetal] !== undefined;
+  const benchmark = reference(rateMetal);
+
+  const [goldWeight, setGoldWeight] = useState(10);
   const [goldPurity, setGoldPurity] = useState<PurityKey>("22K");
   const [silverPurity, setSilverPurity] = useState<"999" | "925">("925");
   const [platinumPurity, setPlatinumPurity] = useState<"Pt999" | "Pt950">("Pt950");
@@ -188,46 +194,32 @@ export default function CalculatorsView() {
   const [convertFromWeight, setConvertFromWeight] = useState<number>(10);
   const [convertToPurity, setConvertToPurity] = useState<PurityKey>("22K");
 
-  // Fetch live IBJA rates (Gold, Silver, Platinum) on mount
   useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
     let active = true;
-    async function loadLiveRate() {
+    async function loadRates() {
       try {
-        const res = await fetch("/api/metal-rates", { cache: "no-store" });
+        const res = await fetch("/api/metal-rates", { cache: "no-store", signal: controller.signal });
         if (!res.ok) return;
         const data = await res.json();
-        const rates = data?.indianRates as { purity: string; value: number | null }[] | undefined;
-        if (!active || !rates) return;
-
-        const r24 = rates.find((r) => r.purity === "24K");
-        if (r24?.value && typeof r24.value === "number") {
-          const rounded = Math.round(r24.value);
-          setLive24kRate(rounded);
-          setGoldRate(rounded);
-        }
-
-        const rSilver = rates.find((r) => r.purity === "Silver 999 (IBJA Wholesale)");
-        if (rSilver?.value && typeof rSilver.value === "number") {
-          const roundedSilver = Math.round(rSilver.value * 100) / 100;
-          setLiveSilverRate(roundedSilver);
-          setSilverRate(roundedSilver);
-        }
-
-        const rPt = rates.find((r) => r.purity === "Pt999 (IBJA Wholesale)");
-        if (rPt?.value && typeof rPt.value === "number") {
-          const roundedPt = Math.round(rPt.value);
-          setLivePlatinumRate(roundedPt);
-          setPlatinumRate(roundedPt);
+        if (active && Array.isArray(data.indianRates)) {
+          setRates(data.indianRates.filter((r: ReferenceRate) =>
+            r && Number.isFinite(r.value) && r.value > 0 && r.status !== "MISSING"
+          ));
         }
       } catch {
-        // Fallback to default rate silently
+        if (active) setRates([]);
       } finally {
+        clearTimeout(timeout);
         if (active) setRateLoading(false);
       }
     }
-    loadLiveRate();
+    loadRates();
     return () => {
       active = false;
+      clearTimeout(timeout);
+      controller.abort();
     };
   }, []);
 
@@ -237,9 +229,8 @@ export default function CalculatorsView() {
       return {
         name: "Silver",
         rate: silverRate,
-        setRate: setSilverRate,
-        liveRate: liveSilverRate,
-        factor: info.factor,
+        purityFactor: info.factor,
+        rateFactor: silverPurity === "999" ? 1 : info.factor,
         purityLabel: info.label,
         purityCode: silverPurity,
       };
@@ -249,9 +240,8 @@ export default function CalculatorsView() {
       return {
         name: "Platinum",
         rate: platinumRate,
-        setRate: setPlatinumRate,
-        liveRate: livePlatinumRate,
-        factor: info.factor,
+        purityFactor: info.factor,
+        rateFactor: platinumPurity === "Pt999" ? 1 : info.factor,
         purityLabel: info.label,
         purityCode: platinumPurity,
       };
@@ -260,28 +250,36 @@ export default function CalculatorsView() {
     return {
       name: "Gold",
       rate: goldRate,
-      setRate: setGoldRate,
-      liveRate: live24kRate,
-      factor: info.factor,
+      purityFactor: info.factor,
+      rateFactor: goldPurity === "24K" ? 1 : info.factor,
       purityLabel: info.label,
       purityCode: goldPurity,
     };
-  }, [selectedMetal, silverPurity, silverRate, liveSilverRate, platinumPurity, platinumRate, livePlatinumRate, goldPurity, goldRate, live24kRate]);
+  }, [selectedMetal, silverPurity, silverRate, platinumPurity, platinumRate, goldPurity, goldRate]);
+
+  const rateNotice = manual
+    ? "Manual rate · Your entry is used for this metal."
+    : !benchmark
+      ? rateLoading ? "Sample rate · Checking for updates…" : "Sample rate · Reference unavailable. Enter your own rate before relying on this estimate."
+      : (rateMetal === "platinum"
+        ? "Estimate · Gold-API.com spot + 5% assumed premium" + (platinumPurity === "Pt950" ? " × 95% purity" : "")
+        : "Based on the IBJA " + (rateMetal === "gold" ? "24K gold" : "999 silver") + " benchmark")
+        + (benchmark.date ? " · " + benchmark.date : "");
 
   // Selected carat/purity rate (in ₹/g) that updates automatically on metal or carat change
   const selectedCaratRate = useMemo(() => {
-    return Math.round(activeMetalConfig.rate * activeMetalConfig.factor * 100) / 100;
+    return Math.round(activeMetalConfig.rate * activeMetalConfig.rateFactor * 100) / 100;
   }, [activeMetalConfig]);
 
   const handleSelectedCaratRateChange = (newCaratRate: number) => {
     const safeVal = Math.max(0, newCaratRate);
-    const baseRate = activeMetalConfig.factor > 0 ? safeVal / activeMetalConfig.factor : safeVal;
-    activeMetalConfig.setRate(Math.round(baseRate * 100) / 100);
+    const baseRate = activeMetalConfig.rateFactor > 0 ? safeVal / activeMetalConfig.rateFactor : safeVal;
+    setOverrides(prev => ({ ...prev, [selectedMetal]: baseRate }));
   };
 
   // Metal Price Calculation (Gold / Silver / Platinum)
   const goldPriceResult = useMemo(() => {
-    const pureGoldWeight = Math.max(0, goldWeight) * activeMetalConfig.factor;
+    const pureGoldWeight = Math.max(0, goldWeight) * activeMetalConfig.purityFactor;
     const goldValue = Math.max(0, goldWeight) * selectedCaratRate;
     return {
       pureGoldWeight,
@@ -387,7 +385,7 @@ export default function CalculatorsView() {
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl space-y-3 text-left">
               <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
-                Transparency Tools &middot; Live IBJA Sync
+                Transparency Tools &middot; Indicative prices
               </p>
 
               <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#590f1e] leading-[1.06]">
@@ -395,38 +393,20 @@ export default function CalculatorsView() {
               </h1>
 
               <p className="text-[15px] text-[#58443b] leading-7 max-w-xl">
-                Calculate exact gold, silver &amp; platinum value, complete jewellery billing with making charges &amp; 3% GST, wedding budget breakdown, and karat purity conversions.
+                Estimate gold, silver &amp; platinum value, complete jewellery billing with making charges &amp; 3% GST, wedding budget breakdown, and karat purity conversions.
               </p>
             </div>
 
-            {/* Live Rate Pill Card */}
-            <div className="bg-[#FFF8ED] border border-[#C18A32]/45 rounded-2xl p-4 shadow-sm flex items-center gap-4 self-start lg:self-end">
-              <div className="w-11 h-11 rounded-xl bg-[#650D1B] text-[#D8A84E] flex items-center justify-center flex-shrink-0">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C18A32]">
-                    {activeMetalConfig.name} {activeMetalConfig.purityCode} Rate
-                  </span>
-                  {activeMetalConfig.liveRate && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1A5C2E] bg-[#E8F5E9] px-2 py-0.5 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D32] animate-pulse" />
-                      LIVE
-                    </span>
-                  )}
-                </div>
-                <p className="font-serif text-xl font-bold text-[#4A101B] tabular-nums">
-                  {rateLoading ? "Syncing…" : `₹${formatDecimal(selectedCaratRate)} / gram`}
+            {activeTab !== "purity" && (
+              <div className="rounded-xl border border-[#C18A32]/45 bg-[#FFF8ED] p-4 text-sm text-[#590f1e] lg:max-w-sm" aria-live="polite">
+                <p className="font-semibold">
+                  {activeTab === "wedding" ? "22K Gold" : activeMetalConfig.purityCode + " " + activeMetalConfig.name}
+                  {" · ₹"}{formatDecimal(activeTab === "wedding" ? goldRate * PURITY_INFO["22K"].factor : selectedCaratRate)} / gram
                 </p>
-                <Link
-                  href="/live-metal-rates"
-                  className="text-[11px] font-semibold text-[#650D1B] hover:text-[#C18A32] underline"
-                >
-                  View all live gold &amp; silver rates →
-                </Link>
+                <p className="mt-1">{manual ? "Manual rate" : !benchmark ? "Sample rate" : rateMetal === "platinum" ? "Platinum estimate" : "Benchmark-based rate"}</p>
+                <Link href="/live-metal-rates" className="mt-2 inline-block underline">View metal rates</Link>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Interactive Tab Bar */}
@@ -440,7 +420,7 @@ export default function CalculatorsView() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                  className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 p-3 rounded-2xl border text-left transition-all ${
                     isActive
                       ? "bg-[#650D1B] border-[#C18A32] text-[#FFF8ED] shadow-md"
                       : "bg-[#FFF8ED] border-[#C18A32]/35 text-[#241B19] hover:border-[#C18A32] hover:bg-[#F5EBDD]"
@@ -454,11 +434,11 @@ export default function CalculatorsView() {
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-serif text-sm sm:text-[15px] font-bold truncate">
+                    <p className="font-serif text-base font-bold">
                       {tab.label}
                     </p>
                     <p
-                      className={`text-[11px] truncate ${
+                      className={`hidden sm:block text-sm ${
                         isActive ? "text-[#F5EBDD]/80" : "text-[#65564E]"
                       }`}
                     >
@@ -473,25 +453,36 @@ export default function CalculatorsView() {
       </section>
 
       {/* 2. CALCULATOR PANELS */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 [&_input]:min-h-12 [&_input]:text-base [&_button]:min-h-11">
+        {activeTab !== "purity" && (
+          <div className="mb-6 rounded-xl border-l-4 border-[#b27d31] bg-[#fff4df] p-4 flex flex-wrap items-center justify-between gap-3 text-base text-[#590f1e]">
+            <span role="status">{rateNotice}</span>
+            {manual && (
+              <button type="button" className="inline-flex items-center gap-2 font-semibold underline"
+                onClick={() => setOverrides(prev => ({ ...prev, [rateMetal]: undefined }))}>
+                <RefreshCw size={14} /> {benchmark ? "Restore reference rate" : "Reset to sample rate"}
+              </button>
+            )}
+          </div>
+        )}
         {/* TAB 1: GOLD PRICE CALCULATOR */}
         {activeTab === "gold" && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Inputs Card */}
-            <div className="lg:col-span-7 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="lg:col-span-7 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-7">
               <div>
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B] flex items-center gap-2.5">
                   <Calculator className="w-5 h-5 text-[#C18A32]" />
                   <span>Calculate Pure {activeMetalConfig.name} Value</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#65564E] mt-1">
-                  Select metal (Gold, Silver, or Platinum), weight and purity to know the exact intrinsic value before making charges.
+                <p className="text-sm sm:text-base text-[#65564E] mt-1">
+                  Select the metal, weight and purity to estimate the value before making charges.
                 </p>
               </div>
 
               {/* Metal Selector */}
               <div className="space-y-2">
-                <label className="text-xs sm:text-sm font-bold text-[#4A101B] block">
+                <label className="text-sm sm:text-base font-bold text-[#4A101B] block">
                   Select Metal
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -500,7 +491,7 @@ export default function CalculatorsView() {
                       key={m}
                       type="button"
                       onClick={() => setSelectedMetal(m)}
-                      className={`py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold capitalize transition-all ${
+                      className={`py-2.5 px-3 rounded-xl border text-sm sm:text-base font-bold capitalize transition-all ${
                         selectedMetal === m
                           ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED] shadow-sm"
                           : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -515,23 +506,13 @@ export default function CalculatorsView() {
               {/* Rate Input */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-bold text-[#4A101B]">
+                  <label className="text-sm sm:text-base font-bold text-[#4A101B]">
                     {activeMetalConfig.purityCode} {activeMetalConfig.name} Rate (₹ per gram)
                   </label>
-                  {activeMetalConfig.liveRate && activeMetalConfig.rate !== activeMetalConfig.liveRate && (
-                    <button
-                      type="button"
-                      onClick={() => activeMetalConfig.setRate(activeMetalConfig.liveRate!)}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#650D1B] hover:text-[#C18A32]"
-                    >
-                      <RefreshCw className="w-3 h-3" />
-                      <span>Use Live Rate (₹{formatDecimal(activeMetalConfig.liveRate * activeMetalConfig.factor)})</span>
-                    </button>
-                  )}
                 </div>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-[#650D1B]">₹</span>
-                  <input
+                  <input aria-label="Rate per gram in rupees"
                     type="number"
                     min="0"
                     step="0.01"
@@ -547,14 +528,14 @@ export default function CalculatorsView() {
 
               {/* Purity Pill Selector */}
               <div className="space-y-2">
-                <label className="text-xs sm:text-sm font-bold text-[#4A101B] block">
+                <label className="text-sm sm:text-base font-bold text-[#4A101B] block">
                   Select {activeMetalConfig.name} Purity
                 </label>
                 {selectedMetal === "gold" && (
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                     {(Object.keys(PURITY_INFO) as PurityKey[]).map((key) => {
                       const selected = goldPurity === key;
-                      const rateForCarat = Math.round(goldRate * PURITY_INFO[key].factor);
+                      const rateForCarat = Math.round(goldRate * (key === "24K" ? 1 : PURITY_INFO[key].factor));
                       return (
                         <button
                           key={key}
@@ -591,7 +572,7 @@ export default function CalculatorsView() {
                           }`}
                         >
                           <div className="font-serif text-base font-bold">{key}</div>
-                          <div className={`text-[11px] ${selected ? "text-[#D8A84E]" : "text-[#65564E]"}`}>
+                          <div className={`text-sm ${selected ? "text-[#D8A84E]" : "text-[#65564E]"}`}>
                             {SILVER_PURITY[key].label}
                           </div>
                         </button>
@@ -615,7 +596,7 @@ export default function CalculatorsView() {
                           }`}
                         >
                           <div className="font-serif text-base font-bold">{key}</div>
-                          <div className={`text-[11px] ${selected ? "text-[#D8A84E]" : "text-[#65564E]"}`}>
+                          <div className={`text-sm ${selected ? "text-[#D8A84E]" : "text-[#65564E]"}`}>
                             {PLATINUM_PURITY[key].label}
                           </div>
                         </button>
@@ -628,14 +609,14 @@ export default function CalculatorsView() {
               {/* Weight Input + Quick Presets */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-bold text-[#4A101B]">
+                  <label className="text-sm sm:text-base font-bold text-[#4A101B]">
                     Gold Weight (grams)
                   </label>
                   <span className="text-xs font-bold text-[#650D1B] bg-[#F5EBDD] px-2.5 py-0.5 rounded-full">
                     {goldWeight} g
                   </span>
                 </div>
-                <input
+                <input aria-label="Metal weight in grams"
                   type="number"
                   step="0.01"
                   min="0"
@@ -643,7 +624,7 @@ export default function CalculatorsView() {
                   onChange={(e) => setGoldWeight(Number(e.target.value) || 0)}
                   className="w-full px-4 py-3 rounded-xl border border-[#C18A32]/45 bg-[#FAF4E8] text-base font-bold text-[#4A101B] focus:outline-none focus:border-[#650D1B]"
                 />
-                <input
+                <input aria-label="Adjust weight in grams"
                   type="range"
                   min="0.5"
                   max="100"
@@ -673,9 +654,10 @@ export default function CalculatorsView() {
 
             {/* Royal Maroon Result Panel */}
             <div className="lg:col-span-5 bg-gradient-to-br from-[#4A101B] via-[#650D1B] to-[#4A101B] text-[#FFF8ED] rounded-3xl border-2 border-[#C18A32]/60 p-6 sm:p-7 shadow-xl space-y-5">
+              <p className="text-sm text-[#fff1d2]">{rateNotice}</p>
               <div className="flex items-center justify-between border-b border-[#C18A32]/30 pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#D8A84E]">
+                  <span className="text-sm font-bold uppercase tracking-widest text-[#D8A84E]">
                     Estimated {activeMetalConfig.name} Value
                   </span>
                   <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-1 tabular-nums">
@@ -721,13 +703,13 @@ export default function CalculatorsView() {
         {activeTab === "jewellery" && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Inputs Card */}
-            <div className="lg:col-span-7 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-5">
+            <div className="lg:col-span-7 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-7">
               <div>
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B] flex items-center gap-2.5">
                   <Diamond className="w-5 h-5 text-[#C18A32]" />
                   <span>Complete Jewellery Billing Estimator</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#65564E] mt-1">
+                <p className="text-sm sm:text-base text-[#65564E] mt-1">
                   Transparent breakdown: Net Gold Value + Making Charges + Stone Value + 3% GST.
                 </p>
               </div>
@@ -738,7 +720,7 @@ export default function CalculatorsView() {
                     key={m}
                     type="button"
                     onClick={() => setSelectedMetal(m)}
-                    className={`py-2 rounded-xl border text-xs sm:text-sm font-bold capitalize transition-all ${
+                    className={`py-2 rounded-xl border text-sm sm:text-base font-bold capitalize transition-all ${
                       selectedMetal === m
                         ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED]"
                         : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -751,10 +733,10 @@ export default function CalculatorsView() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-[#4A101B] mb-1.5">
+                  <label className="block text-sm sm:text-base font-bold text-[#4A101B] mb-1.5">
                     {activeMetalConfig.purityCode} {activeMetalConfig.name} Rate (₹/g)
                   </label>
-                  <input
+                  <input aria-label="Rate per gram in rupees"
                     type="number"
                     min="0"
                     step="0.01"
@@ -764,10 +746,10 @@ export default function CalculatorsView() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-[#4A101B] mb-1.5">
+                  <label className="block text-sm sm:text-base font-bold text-[#4A101B] mb-1.5">
                     Net {activeMetalConfig.name} Weight (grams)
                   </label>
-                  <input
+                  <input aria-label="Metal weight in grams"
                     type="number"
                     step="0.01"
                     min="0"
@@ -780,7 +762,7 @@ export default function CalculatorsView() {
 
               {/* Purity Pills */}
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-[#4A101B] mb-1.5">
+                <label className="block text-sm sm:text-base font-bold text-[#4A101B] mb-1.5">
                   {activeMetalConfig.name} Purity
                 </label>
                 {selectedMetal === "gold" && (
@@ -790,7 +772,7 @@ export default function CalculatorsView() {
                         key={key}
                         type="button"
                         onClick={() => setGoldPurity(key)}
-                        className={`py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
+                        className={`py-2 rounded-xl border text-sm sm:text-base font-bold transition-all ${
                           goldPurity === key
                             ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED]"
                             : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -808,7 +790,7 @@ export default function CalculatorsView() {
                         key={key}
                         type="button"
                         onClick={() => setSilverPurity(key)}
-                        className={`py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
+                        className={`py-2 rounded-xl border text-sm sm:text-base font-bold transition-all ${
                           silverPurity === key
                             ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED]"
                             : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -826,7 +808,7 @@ export default function CalculatorsView() {
                         key={key}
                         type="button"
                         onClick={() => setPlatinumPurity(key)}
-                        className={`py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
+                        className={`py-2 rounded-xl border text-sm sm:text-base font-bold transition-all ${
                           platinumPurity === key
                             ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED]"
                             : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -842,7 +824,7 @@ export default function CalculatorsView() {
               {/* Making Charges */}
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-bold text-[#4A101B]">
+                  <label className="text-sm sm:text-base font-bold text-[#4A101B]">
                     Making Charges
                   </label>
                   <div className="inline-flex rounded-lg bg-[#F5EBDD] p-0.5 border border-[#C18A32]/30">
@@ -870,7 +852,7 @@ export default function CalculatorsView() {
                     </button>
                   </div>
                 </div>
-                <input
+                <input aria-label="Making charge"
                   type="number"
                   step="0.5"
                   min="0"
@@ -883,13 +865,13 @@ export default function CalculatorsView() {
 
               {/* Stone Value */}
               <div className="space-y-2 pt-1">
-                <label className="block text-xs sm:text-sm font-bold text-[#4A101B]">
+                <label className="block text-sm sm:text-base font-bold text-[#4A101B]">
                   Gemstone / Diamond Value (Optional)
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
-                    <span className="text-[11px] text-[#65564E] block mb-1">Stone Weight (ct)</span>
-                    <input
+                    <span className="text-sm text-[#65564E] block mb-1">Stone Weight (ct)</span>
+                    <input aria-label="Stone weight in carats"
                       type="number"
                       step="0.01"
                       min="0"
@@ -899,8 +881,8 @@ export default function CalculatorsView() {
                     />
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#65564E] block mb-1">Price / Carat (₹)</span>
-                    <input
+                    <span className="text-sm text-[#65564E] block mb-1">Price / Carat (₹)</span>
+                    <input aria-label="Price per carat in rupees"
                       type="number"
                       min="0"
                       value={stonePricePerCarat}
@@ -909,8 +891,8 @@ export default function CalculatorsView() {
                     />
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#65564E] block mb-1">Or Direct Total (₹)</span>
-                    <input
+                    <span className="text-sm text-[#65564E] block mb-1">Or Direct Total (₹)</span>
+                    <input aria-label="Direct stone total in rupees"
                       type="number"
                       min="0"
                       value={stoneValue}
@@ -924,9 +906,10 @@ export default function CalculatorsView() {
 
             {/* Royal Maroon Breakdown Panel */}
             <div className="lg:col-span-5 bg-gradient-to-br from-[#4A101B] via-[#650D1B] to-[#4A101B] text-[#FFF8ED] rounded-3xl border-2 border-[#C18A32]/60 p-6 sm:p-7 shadow-xl space-y-5">
+              <p className="text-sm text-[#fff1d2]">{rateNotice}</p>
               <div className="flex items-center justify-between border-b border-[#C18A32]/30 pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#D8A84E]">
+                  <span className="text-sm font-bold uppercase tracking-widest text-[#D8A84E]">
                     Estimated Final Price (Incl. GST)
                   </span>
                   <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-1 tabular-nums">
@@ -1029,27 +1012,27 @@ export default function CalculatorsView() {
         {/* TAB 3: WEDDING BUDGET PLANNER */}
         {activeTab === "wedding" && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-6 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="lg:col-span-6 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-7">
               <div>
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B] flex items-center gap-2.5">
                   <Gift className="w-5 h-5 text-[#C18A32]" />
                   <span>Wedding Jewellery Budget Planner</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#65564E] mt-1">
+                <p className="text-sm sm:text-base text-[#65564E] mt-1">
                   Set your total wedding jewellery budget and pick the ornaments you need.
                 </p>
               </div>
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-bold text-[#4A101B]">
+                  <label className="text-sm sm:text-base font-bold text-[#4A101B]">
                     Total Wedding Budget (₹)
                   </label>
                   <span className="font-serif text-base font-bold text-[#650D1B]">
                     ₹{formatINR(weddingBudget)}
                   </span>
                 </div>
-                <input
+                <input aria-label="Wedding budget in rupees"
                   type="number"
                   step="10000"
                   min="0"
@@ -1082,7 +1065,7 @@ export default function CalculatorsView() {
               </div>
 
               <div className="space-y-2.5">
-                <label className="block text-xs sm:text-sm font-bold text-[#4A101B]">
+                <label className="block text-sm sm:text-base font-bold text-[#4A101B]">
                   Select Ornaments to Include
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1102,8 +1085,8 @@ export default function CalculatorsView() {
                         }`}
                       >
                         <div className="min-w-0 pr-2">
-                          <p className="text-xs sm:text-sm font-bold truncate">{meta.label}</p>
-                          <p className="text-[11px] text-[#65564E] truncate">{meta.desc}</p>
+                          <p className="text-sm sm:text-base font-bold">{meta.label}</p>
+                          <p className="text-sm text-[#65564E]">{meta.desc}</p>
                         </div>
                         <span
                           className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 border ${
@@ -1121,7 +1104,7 @@ export default function CalculatorsView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-5">
+            <div className="lg:col-span-6 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-7">
               <div className="flex items-center justify-between border-b border-[#C18A32]/25 pb-3">
                 <h3 className="font-serif text-xl font-bold text-[#4A101B] flex items-center gap-2">
                   <LayoutDashboard className="w-5 h-5 text-[#C18A32]" />
@@ -1132,6 +1115,7 @@ export default function CalculatorsView() {
                 </span>
               </div>
 
+              <p className="text-sm text-[#590f1e]">{rateNotice}</p>
               {weddingAllocation.length === 0 ? (
                 <p className="text-center text-sm text-[#65564E] py-10">
                   Select at least one ornament to see the budget plan.
@@ -1153,7 +1137,7 @@ export default function CalculatorsView() {
                               <Scale className="w-3 h-3" />
                               <span>Approx {formatDecimal(item.est22kGrams)}g (22K)</span>
                             </span>
-                            <span className="text-[11px] font-semibold text-[#65564E] bg-[#F5EBDD] px-2 py-0.5 rounded-full border border-[#C18A32]/25">
+                            <span className="text-sm font-semibold text-[#65564E] bg-[#F5EBDD] px-2 py-0.5 rounded-full border border-[#C18A32]/25">
                               {item.sharePercent}% share
                             </span>
                           </div>
@@ -1185,19 +1169,19 @@ export default function CalculatorsView() {
         {/* TAB 4: GOLD PURITY CONVERTER */}
         {activeTab === "purity" && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="lg:col-span-7 bg-[#FFF8ED] rounded-3xl border border-[#C18A32]/40 p-5 sm:p-7 shadow-sm space-y-7">
               <div>
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B] flex items-center gap-2.5">
                   <Target className="w-5 h-5 text-[#C18A32]" />
                   <span>Gold Purity &amp; Weight Converter</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#65564E] mt-1">
+                <p className="text-sm sm:text-base text-[#65564E] mt-1">
                   Convert old 22K/18K/14K jewellery weight into equivalent 24K pure gold or another karat while keeping pure gold content identical.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-[#4A101B] mb-2">
+                <label className="block text-sm sm:text-base font-bold text-[#4A101B] mb-2">
                   From Purity
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -1206,7 +1190,7 @@ export default function CalculatorsView() {
                       key={key}
                       type="button"
                       onClick={() => setConvertFromPurity(key)}
-                      className={`py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
+                      className={`py-2.5 rounded-xl border text-sm sm:text-base font-bold transition-all ${
                         convertFromPurity === key
                           ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED]"
                           : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -1219,10 +1203,10 @@ export default function CalculatorsView() {
               </div>
 
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-[#4A101B] mb-1.5">
+                <label className="block text-sm sm:text-base font-bold text-[#4A101B] mb-1.5">
                   Weight (grams)
                 </label>
-                <input
+                <input aria-label="Weight to convert in grams"
                   type="number"
                   step="0.01"
                   min="0"
@@ -1244,7 +1228,7 @@ export default function CalculatorsView() {
               </div>
 
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-[#4A101B] mb-2">
+                <label className="block text-sm sm:text-base font-bold text-[#4A101B] mb-2">
                   Convert To Purity
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -1253,7 +1237,7 @@ export default function CalculatorsView() {
                       key={key}
                       type="button"
                       onClick={() => setConvertToPurity(key)}
-                      className={`py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
+                      className={`py-2.5 rounded-xl border text-sm sm:text-base font-bold transition-all ${
                         convertToPurity === key
                           ? "bg-[#650D1B] border-[#650D1B] text-[#FFF8ED]"
                           : "bg-[#FAF4E8] border-[#C18A32]/35 text-[#4A101B] hover:border-[#C18A32]"
@@ -1267,9 +1251,10 @@ export default function CalculatorsView() {
             </div>
 
             <div className="lg:col-span-5 bg-gradient-to-br from-[#4A101B] via-[#650D1B] to-[#4A101B] text-[#FFF8ED] rounded-3xl border-2 border-[#C18A32]/60 p-6 sm:p-7 shadow-xl space-y-5">
+              <p className="text-sm text-[#fff1d2]">Weight conversion uses purity only. Metal prices do not affect this result.</p>
               <div className="flex items-center justify-between border-b border-[#C18A32]/30 pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#D8A84E]">
+                  <span className="text-sm font-bold uppercase tracking-widest text-[#D8A84E]">
                     Equivalent {convertToPurity} Weight
                   </span>
                   <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-1 tabular-nums">
@@ -1308,7 +1293,7 @@ export default function CalculatorsView() {
             </div>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

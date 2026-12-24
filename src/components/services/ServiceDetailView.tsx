@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import EditorialHero from "@/components/common/EditorialHero";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -97,51 +98,32 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
   return (
     <div className="w-full bg-white text-[#544038]">
-      {/* 1. EDITORIAL LUXURY HERO (Matches Home, About, Collections, Services) */}
-      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[32vw] lg:items-center">
-        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Image
-            src={data.heroBanner || "/images/banners/hero-craftsmanship.webp"}
-            alt={data.title}
-            fill
-            priority
-            unoptimized
-            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-16 lg:text-left">
-          <p className={eyebrow}>{data.badge || data.category} &middot; Since 1966</p>
-          <h1 className="mx-auto mt-4 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[48%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
-            {data.title}
-          </h1>
-          <p className="mx-auto mt-5 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
-            {data.heroSubtitle}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
-            <button
-              type="button"
-              onClick={() => setEnquiryOpen(true)}
-              className="inline-flex min-h-12 items-center gap-3 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
-            >
-              <span>{data.ctaButtonText || "Start Enquiry"}</span>
-              <ArrowRight size={16} />
-            </button>
-            <a
-              href={`https://wa.me/918595355297?text=${encodeURIComponent(
-                data.bottomCta?.whatsappMessage ||
-                  `Hello Shri Swami Jewellers, I have an enquiry regarding ${data.title}.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
-            >
-              <MessageCircle size={16} /> WhatsApp Us
-            </a>
-          </div>
-        </div>
-      </section>
+      <EditorialHero
+        image={data.heroBanner}
+        eyebrow={data.badge}
+        title={data.title}
+        description={data.heroSubtitle}
+      >
+        <button
+          type="button"
+          onClick={() => setEnquiryOpen(true)}
+          className="inline-flex min-h-12 items-center gap-3 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+        >
+          <span>{data.ctaButtonText || "Start Enquiry"}</span>
+          <ArrowRight size={16} />
+        </button>
+        <a
+          href={`https://wa.me/918595355297?text=${encodeURIComponent(
+            data.bottomCta?.whatsappMessage ||
+              `Hello Shri Swami Jewellers, I have an enquiry regarding ${data.title}.`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 border-b border-[#986530] pb-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+        >
+          <MessageCircle size={16} /> WhatsApp Us
+        </a>
+      </EditorialHero>
 
       {/* 2. UTILITY & TRUST BAR */}
       <nav
@@ -202,10 +184,10 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
             </div>
 
             <div className="md:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f8f1e6]">
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#f8f1e6]">
                 <Image
                   src={data.featureImage || "/images/home/sketch.webp"}
-                  alt="Custom Necklace Design"
+                  alt="Gold collar necklace with emeralds and pearl drops"
                   fill
                   unoptimized
                   className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.08]"
@@ -337,10 +319,10 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
             </div>
 
             <div className="md:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f8f1e6]">
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#f8f1e6]">
                 <Image
                   src={data.featureImage || "/images/home/workshop.webp"}
-                  alt="Traditional Gold Making"
+                  alt="Hand engraving a gold kada"
                   fill
                   unoptimized
                   className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.08]"
@@ -380,6 +362,16 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
           </ol>
         </div>
       </section>
+
+      {isRepair && data.doorstepService && (
+        <section id="doorstep" className="scroll-mt-28 bg-[#f9f2e7] px-6 py-12 text-center">
+          <h2 className={heading}>{data.doorstepService.title}</h2>
+          <p className="mx-auto my-5 max-w-2xl leading-7">{data.doorstepService.description}</p>
+          <button type="button" onClick={() => setEnquiryOpen(true)} className="bg-[#590f1e] px-6 py-3 text-sm font-semibold text-white">
+            Check Doorstep Availability
+          </button>
+        </section>
+      )}
 
       {/* 5. CURATED WORK GALLERY (Matches Collections & Home) */}
       {data.galleryImages && data.galleryImages.length > 0 && (
@@ -449,7 +441,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
               {data.whyChoosePillars.map((p: any) => (
                 <div
                   key={p.title}
-                  className="flex flex-col items-center border-t border-[#e9dcc8] pt-6 text-center"
+                  id={p.id}
+                  className="scroll-mt-28 flex flex-col items-center border-t border-[#e9dcc8] pt-6 text-center"
                 >
                   <div className="mb-3">{getWhyChooseIcon(p.title, p.icon)}</div>
                   <h3 className="font-serif text-2xl font-semibold text-[#590f1e]">

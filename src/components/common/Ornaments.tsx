@@ -1,86 +1,23 @@
+import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 
-export function LotusLogo({ className = "" }: { className?: string }) {
+export function BrandLogo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2 group ${className}`}>
-      <div className="relative w-9 h-9 sm:w-12 sm:h-12 flex-shrink-0 flex items-center justify-center">
-        <svg
-          viewBox="0 0 100 80"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full text-[#C18A32] drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
-        >
-          {/* Central Petal */}
-          <path
-            d="M50 8 C46 25 43 45 50 65 C57 45 54 25 50 8 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3.5"
-            strokeLinejoin="round"
-          />
-          {/* Inner Left Petal */}
-          <path
-            d="M50 65 C41 48 31 32 30 18 C39 25 46 42 50 65 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-          />
-          {/* Inner Right Petal */}
-          <path
-            d="M50 65 C59 48 69 32 70 18 C61 25 54 42 50 65 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-          />
-          {/* Outer Left Petal */}
-          <path
-            d="M50 65 C34 56 18 45 12 32 C24 35 38 48 50 65 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-          {/* Outer Right Petal */}
-          <path
-            d="M50 65 C66 56 82 45 88 32 C76 35 62 48 50 65 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-          {/* Base Calyx Curves */}
-          <path
-            d="M26 65 C36 71 64 71 74 65"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M34 71 C44 76 56 76 66 71"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
-      <div className="flex flex-col text-left">
-        <span className="font-serif text-[22px] sm:text-[24px] font-bold text-[#650D1B] leading-tight tracking-tight">
+    <Link href="/" aria-label="Shri Swami Jewellers home" className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <Image src="/brand-mark.svg" alt="" width={48} height={54} unoptimized priority className="w-9 sm:w-12 h-auto" />
+      <span className="flex flex-col items-center whitespace-nowrap gap-1">
+        <span className={`font-serif text-[20px] sm:text-[26px] font-semibold leading-none tracking-tight ${inverted ? "text-[#ffebc7]" : "text-[#650d1b]"}`}>
           Shri Swami
         </span>
-        <span className="font-serif text-[11px] sm:text-[12px] font-semibold text-[#805319] leading-tight tracking-[.23em] uppercase">
+        <span className={`flex items-center gap-1.5 text-[9px] sm:text-[10px] font-semibold uppercase leading-none tracking-[.24em] ${inverted ? "text-[#e4b871]" : "text-[#865716]"}`}>
+          <span className="w-2 sm:w-3 h-px bg-current" />
           Jewellers
+          <span className="w-2 sm:w-3 h-px bg-current" />
         </span>
-        <span className="hidden text-[10px] xl:block text-[#65564E] font-medium tracking-tight mt-0.5 whitespace-nowrap">
-          Legacy of Trust. Art of Craftsmanship.
-        </span>
-      </div>
+      </span>
     </Link>
-  );
+  )
 }
 
 export function OrnamentalDivider({ className = "" }: { className?: string }) {

@@ -15,7 +15,7 @@
       "Veteran karigaron se expert margdarshan",
       "Premium quality aur perfect finish"
     ],
-    "featureImage": "/images/services/custom-necklace-velvet.jpg",
+    "featureImage": "/images/services/emerald-collar.webp",
     "ctaButtonText": "Apna Design WhatsApp Par Bhejein",
     "processTitle": "Hamara Custom Design Process",
     "processSubtitle": "Aapke vichaar se ek masterpiece tak ka saral safar",
@@ -83,6 +83,7 @@
         "icon": "diamond"
       },
       {
+        "id": "rare-designs",
         "title": "Rare Regional Patterns",
         "description": "Bhojpuri, Maithil, Bihari aur classical Awadhi motifs mein maharat.",
         "icon": "crown"
@@ -120,7 +121,7 @@
         "answer": "Typical custom creations mein 7 se 14 din lagte hain, hand-carving aur stone setting ki intricacy ke hisaab se. Urgent wedding orders ko expedite kiya ja sakta hai."
       }
     ],
-    "heroBanner": "/images/banners/hero-craftsmanship.webp"
+    "heroBanner": "/images/services/jhumka-design.webp"
   },
   "jewellery-repair": {
     "slug": "jewellery-repair",
@@ -128,7 +129,7 @@
     "title": "Apne Gahne Ko Phir Se Chamkayein",
     "heroSubtitle": "Expert dekh bhaal aur karigari ke saath, hum aapke keemti gahne ki sundarta aur value wapas laate hain.",
     "heroImage": "/images/services/services-hero-banner.webp",
-    "introHeading": "Hamara Repair Process",
+    "introHeading": "Jewellery Repairs We Offer",
     "introDescription": [
       "Minor fixes se lekar complete restoration tak, hum sabhi prakar ke gahno ko dekh bhaal ke saath handle karte hain."
     ],
@@ -167,9 +168,9 @@
     "ctaButtonText": "Repair Estimate Leayein",
     "beforeAfter": {
       "title": "Pehle Aur Baad - Restoration",
-      "subtitle": "Expert Repair. Lasting Beauty.",
-      "beforeImage": "/images/services/repair-before.jpg",
-      "afterImage": "/images/services/repair-after.jpg",
+      "subtitle": "Illustrative example of a gold chain repair",
+      "beforeImage": "/images/services/chain-before.webp",
+      "afterImage": "/images/services/chain-after.webp",
       "combinedImage": "/images/services/repair-before-after-combined.jpg"
     },
     "processTitle": "Hamara Repair Process",
@@ -260,13 +261,13 @@
         "answer": "Basic solder aur clasp fixes ₹250 se ₹500 se shuru hote hain. Exact charges is baat par depend karenge ki gold solder ya extra metal addition chahiye ya nahi, aur hum upfront transparently quote karenge."
       }
     ],
-    "heroBanner": "/images/banners/hero-repair.webp"
+    "heroBanner": "/images/home/workshop.webp"
   },
   "jewellery-customization": {
     "slug": "jewellery-customization",
     "badge": "JEWELLERY CUSTOMIZATION",
     "title": "Aapka Sapna, Hamari Karigari",
-    "heroSubtitle": "Aapke vichaar ko sach jewellery mein badalne ke liye hamari bespoke customization services.",
+    "heroSubtitle": "Ring ka size badalwana ho ya purane gahne ko naya roop dena ho, hum aapki pasand ke hisaab se design badalte hain.",
     "heroImage": "/images/services/services-hero-banner.webp",
     "whyChooseCustomization": {
       "title": "Hamari Customization Service Kyun Chunein?",
@@ -374,7 +375,7 @@
         "answer": "Hum gold ko aapke samne melt karte hain ya authorized XRF spectrometer test karte hain exact karats (22K / 18K) record karne ke liye, 100% purity guarantee ke saath remodeling se pehle."
       }
     ],
-    "heroBanner": "/images/banners/hero-craftsmanship.webp"
+    "heroBanner": "/images/services/ring-sizing.webp"
   },
   "jewellery-making": {
     "slug": "jewellery-making",
@@ -392,7 +393,7 @@
       "Authentic Jadau, Polki, aur natural gemstone setting",
       "Generational longevity aur family heirloom inheritance ke liye bana"
     ],
-    "featureImage": "/images/home/workshop.webp",
+    "featureImage": "/images/about/kada-engraving.webp",
     "ctaButtonText": "Handcrafted Jewellery Order Karein",
     "processTitle": "Hamara Traditional Making Process",
     "processSubtitle": "Raw gold se royal masterpiece tak ka pavitra metallurgical transformation",
@@ -492,6 +493,6 @@
         "answer": "Haan! Shitalpur, Ekma (Saran, Bihar) mein utpann, hamara pariwar chheh dashakon se traditional Bhojpuri, Maithil, aur Awadhi jewellery jaise Hansuli, Dholna, Tikka, Nath, aur traditional Kadas mein specialized hai."
       }
     ],
-    "heroBanner": "/images/banners/hero-craftsmanship.webp"
+    "heroBanner": "/images/services/chain-making.webp"
   }
 }

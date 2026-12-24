@@ -15,27 +15,6 @@ const OPENING_HOURS = {
   closes: "20:00",
 };
 
-function store(name: string, streetAddress: string, locality: string, region: string, postalCode?: string) {
-  return {
-    "@type": "LocalBusiness",
-    name: `${SITE_NAME} ${name}`,
-    image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-    url: SITE_URL,
-    telephone: siteData.phone,
-    email: siteData.email,
-    parentOrganization: { "@type": "Organization", name: SITE_NAME },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress,
-      addressLocality: locality,
-      addressRegion: region,
-      ...(postalCode ? { postalCode } : {}),
-      addressCountry: "IN",
-    },
-    openingHoursSpecification: [OPENING_HOURS],
-  };
-}
-
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -56,7 +35,6 @@ export const organizationJsonLd = {
       },
       slogan: siteData.tagline,
       telephone: siteData.phone,
-      email: siteData.email,
       areaServed: siteData.regions.map((r) => ({
         "@type": "City",
         name: r.name,
@@ -65,18 +43,7 @@ export const organizationJsonLd = {
         v.startsWith("http"),
       ),
       openingHoursSpecification: [OPENING_HOURS],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: siteData.address.delhi,
-        addressLocality: "Delhi",
-        addressRegion: "Delhi",
-        postalCode: siteData.address.delhiPincode,
-        addressCountry: "IN",
-      },
     },
-    store("Showroom", siteData.address.delhi, "Delhi", "Delhi", siteData.address.delhiPincode),
-    store("Bihar Branch", siteData.address.chhapra, "Chhapra", "Bihar"),
-    store("Bihar Branch", siteData.address.siwan, "Siwan", "Bihar"),
   ],
 };
 

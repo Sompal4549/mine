@@ -1,3 +1,4 @@
+import GuideVisual from "./GuideVisual";
 import Link from "next/link";
 import { ArrowRight, User, CalendarCheck } from "lucide-react";
 import { faqJsonLd } from "@/lib/structured-data";
@@ -95,18 +96,24 @@ export default function GuideArticleView({
       <section className="px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Article body */}
-          <article className="lg:col-span-8 space-y-6">
+          <article className="lg:col-span-8 min-w-0 space-y-6">
+            <details className="border-y border-[#ddc9a9] py-4 lg:hidden">
+              <summary className="cursor-pointer font-semibold text-[#590f1e]">On this page</summary>
+              {article.sections.map((section, i) => <a key={section.heading} className="block py-3 text-sm" href={"#section-" + i}>{section.heading}</a>)}
+              <a href="#faq">FAQs</a>
+            </details>
+            <GuideVisual path={path} />
             {article.sections.map((section, index) => (
               <div
                 key={section.heading}
                 id={`section-${index}`}
-                className="scroll-mt-24 bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-5 sm:p-7 shadow-xs"
+                className="scroll-mt-28 border-b border-[#ddc9a9] pb-7"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <span className="w-7 h-7 rounded-lg bg-[#650D1B] text-[#D8A84E] text-xs font-bold flex items-center justify-center flex-shrink-0">
                     {index + 1}
                   </span>
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4A101B]">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#4A101B]">
                     {section.heading}
                   </h2>
                 </div>
@@ -131,12 +138,21 @@ export default function GuideArticleView({
                   </ul>
                 )}
                 {section.table && (
-                  <div className="mt-4 overflow-x-auto border border-[#C18A32]/35 rounded-xl">
-                    <table className="w-full text-left text-xs sm:text-sm">
+                  <div className="mt-4 border border-[#C18A32]/35 rounded-xl">
+                    <div className="divide-y divide-[#dcc8a8] sm:hidden">
+                      {section.table.rows.map(([purity, fineness, content, use]) => (
+                        <div key={purity} className="bg-white p-4">
+                          <h3 className="font-serif text-2xl font-semibold text-[#590f1e]">{purity} gold</h3>
+                          <p className="my-2 text-sm font-semibold">{content} pure gold · {fineness} fineness</p>
+                          <p className="text-sm leading-6">{use}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <table className="hidden w-full text-left text-sm sm:table">
                       <thead className="bg-[#650D1B] text-[#FFF8ED]">
                         <tr>
                           {section.table.headers.map((header) => (
-                            <th key={header} className="px-3 sm:px-4 py-3 font-semibold whitespace-nowrap">
+                            <th key={header} className="px-3 sm:px-4 py-3 font-semibold">
                               {header}
                             </th>
                           ))}
@@ -187,7 +203,7 @@ export default function GuideArticleView({
 
           {/* Sidebar: TOC + related */}
           <aside className="lg:col-span-4 space-y-5">
-            <nav aria-label="On this page" className="bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-4 sm:p-5 sticky top-24 shadow-xs">
+            <nav aria-label="On this page" className="hidden lg:block bg-[#FFF8ED] border border-[#C18A32]/35 rounded-2xl p-4 sm:p-5 shadow-xs">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#C18A32] mb-3">
                 On this page
               </p>

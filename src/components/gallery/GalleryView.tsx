@@ -1,12 +1,27 @@
 "use client";
 
 import React, { useState } from "react";
+import EditorialHero from "@/components/common/EditorialHero";
 import Image from "next/image";
-import { Play, Image as ImageIcon, PlayCircle, Eye, MessageCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Play, Image as ImageIcon, PlayCircle, MessageCircle } from "lucide-react";
 import galleryData from "@/data/gallery.json";
 import GalleryLightbox from "@/components/common/GalleryLightbox";
 import VideoModal from "@/components/common/VideoModal";
 import SectionHeading from "@/components/common/SectionHeading";
+
+interface GalleryVideo {
+  id: string;
+  title: string;
+  subtitle: string;
+  thumbnail: string;
+  duration: string;
+  videoUrl: string;
+}
+
+const videos = (galleryData.featuredVideos.videos as GalleryVideo[]).filter(
+  (video, index, list) => video.videoUrl?.trim() && list.findIndex(v => v.videoUrl === video.videoUrl) === index
+);
 
 const categoryAliases = new Map([
   ["bridal-jewellery", "bridal"],
@@ -20,11 +35,12 @@ const categories = [...galleryData.categories, { id: "traditional", label: "Trad
 export default function GalleryView({ category = "all" }: { category?: string }) {
   const initial = categoryAliases.get(category) ?? category;
   const [activeMediaTab, setActiveMediaTab] = useState<"images" | "videos">("images");
-  const [activeCategory, setActiveCategory] = useState(categories.some(c => c.id === initial) ? initial : "all");
+  const router = useRouter();
+  const activeCategory = categories.some(c => c.id === initial) ? initial : "all";
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
-  const [selectedVideo, setSelectedVideo] = useState<any>(null);
+  const [selectedVideo, setSelectedVideo] = useState<GalleryVideo | null>(null);
 
   // Filter items based on active category
   const filteredItems = galleryData.items.filter((item) => {
@@ -34,50 +50,26 @@ export default function GalleryView({ category = "all" }: { category?: string })
   });
 
   const lightboxImages = filteredItems.map((item) => ({
-    src: item.image,
+    src: item.illustration ?? item.image,
     alt: item.title,
     title: item.title,
-    description: item.description,
+    description: item.illustration ? "AI design illustration. Ask us about materials and availability." : item.description,
   }));
 
-  const handleOpenVideo = (video: any) => {
+  const handleOpenVideo = (video: GalleryVideo) => {
     setSelectedVideo(video);
     setVideoModalOpen(true);
   };
 
   return (
     <div className="w-full text-[#544038] bg-white">
-      {/* 1. EDITORIAL LUXURY HERO */}
-      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[30vw] lg:items-center">
-        <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
-          <Image
-            src={galleryData.hero.necklaceImage}
-            alt="A Glimpse of Our Craftsmanship"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-right brightness-[1.04] contrast-[1.05] saturate-[1.08]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-[#fcf1df]/30 to-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/85 lg:to-transparent lg:w-[56%]" />
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-6 text-center lg:px-[6%] lg:py-14 lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
-            {galleryData.hero.sectionSubtitle} &middot; 1966
-          </p>
-          <h1 className="mx-auto mt-3 max-w-xl text-balance font-serif text-[2.4rem] font-semibold leading-[1.06] text-[#590f1e] lg:mx-0 lg:max-w-[46%] lg:text-[clamp(2.8rem,4.1vw,4.4rem)]">
-            {galleryData.hero.title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#58443b] lg:mx-0">
-            {galleryData.hero.description}
-          </p>
-        </div>
-      </section>
+      <EditorialHero image="/images/services/emerald-collar.webp" eyebrow={galleryData.hero.sectionSubtitle}
+        title={galleryData.hero.title} description="Explore jewellery styles and repair techniques. AI illustrations are labelled so you can distinguish them from gallery photos." />
 
       {/* MAIN GALLERY BODY */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 space-y-5">
 
-      {/* 2. MEDIA TYPE TOGGLE (IMAGES / VIDEOS) */}
+      {videos.length > 0 && (
       <section className="px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
           <span className="hidden sm:block h-[1px] w-20 bg-[#C18A32]/50" />
@@ -110,97 +102,47 @@ export default function GalleryView({ category = "all" }: { category?: string })
         </div>
       </section>
 
-      {/* 3. CATEGORY FILTER PILLS (WHEN IMAGES SELECTED) */}
+      )}
+
       {activeMediaTab === "images" && (
-        <section className="px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
-                  activeCategory === cat.id
-                    ? "bg-[#650D1B] text-[#ffffff] shadow-md font-semibold"
-                    : "bg-[#ffffff] text-[#241B19] border border-[#C18A32]/35 hover:bg-[#f4f4f5]"
-                }`}
-              >
-                {cat.label}
-              </button>
+        <section className="space-y-7 py-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dfcdb9] pb-5">
+            <h2 className="font-serif text-3xl font-semibold text-[#590f1e]" aria-live="polite">
+              {filteredItems.length} {filteredItems.length === 1 ? "design" : "designs"}
+            </h2>
+            <label className="flex max-w-full flex-wrap items-center gap-3 text-sm font-semibold">
+              Category
+              <select value={activeCategory} className="min-h-12 max-w-full rounded-md border border-[#bb9764] bg-white px-3"
+                onChange={event => {
+                  setLightboxOpen(false);
+                  const id = event.target.value;
+                  router.push(id === "all" ? "/gallery" : "/gallery?cat=" + id, { scroll: false });
+                }}>
+                {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.label}</option>)}
+              </select>
+            </label>
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:gap-x-7">
+            {filteredItems.map((item, idx) => (
+              <article key={item.id} className="flex flex-col items-start">
+                <button className="group w-full text-left" onClick={() => { setLightboxIndex(idx); setLightboxOpen(true); }}>
+                  <span className="relative block aspect-[3/2] overflow-hidden rounded-md bg-[#f9f2e7]">
+                    <Image src={item.illustration ?? item.image} alt="" fill unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+                  </span>
+                  {item.illustration && <span className="mt-3 block text-xs font-medium text-[#825525]">AI design illustration</span>}
+                  <span className="mb-2 mt-2 block font-serif text-xl font-semibold leading-tight text-[#590f1e] sm:text-2xl">{item.title}</span>
+                </button>
+                <a href={"https://wa.me/918595355297?text=" + encodeURIComponent("Hello, I would like to discuss this style: " + item.title)}
+                  className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#590f1e] hover:underline">
+                  <MessageCircle size={16} /> Discuss design
+                </a>
+              </article>
             ))}
           </div>
         </section>
       )}
 
-      {/* 4. IMAGES GRID */}
-      {activeMediaTab === "images" && (
-        <section className="px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
-              {filteredItems.map((item, idx) => (
-                <div
-                  key={item.id}
-                  onClick={() => {
-                    setLightboxIndex(idx);
-                    setLightboxOpen(true);
-                  }}
-                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#C18A32]/35 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer bg-black/10"
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-
-                  {/* Before / After Tag if applicable */}
-                  {item.isBeforeAfter && (
-                    <div className="absolute top-2 left-2 flex gap-1 z-10">
-                      <span className="bg-[#650D1B] text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
-                        Before
-                      </span>
-                      <span className="bg-[#D8A84E] text-[#4A101B] text-[10px] font-bold px-2 py-0.5 rounded shadow">
-                        After
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
-                    <span className="text-[10px] uppercase tracking-wider text-[#D8A84E] font-semibold">
-                      {item.category}
-                    </span>
-                    <h4 className="font-serif text-sm font-bold text-white line-clamp-1">
-                      {item.title}
-                    </h4>
-                    <span className="text-[11px] text-white/80 line-clamp-1 mt-0.5">
-                      {item.description}
-                    </span>
-                    <div className="mt-2 flex flex-col gap-2">
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[#D8A84E] font-semibold">
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Click to view full photo</span>
-                      </span>
-                      <a
-                        href={`https://wa.me/918595355297?text=${encodeURIComponent(
-                          `Hello Shri Swami Jewellers, I want to recreate this style: ${item.title}.`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-[#D8A84E] font-semibold border border-[#D8A84E]/50 px-3 py-1.5 rounded-full hover:bg-[#D8A84E] hover:text-[#ffffff] transition-colors"
-                      >
-                        <MessageCircle className="w-3 h-3 text-[#D8A84E]" />
-                        <span>Recreate This Style</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 5. FEATURED VIDEOS SECTION */}
+      {activeMediaTab === "videos" && videos.length > 0 && (
       <section className="px-4 sm:px-6 lg:px-8 pt-6">
         <div className="max-w-7xl mx-auto space-y-10">
           <SectionHeading
@@ -211,7 +153,7 @@ export default function GalleryView({ category = "all" }: { category?: string })
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {galleryData.featuredVideos.videos.map((vid) => (
+            {videos.map((vid) => (
               <div
                 key={vid.id}
                 onClick={() => handleOpenVideo(vid)}
@@ -257,6 +199,7 @@ export default function GalleryView({ category = "all" }: { category?: string })
           </div>
         </div>
       </section>
+      )}
       </div>
 
       {/* Global Modals */}

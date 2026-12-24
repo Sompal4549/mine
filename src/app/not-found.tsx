@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Home as HomeIcon } from "lucide-react";
-import { LotusLogo, OrnamentalDivider } from "@/components/common/Ornaments";
+import { BrandLogo, OrnamentalDivider } from "@/components/common/Ornaments";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function NotFound() {
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#ffffff]">
       <div className="max-w-md w-full bg-[#fafaf9] rounded-3xl border-2 border-[#C18A32]/40 shadow-xl p-8 text-center space-y-6">
         <div className="flex justify-center">
-          <LotusLogo />
+          <BrandLogo />
         </div>
 
         <div className="space-y-2">

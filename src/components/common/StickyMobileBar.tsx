@@ -12,6 +12,16 @@ interface StickyMobileBarProps {
 export default function StickyMobileBar({ pageContext }: StickyMobileBarProps) {
   const pathname = usePathname();
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [portraitVisible, setPortraitVisible] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== "/about") return;
+    const portrait = document.getElementById("founder-portrait");
+    if (!portrait) return;
+    const observer = new IntersectionObserver(([entry]) => setPortraitVisible(entry.isIntersecting));
+    observer.observe(portrait);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   const whatsappText = encodeURIComponent(
     `Hello Shri Swami Jewellers, I am visiting ${pageContext || pathname} and would like to discuss my jewellery requirement.`
@@ -33,6 +43,7 @@ export default function StickyMobileBar({ pageContext }: StickyMobileBarProps) {
   };
 
   if (pathname === "/" && !showScrollTop) return null;
+  if (pathname === "/about" && (!showScrollTop || portraitVisible)) return null;
 
   return (
     <>

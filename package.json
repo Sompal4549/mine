@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node -e \"if(require('fs').existsSync('.next/BUILD_ID')){try{require('fs').rmSync('.next',{recursive:true,force:true});console.log('Cleared production build cache for dev mode.');}catch(e){}}\" && next dev -p 3030",
+    "prebuild": "prisma generate",
     "build": "next build",
     "start": "next start -p 3030",
     "lint": "next lint",
@@ -11,11 +12,14 @@
     "test:watch": "jest --watch"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "lucide-react": "^1.76.0",
     "next": "15.1.11",
     "nodemailer": "^10.6.1",
+    "prisma": "^6.19.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sharp": "^0.35.5"
