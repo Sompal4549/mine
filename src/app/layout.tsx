@@ -15,13 +15,14 @@ import {
   OG_IMAGE_HEIGHT,
 } from "@/lib/seo";
 import { organizationJsonLd } from "@/lib/structured-data";
+import { getSiteSettings } from "@/lib/cms";
 
 const DEFAULT_TITLE =
   "Shri Swami Jewellers | Legacy of Trust, Art of Craftsmanship Since 1966";
 const DEFAULT_DESCRIPTION =
-  "Shri Swami Jewellers - Over 60 years of heritage jewellery craftsmanship. Custom jewellery design, repair & restoration, doorstep repair in Delhi NCR, Chhapra & Siwan, Bihar.";
+  "Shri Swami Jewellers - Doorstep jewellery repair, custom jewellery design and trusted partner support across Delhi NCR, Chhapra and Siwan, backed by 60 years of family craftsmanship.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: DEFAULT_TITLE,
@@ -30,8 +31,9 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   keywords: [
     "Shri Swami Jewellers",
+    "Doorstep Jewellery Repair Delhi",
+    "Jewellery Repair Bihar",
     "Custom Jewellery Design",
-    "Jewellery Repair Delhi",
     "Jewellery Repair Chhapra",
     "Jewellery Repair Siwan",
     "Urgent Doorstep Jewellery Repair",
@@ -80,11 +82,37 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const title = settings.seo.title || DEFAULT_TITLE;
+  const description = settings.seo.description || DEFAULT_DESCRIPTION;
+  const image = settings.seo.ogImage || DEFAULT_OG_IMAGE;
+  return {
+    ...baseMetadata,
+    title: { default: title, template: `%s | ${SITE_NAME}` },
+    description,
+    openGraph: {
+      ...baseMetadata.openGraph,
+      title,
+      description,
+      images: [{ url: image, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: `${SITE_NAME} social preview` }],
+    },
+    twitter: {
+      ...baseMetadata.twitter,
+      title,
+      description,
+      images: [{ url: image, alt: `${SITE_NAME} social preview` }],
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cmsSettings = await getSiteSettings();
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -101,9 +129,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <AnnouncementBar />
-        <Header />
+        <Header navigation={cmsSettings.header} />
         <main className="flex-1 w-full">{children}</main>
-        <Footer />
+        <Footer footerLinks={cmsSettings.footer} />
         <FloatingWhatsApp />
         <StickyMobileBar />
         <Analytics />

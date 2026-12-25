@@ -1,8 +1,8 @@
 {
   "hero": {
-    "sectionSubtitle": "HAMARI SEVAAYEN",
-    "title": "Sirf Gahne Nahi, Har Zaroorat Ka Hal.",
-    "description": "Chahe naya gahna banana ho, purana theek karana ho, ya koi durlabh design dhundhna ho — hum har zaroorat ka hal aapke paas hi uplabdha karate hain. 60 saal ka pariwarik bharosa, aapke saath.",
+    "sectionSubtitle": "OUR SERVICES",
+    "title": "More Than Jewellery. A Complete Service for Every Need.",
+    "description": "Whether you need a new design, a careful repair or a rare traditional piece, our team is here to help. Backed by more than 60 years of family trust.",
     "necklaceImage": "/images/home/sketch.webp"
   },
   "mainServices": [
@@ -10,66 +10,66 @@
       "id": "custom-jewellery-design",
       "slug": "custom-jewellery-design",
       "title": "Custom Jewellery Design",
-      "description": "Aapka khayal, aapka design. Photo, screenshot, sketch ya sirf ek vichaar — hum usse sach jewellery mein badalenge.",
+      "description": "Your idea, your design. Share a photo, screenshot, sketch or simply an idea, and we will turn it into jewellery.",
       "image": "/images/services/jhumka-design.webp",
       "icon": "diamond",
-      "ctaText": "Custom Design Shuru Karein"
+      "ctaText": "Start a Custom Design"
     },
     {
       "id": "jewellery-repair",
       "slug": "jewellery-repair",
       "title": "Jewellery Repair",
-      "description": "Toota chain, tuta clasp ya koi nazuk gahna — hum dekh bhaal ke saath theek karenge, jaisa pehle tha.",
+      "description": "From a broken chain or clasp to a delicate ornament, we handle repairs with care and attention to detail.",
       "image": "/images/home/workshop.webp",
       "icon": "tools",
-      "ctaText": "Repair Ke Liye Sampark Karein"
+      "ctaText": "Request a Repair"
     },
     {
       "id": "jewellery-customization",
       "slug": "jewellery-customization",
       "title": "Jewellery Customization",
-      "description": "Purane gahne ko naye roop mein dilayein. Resize, redesign ya remodel — aapki pasand ke anusar.",
+      "description": "Give an old piece a fresh look with resizing, redesigning or remodelling based on your preference.",
       "image": "/images/services/ring-sizing.webp",
       "icon": "sliders",
-      "ctaText": "Customization Ke Baare Mein Jaaniye"
+      "ctaText": "Explore Customisation"
     },
     {
       "id": "jewellery-making",
       "slug": "jewellery-making",
       "title": "Jewellery Making",
-      "description": "Haath se banaye gaye paramparik gahne, jo peedhiyon tak chalein. 1966 se wohi karigari.",
+      "description": "Handcrafted traditional jewellery made to last for generations, with the same care since 1966.",
       "image": "/images/services/chain-making.webp",
       "icon": "crown",
-      "ctaText": "Handcrafted Jewellery Mangwayein"
+      "ctaText": "Enquire for Handcrafted Jewellery"
     }
   ],
   "traditionalBanner": {
-    "title": "Market Mein Design Nahi Mila?",
-    "actionText": "Humse Ek Baar Baat Karke Dekhiye!",
+    "title": "Could Not Find the Design You Want?",
+    "actionText": "Share Your Requirement With Us",
     "sketchImage": "/images/home/sketch.webp",
     "checklist": [
-      "Purane gahne ki photograph",
-      "Design ka screenshot",
-      "Prantin ka koi reference design",
-      "Haath se banaya sketch ya aapka apna vichaar"
+      "A photograph of the old jewellery",
+      "A screenshot of the design",
+      "A regional or traditional reference design",
+      "A hand-drawn sketch or your own idea"
     ],
     "href": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20share%20my%20jewellery%20design%20reference."
   },
   "urgentRepairBanner": {
     "badge": "URGENT SERVICE",
-    "title": "Function Kal Hai Aur Jewellery Aaj Toot Gayi?",
-    "description": "Ghar baithe urgent jewellery repair ki madad paayein. Jalbasi response, subject to location and availability.",
+    "title": "Jewellery Broke Before an Important Function?",
+      "description": "Request an urgent jewellery repair assessment at home. Visit timing and eligibility are subject to location, item and technician availability.",
     "features": [
       {
-        "label": "Ghar Baithe Repair",
+        "label": "Eligible Home Assessment",
         "icon": "pin"
       },
       {
-        "label": "Jaldi Response",
+        "label": "Quick Response",
         "icon": "clock"
       },
       {
-        "label": "Same-Day Service*",
+          "label": "Same-Day Assessment*",
         "icon": "calendar"
       }
     ],
@@ -77,8 +77,8 @@
     "href": "tel:+918595355297"
   },
   "advantage": {
-    "sectionSubtitle": "KYUN SHRI SWAMI JEWELLERS CHUNEIN?",
-    "title": "Humara Bharosa, Aapki Deedh Mein",
+    "sectionSubtitle": "WHY CHOOSE SHRI SWAMI JEWELLERS?",
+    "title": "Trusted Craftsmanship, Personal Service",
     "pillars": [
       {
         "title": "60 Years of Trust",
@@ -108,8 +108,8 @@
     ]
   },
   "process": {
-    "sectionSubtitle": "HAMARA TARIQA",
-    "title": "Aapke Vichaar Se Tak Ek Sampurna Rachna Tak",
+    "sectionSubtitle": "OUR PROCESS",
+    "title": "From Your Idea to a Finished Piece",
     "banglesImage": "/images/about/gold-bangles-craft.jpg",
     "steps": [
       {

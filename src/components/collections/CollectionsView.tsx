@@ -52,9 +52,28 @@ function inferFilterGroup(col: CollectionItem): FilterTabId {
   if (col.filterGroup) return col.filterGroup;
   const id = col.id.toLowerCase();
   if (id.includes("bridal") || id.includes("traditional")) return "bridal";
-  if (id.includes("regional") || id.includes("rare")) return "regional";
+  if (
+    id.includes("regional") ||
+    id.includes("rare") ||
+    id.includes("temple") ||
+    id.includes("kundan") ||
+    id.includes("polki")
+  ) return "regional";
   if (id.includes("custom")) return "custom";
   return "daily";
+}
+
+function collectionRoute(col: CollectionItem) {
+  const category = col.href?.match(/[?&]cat=([^&]+)/)?.[1];
+  if (!category) return col.href || `/collections/women/${col.id}`;
+
+  const audience = col.id.includes("mens")
+    ? "men"
+    : col.id.includes("kids")
+      ? "children"
+      : "women";
+
+  return `/collections/${audience}/${category}`;
 }
 
 export default function CollectionsView({ hero, collections }: CollectionsViewProps) {
@@ -164,7 +183,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
             <div className="mt-12 space-y-14 lg:space-y-20">
               {featuredCollections.map((col, idx) => {
                 const isReversed = idx % 2 === 1;
-                const targetHref = col.href || `/gallery?cat=${col.id}`;
+                const targetHref = collectionRoute(col);
                 return (
                   <article
                     key={col.id}
@@ -235,7 +254,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
             <div className="mt-16 border-t border-[#e9dcc8] pt-14">
               <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
                 {gridCollections.map((col) => {
-                  const targetHref = col.href || `/gallery?cat=${col.id}`;
+                  const targetHref = collectionRoute(col);
                   return (
                     <article key={col.id} className="group flex flex-col justify-between">
                       <div>
@@ -300,7 +319,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
       <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
-            Aapki Pasand &middot; Hamari Karigari
+            Your Choice &middot; Our Craftsmanship
           </p>
           <h2 className="mt-4 text-balance text-center font-serif text-4xl font-medium lg:text-5xl">
             Every Collection, Tailored to Your Weight &amp; Budget
@@ -309,15 +328,15 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
             {[
               {
                 title: "24K, 22K, 20K & 18K Options",
-                desc: "Chahe heavy bridal set chahiye ya daily-wear lightweight chain, hum har design aapke pasandida karat aur weight mein banate hain.",
+                desc: "Whether you need a heavy bridal set or a lightweight daily-wear chain, we make each design in your preferred karat and weight.",
               },
               {
                 title: "Photo Se Custom Design",
-                desc: "Kisi bhi collection piece mein badlav karwana ho ya apni family design banwani ho — sirf photo bhejein, baaki hum par chhod dein.",
+                desc: "Want to customise a collection piece or recreate a family design? Share a photo and we will guide you through the next steps.",
               },
               {
                 title: "100% Transparent Billing",
-                desc: "Har piece BIS Hallmarked (HUID) hota hai, aur net gold weight, making charges aur 3% GST pehle hi saaf bataya jata hai.",
+                desc: "Where applicable, BIS hallmarking, net gold weight, making charges and GST details are explained clearly before confirmation.",
               },
             ].map((item) => (
               <div
@@ -369,7 +388,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
             Visit Our Store or Discuss Designs on WhatsApp
           </h2>
           <p className="text-[15px] leading-7 text-[#544038]">
-            Shadi ki kharidari ho, purane gahne ki remodeling ho, ya roz pehne ke liye lightweight silver payal aur gold nose pin — hamari team aapko har piece ke saath sahi salah degi.
+            Whether you are shopping for a wedding, remodelling old jewellery or choosing a lightweight silver anklet or gold nose pin for daily wear, our team will guide you with care.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <Link

@@ -1,23 +1,26 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, ArrowRight, BadgeCheck, Calculator, Diamond, House, MapPin, MessageCircle, PencilRuler } from "lucide-react";
+import { ArrowRight, BadgeCheck, Diamond, House, MapPin, MessageCircle, PencilRuler, Users, Wrench } from "lucide-react";
 import homeData from "@/data/home.json";
 import PremiumCollections from "@/components/home/PremiumCollections";
 import PremiumServices from "@/components/home/PremiumServices";
+import ExploreByNeed from "@/components/home/ExploreByNeed";
+import HomeHeroSlider from "@/components/home/HomeHeroSlider";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Aapki Pasand, Hamari Karigari | Shri Swami Jewellers",
+    title: "Your Choice, Our Craftsmanship | Shri Swami Jewellers",
     description:
-      "Personalised traditional, rare and custom jewellery designs with 60 years of family heritage. Urgent doorstep jewellery repair in Delhi NCR, Chhapra & Siwan. Founded by Shri Swamy Nath Sah in 1966.",
+      "Doorstep jewellery repair, custom jewellery design and trusted partner support across Delhi NCR, Chhapra and Siwan, backed by 60 years of family craftsmanship.",
     path: "/",
     imageAlt: "Shri Swami Jewellers - heritage gold necklace and custom jewellery",
     keywords: [
-      "gold jewellery Delhi",
+      "doorstep jewellery repair Delhi",
+      "jewellery repair Bihar",
       "custom jewellery design",
       "traditional Indian gold jewellery",
       "doorstep jewellery repair",
@@ -25,9 +28,16 @@ export const metadata: Metadata = {
     ],
   }),
   title: {
-    absolute: "Shri Swami Jewellers | Aapki Pasand, Hamari Karigari",
+    absolute: "Shri Swami Jewellers | Your Choice, Our Craftsmanship",
   },
 };
+
+const doorstepServiceSchema = serviceJsonLd({
+  name: "Doorstep Jewellery Repair",
+  description: "Area-based doorstep jewellery repair assessment and eligible minor repairs across Delhi NCR, Chhapra and Siwan.",
+  serviceType: "Doorstep jewellery repair",
+  path: "/doorstep-service",
+});
 
 export default function HomePage() {
   const breadcrumbs = breadcrumbJsonLd([
@@ -40,40 +50,20 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(doorstepServiceSchema) }}
+      />
       <div className="w-full text-[#241B19] bg-[#fafaf9]">
-      <section className="relative isolate overflow-hidden bg-[#300610] text-white md:flex md:min-h-[max(490px,40vw)] md:items-center">
-        <div className="relative aspect-[6/5] md:absolute md:inset-0 md:aspect-auto">
-          <Image src="/images/home/bridal-heritage.webp" alt="Bride in a crimson sari wearing layered gold necklaces and jhumkas" fill priority unoptimized className="object-cover object-[95%_center] md:object-[68%_center]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#300610] via-transparent md:bg-gradient-to-r md:from-[#300610]/70" />
-        </div>
-        <div className="relative mx-auto -mt-10 w-full max-w-[1600px] px-5 pb-10 text-center md:mt-0 md:px-[7%] md:py-14 md:text-left">
-          <p className="flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[.24em] text-[#f2d29c] md:justify-start">
-            <span className="h-px w-9 bg-current" />{homeData.hero.badge}
-          </p>
-          <h1 className="my-5 font-serif text-[clamp(2.65rem,5.6vw,6rem)] font-medium leading-[1.02]">
-            Aapki Pasand,<br /><em className="text-[#f6d89e]">Hamari Karigari.</em>
-          </h1>
-          <p className="mx-auto max-w-sm text-sm leading-6 text-[#fff4e5] md:mx-0 md:max-w-[43%] lg:text-base lg:leading-7">
-            Bridal sets se lekar roz pehne jaane wale gahnon tak, har design aapki pasand se shuru hota hai.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-5 md:justify-start">
-            <Link href={homeData.hero.primaryCta.href} className="inline-flex min-h-12 items-center gap-4 bg-[#f5d69e] px-5 text-sm font-semibold text-[#440918] transition-colors hover:bg-white">
-              {homeData.hero.primaryCta.label}<ArrowRight size={17} />
-            </Link>
-            <a href={homeData.hero.secondaryCta.href} className="inline-flex min-h-11 items-center gap-2 border-b border-[#efcc94] text-sm hover:text-[#efcc94]">
-              <MessageCircle size={17} /> WhatsApp Us
-            </a>
-          </div>
-        </div>
-      </section>
+      <HomeHeroSlider slides={homeData.hero.slides} />
 
       <nav aria-label="Jewellery shopping help" className="border-b border-[#e9dcc8] bg-[#fbf5ea]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
           {[
-            { icon: Activity, label: "Live Metal Rates", href: "/live-metal-rates" },
-            { icon: Calculator, label: "Price Calculators", href: "/calculators" },
-            { icon: BadgeCheck, label: "Hallmark Guide", href: "/jewellery-guide/gold-hallmark-guide" },
-            { icon: MapPin, label: "Visit Our Store", href: "/contact" },
+            { icon: Wrench, label: "Eligible Doorstep Repair", href: "/doorstep-service" },
+            { icon: Diamond, label: "Custom Design", href: "/services/custom-jewellery-design" },
+            { icon: Users, label: "Find a Partner", href: "/partners" },
+            { icon: MapPin, label: "Visit / Contact", href: "/contact" },
           ].map(({ icon: Icon, label, href }) => (
             <Link key={href} href={href} className="flex min-h-11 items-center justify-center gap-2 text-xs font-semibold text-[#620e21] even:border-l border-[#dfcfb7] hover:underline md:border-l md:text-sm md:first:border-0">
               <Icon size={20} strokeWidth={1.5} />{label}
@@ -83,6 +73,7 @@ export default function HomePage() {
       </nav>
 
       <PremiumCollections />
+      <ExploreByNeed />
       <PremiumServices />
 
       <section className="bg-[#f8f1e6] px-6 py-14 lg:py-20">

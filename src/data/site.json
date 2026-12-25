@@ -1,6 +1,6 @@
 {
   "name": "Shri Swami Jewellers",
-  "tagline": "Aapki Pasand, Hamari Karigari.",
+  "tagline": "Your Choice, Our Craftsmanship.",
   "foundingYear": 1966,
   "founder": "Shri Swamy Nath Sah",
   "phone": "+918595355297",
@@ -42,18 +42,18 @@
   "regions": [
     {
       "name": "Delhi NCR",
-      "tag": "Store & Doorstep Service",
-      "description": "Complete showroom, custom design consultations aur urgent doorstep repair across Delhi NCR."
+      "tag": "Store & Eligible Home Service",
+      "description": "Showroom visits, custom design consultations and eligible urgent repair assessments across Delhi NCR."
     },
     {
       "name": "Chhapra",
       "state": "Bihar",
-      "description": "Saran division ke pariwar ko generations ka trust, authentic regional designs ke saath."
+      "description": "Serving families across the Saran division with generations of trust and authentic regional designs."
     },
     {
       "name": "Siwan",
       "state": "Bihar",
-      "description": "Heirloom jewellery, bridal sets, aur traditional restorations ke liye trusted craftsmanship."
+      "description": "Trusted craftsmanship for heirloom jewellery, bridal sets and traditional restorations."
     }
   ],
   "ancestralRoots": "Shitalpur, Ekma, Saran, Bihar"

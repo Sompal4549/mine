@@ -44,6 +44,11 @@
           "label": "Jewellery Making",
           "href": "/services/jewellery-making",
           "description": "Handcrafted pure gold and traditional ornaments"
+        },
+        {
+          "label": "Eligible Doorstep Repair",
+          "href": "/doorstep-service",
+          "description": "Verified doorstep repair process, service limits and booking"
         }
       ]
     },
@@ -81,8 +86,8 @@
   "href": "/calculators",
   "description": "Gold price calculator, jewellery pricing & wedding budget planner"
 },
-{
-  "label": "Trust Centre",
+        {
+          "label": "Trust Centre",
           "href": "/trust-centre",
           "description": "Our heritage, policies and transparency"
         }
@@ -91,6 +96,10 @@
     {
       "label": "Gallery",
       "href": "/gallery"
+    },
+    {
+      "label": "Partners",
+      "href": "/partners"
     },
     {
       "label": "Contact",
@@ -114,6 +123,7 @@
       { "label": "Gold Hallmark Guide", "href": "/jewellery-guide/gold-hallmark-guide" },
       { "label": "Diamond Guide", "href": "/jewellery-guide/diamond-guide" },
       { "label": "Trust Centre", "href": "/trust-centre" },
+      { "label": "Our Partners", "href": "/partners" },
       { "label": "Jewellery Care Guide", "href": "/jewellery-care" },
       { "label": "Frequently Asked Questions", "href": "/faqs" },
       { "label": "Terms & Conditions", "href": "/terms" },
@@ -126,6 +136,7 @@
       { "label": "Jewellery Repair & Restoration", "href": "/services/jewellery-repair" },
       { "label": "Jewellery Customization", "href": "/services/jewellery-customization" },
       { "label": "Traditional Jewellery Making", "href": "/services/jewellery-making" },
+      { "label": "Eligible Doorstep Repair", "href": "/doorstep-service" },
       { "label": "Urgent Doorstep Repair", "href": "/services/jewellery-repair#doorstep" },
       { "label": "Rare Traditional Recreations", "href": "/services/custom-jewellery-design#rare-designs" }
     ],

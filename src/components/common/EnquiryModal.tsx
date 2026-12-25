@@ -128,10 +128,10 @@ export default function EnquiryModal({
                 <span className="w-4 h-[1px] bg-[#C18A32]" />
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#650D1B] mt-1">
-                Aapki Jewellery Ki Kahani
+                Your Jewellery Story
               </h3>
               <p className="text-xs sm:text-sm text-[#65564E] mt-1.5">
-                Apni requirements, sketch, ya toote hue gahne ki photo apne master karigaron ke saath share karein.
+                Share your requirement, sketch or a photo of your jewellery with our master artisans.
               </p>
             </div>
 
@@ -298,7 +298,7 @@ export default function EnquiryModal({
                   rel="noopener noreferrer"
                   className="text-xs text-[#25D366] hover:underline font-semibold"
                 >
-                  Ya WhatsApp Par Seedhe Baat Karein →
+                  Or speak to us directly on WhatsApp →
                 </a>
               </div>
             </form>

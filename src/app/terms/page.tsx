@@ -22,40 +22,40 @@ const POLICY_ITEMS = [
     icon: ShieldCheck,
     title: "General Terms",
     body: [
-      "Yeh terms and conditions Shri Swami Jewellers ki website aur services par laagu hote hain.",
-      "Website use karne ya order dene se pehle yeh sab policies dhyan se padh lein.",
-      "Order place karke aap in terms se agree karte hain.",
+      "These terms and conditions apply to the Shri Swami Jewellers website and services.",
+      "Please read these policies before using the website or placing an order.",
+      "By placing an order, you agree to these terms.",
     ],
   },
   {
     icon: FileText,
     title: "Orders & Customisation",
     body: [
-      "Sab orders confirmation ke baad process kiye jaate hain.",
-      "Custom design orders ke liye advance payment laga ho sakti hai jo non-refundable hai.",
-      "Design approval ke baad koi change possible nahi hota agar karigari shuru ho chuki ho.",
+      "All orders are processed after confirmation.",
+      "Custom design orders may require a non-refundable advance payment.",
+      "Changes may not be possible after design approval if craftsmanship has started.",
     ],
   },
   {
     icon: Award,
     title: "Pricing & Payments",
     body: [
-      "Dikhai gayi prices estimated hain aur final bill gold rate ke hisaab se bana hota hai.",
-      "Payment cash, UPI, card ya bank transfer dwara kiye ja sakte hain.",
-      "Taxes aur making charges alag se lagu honge.",
+      "Displayed prices are estimates; the final bill is based on the applicable gold rate.",
+      "Payments may be made by cash, UPI, card or bank transfer.",
+      "Taxes and making charges will be added separately where applicable.",
     ],
   },
   {
     icon: RefreshCw,
     title: "Repair & Restoration",
     body: [
-      "Repair aur restoration services ka timeframe damage ke hisaab se alag hota hai.",
-      "Old jewellery jo repair ke liye di jaati hai, uski zimmedari customer ki hoti hai delivery tak.",
-      "Repair ke baad gahne ki quality guarantee di jaati hai.",
+      "The timeframe for repair and restoration depends on the condition of the item.",
+      "Jewellery submitted for repair remains the customer's responsibility until delivery.",
+      "The applicable quality assurance for a repair will be explained at the time of service.",
     ],
   },
 ];
 
 export default function TermsPage() {
-  return <PolicyPage title="Terms & Conditions" intro="Order confirmation, design approval, pricing aur repair ki terms yahan padhein." items={POLICY_ITEMS}  />
+  return <PolicyPage title="Terms & Conditions" intro="Read the terms for order confirmation, design approval, pricing and repair services." items={POLICY_ITEMS}  />
 }

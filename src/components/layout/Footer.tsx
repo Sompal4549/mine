@@ -1,27 +1,32 @@
 ﻿import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/common/Ornaments";
-import site from "@/data/site.json";
-import nav from "@/data/navigation.json";
+import fallbackSite from "@/data/site.json";
+import fallbackNav from "@/data/navigation.json";
 
-const { quickLinks, services } = nav.footerLinks;
 const legal = ["/privacy", "/terms", "/refund-policy"];
 const guides = ["/trust-centre", "/jewellery-care", "/faqs", "/jewellery-guide"];
-const isGuide = (href: string) => guides.some(path => href.startsWith(path));
-const groups = [
-  { title: "Explore", links: quickLinks.filter(({ href }) => !legal.includes(href) && !isGuide(href)) },
-  { title: "Services", links: services },
-  {
-    title: "Guides & Tools",
-    links: [
-      { label: "Live Metal Rates", href: "/live-metal-rates" },
-      { label: "Price Calculators", href: "/calculators" },
-      ...quickLinks.filter(({ href }) => isGuide(href)),
-    ],
-  },
-];
 
-export default function Footer() {
+type FooterProps = {
+  footerLinks?: typeof fallbackNav.footerLinks;
+  site?: typeof fallbackSite;
+};
+
+export default function Footer({ footerLinks = fallbackNav.footerLinks, site = fallbackSite }: FooterProps) {
+  const { quickLinks, services } = footerLinks;
+  const isGuide = (href: string) => guides.some(path => href.startsWith(path));
+  const groups = [
+    { title: "Explore", links: quickLinks.filter(({ href }) => !legal.includes(href) && !isGuide(href)) },
+    { title: "Services", links: services },
+    {
+      title: "Guides & Tools",
+      links: [
+        { label: "Live Metal Rates", href: "/live-metal-rates" },
+        { label: "Price Calculators", href: "/calculators" },
+        ...quickLinks.filter(({ href }) => isGuide(href)),
+      ],
+    },
+  ];
   return (
     <footer className="border-t border-[#c49a59] bg-[#320911] text-[#f9eade]">
       <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-14">

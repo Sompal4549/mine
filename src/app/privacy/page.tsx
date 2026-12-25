@@ -22,23 +22,23 @@ const POLICY_ITEMS = [
     icon: Eye,
     title: "Information We Collect",
     body: [
-      "Jab aap website par form bharte hain ya humse contact karte hain, toh hum naam, email, phone aur message collect karte hain.",
-      "Contact form mein agar aap photo attach karte hain, toh woh bhi enquiry ke saath save hoti hai.",
+      "When you submit a form or contact us, we collect your name, email, phone number and message.",
+      "If you attach a photo through the contact form, it is saved with your enquiry.",
     ],
   },
   {
     icon: Lock,
     title: "How We Use Your Information",
     body: [
-      "Aapki information sirf order process karne, query ka jawab dene aur service dene ke liye use hoti hai.",
-      "Kisi third party ko apni marzi se share nahi kiya jata.",
+      "Your information is used only to process an order, answer your query or provide a requested service.",
+      "We do not share it with third parties without a valid business or legal reason.",
     ],
   },
   {
     icon: ShieldCheck,
     title: "Data Security",
     body: [
-      "Message aur photo mein sirf enquiry ke liye zaroori details bhejein.",
+      "Please share only the details and photos needed for your enquiry.",
       "OTP, password ya card details share na karein.",
     ],
   },
@@ -46,12 +46,12 @@ const POLICY_ITEMS = [
     icon: Mail,
     title: "Your Rights",
     body: [
-      "Aap apni personal information dekhne ya update karne ka right rakhte hain.",
-      "Koi data remove karna ya uski permission lena chahte hain toh humse contact karein.",
+      "You may ask to review or update your personal information.",
+      "Contact us if you want to request data removal or withdraw permission where applicable.",
     ],
   },
 ];
 
 export default function PrivacyPage() {
-  return <PolicyPage title="Privacy Policy" intro="Jaaniye ki enquiry bhejne par kaunsi information save hoti hai aur correction ke liye kaise contact karein." items={POLICY_ITEMS} revision="2026-12-24" />
+  return <PolicyPage title="Privacy Policy" intro="Learn what information is saved when you send an enquiry and how to request a correction." items={POLICY_ITEMS} revision="2026-12-24" />
 }

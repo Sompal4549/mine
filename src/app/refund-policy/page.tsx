@@ -22,40 +22,40 @@ const POLICY_ITEMS = [
     icon: RotateCcw,
     title: "Refund Policy",
     body: [
-      "Standard ready-made jewellery par 7 din ke andar refund ka option ho sakta hai.",
-      "Refund delivery note ya original order confirmation ke saath process hota hai.",
-      "Gold rate ka difference refund ke liye common reason hai.",
+      "Refunds for standard ready-made jewellery may be available within 7 days, subject to item condition and approval.",
+      "A refund is processed against the delivery note or original order confirmation.",
+      "A change in the gold rate is not, by itself, a refund reason.",
     ],
   },
   {
     icon: Wallet,
     title: "Custom Orders",
     body: [
-      "Customised aur personalised orders non-refundable ho sakte hain kyunki unki design unique hoti hai.",
-      "Advance payment lete hi design process shuru ho jata hai.",
-      "Advance ka refund sirf manufacturing se pehle cancel karenge tabhi possible.",
+      "Customised and personalised orders may be non-refundable because they are made to a specific design.",
+      "The design process may begin after the advance payment is received.",
+      "An advance refund may be possible only if cancellation is accepted before manufacturing begins.",
     ],
   },
   {
     icon: ArrowLeft,
     title: "Exchange",
     body: [
-      "Exchange ready-made items par possible hai agar size ya design change ho.",
-      "Exchange ke liye original condition aur serial number zaroori hai.",
-      "Exchange cost refund ke differences par lagu ho sakti hai.",
+      "Exchange may be available for ready-made items when a size or design change is requested.",
+      "The item must be in its original condition and the serial number must be available.",
+      "Any exchange price difference or service cost will be explained before approval.",
     ],
   },
   {
     icon: CheckCircle,
     title: "Repair Services",
     body: [
-      "Repair ke liye di gayi jewellery ka refund nahi hota.",
-      "Repair aur restore ki quality guarantee di jaati hai.",
-      "Koi bhi repair failure ho toh repair cost refund honi chahiye.",
+      "Jewellery submitted for repair is not eligible for a product refund.",
+      "The applicable quality assurance for repair and restoration will be explained before work begins.",
+      "If a repair concern occurs, please contact us for an inspection and resolution.",
     ],
   },
 ];
 
 export default function RefundPolicyPage() {
-  return <PolicyPage title="Refund & Exchange Policy" intro="Ready-made jewellery, custom orders, exchange aur repairs ki conditions compare karein." items={POLICY_ITEMS} compare />
+  return <PolicyPage title="Refund & Exchange Policy" intro="Review the conditions for ready-made jewellery, custom orders, exchanges and repairs." items={POLICY_ITEMS} compare />
 }

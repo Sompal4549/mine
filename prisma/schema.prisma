@@ -42,3 +42,43 @@ model EnquirySubmission {
   @@index([createdAt])
   @@index([phone])
 }
+
+model CmsPage {
+  id              String            @id @default(cuid())
+  slug            String            @unique
+  title           String
+  status          String            @default("draft")
+  seoTitle        String?
+  seoDescription  String?
+  seoKeywords     String[]          @default([])
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean           @default(false)
+  content         Json
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  publishedAt     DateTime?
+  revisions       CmsPageRevision[]
+
+  @@index([status])
+  @@index([updatedAt])
+}
+
+model CmsPageRevision {
+  id        String   @id @default(cuid())
+  pageId    String
+  page      CmsPage  @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  action    String
+  snapshot  Json
+  createdAt DateTime @default(now())
+
+  @@index([pageId, createdAt])
+}
+
+model CmsSiteSettings {
+  id        String   @id @default("global")
+  header    Json
+  footer    Json
+  seo       Json
+  updatedAt DateTime @updatedAt
+}

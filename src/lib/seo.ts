@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://shriswamijewellers.com";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://shriswamijewellers.com"
+).replace(/\/$/, "");
 export const SITE_NAME = "Shri Swami Jewellers";
 
 export const DEFAULT_OG_IMAGE = "/images/og/og-default.jpg";

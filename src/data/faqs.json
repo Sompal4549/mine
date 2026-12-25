@@ -1,8 +1,8 @@
 {
   "hero": {
     "sectionSubtitle": "AAPKE SAWAAL",
-    "title": "Aapke Sawalon Ke Jawab",
-    "description": "Custom jewellery design, repair services, purity hallmarking, aur urgent doorstep assistance ke baare mein saaf, imaandaar jawab.",
+    "title": "Answers to Your Questions",
+    "description": "Clear answers about custom jewellery design, repair services, hallmarking and eligible home repair assessments.",
     "necklaceImage": "/images/services/jhumka-design.webp"
   },
   "categories": [
@@ -16,38 +16,38 @@
   "faqs": [
     {
       "category": "General",
-      "question": "Shri Swami Jewellers ki virasat aur legacy kya hai?",
-      "answer": "Shri Swami Jewellers ki sthapna 1966 mein hui thi Shri Swamy Nath Sah dwara, Shitalpur, Ekma (Saran, Bihar) mein. Chheh saal aur teen peedhiyon se, hamara pariwar imandari, haath-se bane regional jewellery, aur precise restoration kar raha hai. Aaj hum Delhi NCR, Chhapra, aur Siwan ke grahako ki seva karte hain."
+      "question": "What is the heritage of Shri Swami Jewellers?",
+      "answer": "Shri Swami Jewellers was founded in 1966 by Shri Swamy Nath Sah in Shitalpur, Ekma (Saran, Bihar). For three generations, our family has focused on honest service, handcrafted regional jewellery and careful restoration. Today we serve customers across Delhi NCR, Chhapra and Siwan."
     },
     {
       "category": "Custom Design",
-      "question": "Kya main photo ya sketch se jewellery piece banawa sakta hoon?",
-      "answer": "Haan! Aap koi bhi image, sketch, video, ya heirloom piece share kar sakte hain. Hum ek detailed technical layout banate hain precise dimensions aur estimated gold weight ke saath, aapke saath review karte hain, phir hand-forge karte hain perfection ke saath."
+      "question": "Can I have a jewellery piece made from a photo or sketch?",
+      "answer": "Yes. You can share an image, sketch, video or heirloom piece. We create a detailed design plan with dimensions and estimated gold weight, review it with you and then craft the approved piece."
     },
     {
       "category": "Custom Design",
-      "question": "Kya main apna apna gold ya gemstones custom making ke liye provide kar sakta hoon?",
-      "answer": "Haan. Hum aapka purana gold aapke samne melt kar sakte hain ya uski full certified purity value naye ornament ki taraf credit kar sakte hain. Aap apne gemstones, diamonds, ya pearls bhi provide kar sakte hain."
+      "question": "Can I provide my own gold or gemstones for custom making?",
+      "answer": "This may be possible after inspection and purity verification. We can discuss whether your old gold, gemstones, diamonds or pearls can be used or credited toward the new piece."
     },
     {
       "category": "Jewellery Repair",
-      "question": "Kaun se prakar ke jewellery repair handle karte hain?",
-      "answer": "Hum gold, platinum, aur silver jewellery repair karte hain: broken chain soldering, clasp replacement, ring resizing, loose stone tightening, gemstone replacement, kada reshaping, aur tarnished antique heirlooms ki complete restoration."
+      "question": "What types of jewellery repairs do you handle?",
+      "answer": "We assess gold, platinum and silver jewellery repairs, including chain soldering, clasp replacement, ring resizing, loose-stone tightening, gemstone replacement, kada reshaping and restoration of selected antique pieces."
     },
     {
       "category": "Doorstep Service",
       "question": "Urgent Doorstep Jewellery Repair service kaise kaam karta hai?",
-      "answer": "Agar aapka gahna kisi wedding, party, ya important function se pehle toot jaye, toh aap hamara doorstep repair service request kar sakte hain. Hamara certified craftsman aapke ghar Delhi NCR, Chhapra, ya Siwan mein mobile toolkit lekar aayega aur chains, clasps, rings, aur earrings ko aapke samne theek karega."
+      "answer": "If jewellery breaks before a wedding, party or important function, you can request an eligible home repair assessment. Visit availability depends on location, item type and technician availability."
     },
     {
       "category": "Purity & Hallmarking",
-      "question": "Kya aapke gold jewellery pieces BIS Hallmarked hain?",
-      "answer": "Haan, absolutely 100%. Shri Swami Jewellers dwara banaya sabhi gold jewellery officially BIS Hallmarked hota hai 6-digit HUID code ke saath, government purity seal (22K 916 ya 18K 750) ke saath stamped, aur authentic tax invoice ke saath."
+      "question": "Are your gold jewellery pieces BIS hallmarked?",
+      "answer": "Hallmarking details are shared for eligible hallmarked pieces. Please check the HUID, purity mark and tax invoice before completing a purchase."
     },
     {
       "category": "Purity & Hallmarking",
-      "question": "Gold weight aur gemstone deduction kaise calculate kiya jaata hai?",
-      "answer": "Hum 100% transparent weighing maintain karte hain: net gold weight alag se weighed kiya jaata hai gemstones aur pearls se. Aap sirf exact net gold weight ke liye paise dete hain prevailing market gold rate par, zero hidden weight deductions ke saath."
+      "question": "How are gold weight and gemstone deductions calculated?",
+      "answer": "We explain gross weight, stone weight, net gold weight, making charges and applicable taxes separately before confirmation, so you can understand the final price clearly."
     }
   ]
 }

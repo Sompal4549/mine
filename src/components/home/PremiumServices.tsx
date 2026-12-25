@@ -5,9 +5,9 @@ import home from "@/data/home.json";
 
 const services = [
   {
-    title: "Aapka Design, Hamari Karigari",
+    title: "Your Design, Our Craftsmanship",
     label: "Custom Jewellery",
-    description: "Purane gahne ki photo, haath se bana sketch ya pasandida design ka screenshot bhejein. Hum aapke saath milkar design aur uski bareekiyan tay karenge.",
+    description: "Share a photo of old jewellery, a hand-drawn sketch or a design screenshot. We will discuss the design and its details with you.",
     image: "sketch",
     href: home.customDesignSection.href,
     action: "Share on WhatsApp",
@@ -17,7 +17,7 @@ const services = [
   {
     title: home.servicesSection.urgentRepairBanner.title,
     label: "Doorstep Repair",
-    description: "Chain ka clasp toot gaya ya ring ki fitting badalwani hai? Apni location aur repair ki details batayein. Same-day service location aur availability par depend karti hai.",
+    description: "Has a chain clasp broken or does a ring need resizing? Share your location and repair details. Same-day assessment depends on location and availability.",
     image: "workshop",
     href: home.servicesSection.urgentRepairBanner.href,
     action: "Call for Repair",

@@ -26,17 +26,59 @@ const videos = (galleryData.featuredVideos.videos as GalleryVideo[]).filter(
 const categoryAliases = new Map([
   ["bridal-jewellery", "bridal"],
   ["traditional-jewellery", "traditional"],
+  ["rare-regional-designs", "traditional"],
   ["gold-necklaces", "necklaces"],
   ["jhumkas-earrings", "earrings"],
   ["bangles-ornaments", "bangles"],
+  ["lightweight-silver-daily", "lightweight"],
+  ["pendant-lockets", "pendants"],
+  ["mangalsutra-collection", "mangalsutra"],
+  ["bridal-accessories-collection", "bridal-accessories"],
+  ["kundan-polki", "kundan"],
+  ["temple-jewellery", "temple"],
+  ["diamond-gemstone", "diamond"],
+  ["mens-jewellery", "mens"],
+  ["kids-jewellery", "kids"],
 ]);
 const categories = [...galleryData.categories, { id: "traditional", label: "Traditional" }];
 
-export default function GalleryView({ category = "all" }: { category?: string }) {
+const CATEGORY_HERO_IMAGES: Record<string, string> = {
+  bridal: "/images/home/bridal.webp",
+  necklaces: "/images/home/polki.webp",
+  chokers: "/images/home/polki.webp",
+  earrings: "/images/services/jhumka-design.webp",
+  bangles: "/images/home/bangles.webp",
+  rings: "/images/home/ring.webp",
+  pendants: "/images/gallery/design-5.webp",
+  mangalsutra: "/images/services/chain-making.webp",
+  "bridal-accessories": "/images/gallery/gal-gold-nosepin.jpg",
+  nosepins: "/images/gallery/gal-gold-nosepin.jpg",
+  chains: "/images/gallery/gal-gold-chain.jpg",
+  kundan: "/images/home/polki.webp",
+  temple: "/images/home/temple.webp",
+  diamond: "/images/home/ring.webp",
+  gemstone: "/images/services/emerald-collar.webp",
+  silver: "/images/gallery/gal-silver-payal.jpg",
+  mens: "/images/home/bangles.webp",
+  kids: "/images/home/bangles.webp",
+};
+
+const AUDIENCE_HERO_IMAGES: Record<string, string> = {
+  women: "/images/home/bridal.webp",
+  men: "/images/home/bangles.webp",
+  girls: "/images/services/jhumka-design.webp",
+  children: "/images/home/bangles.webp",
+};
+
+export default function GalleryView({ category = "all", audience = "" }: { category?: string; audience?: string }) {
   const initial = categoryAliases.get(category) ?? category;
+  const activeAudience = ["women", "men", "girls", "children"].includes(audience) ? audience : "";
   const [activeMediaTab, setActiveMediaTab] = useState<"images" | "videos">("images");
   const router = useRouter();
   const activeCategory = categories.some(c => c.id === initial) ? initial : "all";
+  const activeCategoryLabel = categories.find(c => c.id === activeCategory)?.label ?? "Jewellery";
+  const audienceLabel = activeAudience ? activeAudience.charAt(0).toUpperCase() + activeAudience.slice(1) : "";
+  const heroImage = CATEGORY_HERO_IMAGES[activeCategory] ?? AUDIENCE_HERO_IMAGES[activeAudience] ?? "/images/services/emerald-collar.webp";
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
@@ -44,10 +86,31 @@ export default function GalleryView({ category = "all" }: { category?: string })
 
   // Filter items based on active category
   const filteredItems = galleryData.items.filter((item) => {
+    const tags = item.tags ?? [];
+    const isAudienceMatch = !activeAudience || (
+      activeAudience === "men"
+        ? tags.includes("mens")
+        : activeAudience === "girls"
+          ? tags.includes("girls")
+          : activeAudience === "children"
+            ? tags.includes("children") || tags.includes("kids")
+            : tags.includes("women") || !tags.some(tag => ["mens", "girls", "children", "kids"].includes(tag))
+    );
+
+    if (!isAudienceMatch) return false;
     if (activeCategory === "all") return true;
     if (activeCategory === "traditional") return ["bridal", "bangles", "earrings", "necklaces"].includes(item.category);
-    return item.tags?.includes(activeCategory) || item.category === activeCategory;
+    return tags.includes(activeCategory) || item.category === activeCategory;
   });
+
+  const changeCategory = (id: string) => {
+    setLightboxOpen(false);
+    if (activeAudience) {
+      router.push(`/collections/${activeAudience}/${id}`, { scroll: false });
+      return;
+    }
+    router.push(id === "all" ? "/gallery" : "/gallery?cat=" + id, { scroll: false });
+  };
 
   const lightboxImages = filteredItems.map((item) => ({
     src: item.illustration ?? item.image,
@@ -63,8 +126,9 @@ export default function GalleryView({ category = "all" }: { category?: string })
 
   return (
     <div className="w-full text-[#544038] bg-white">
-      <EditorialHero image="/images/services/emerald-collar.webp" eyebrow={galleryData.hero.sectionSubtitle}
-        title={galleryData.hero.title} description="Explore jewellery styles and repair techniques. AI illustrations are labelled so you can distinguish them from gallery photos." />
+      <EditorialHero image={heroImage} eyebrow={activeAudience ? `${audienceLabel.toUpperCase()} COLLECTION` : galleryData.hero.sectionSubtitle}
+        title={activeAudience ? `${activeCategoryLabel} for ${audienceLabel}` : galleryData.hero.title}
+        description={activeAudience ? `Explore our ${activeCategoryLabel.toLowerCase()} designs for ${audienceLabel.toLowerCase()}, with custom sizing and traditional craftsmanship from Shri Swami Jewellers.` : "Explore jewellery styles and repair techniques. AI illustrations are labelled so you can distinguish them from gallery photos."} />
 
       {/* MAIN GALLERY BODY */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 space-y-5">
@@ -107,17 +171,18 @@ export default function GalleryView({ category = "all" }: { category?: string })
       {activeMediaTab === "images" && (
         <section className="space-y-7 py-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dfcdb9] pb-5">
+            <div>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-[.18em] text-[#986530]">
+              {activeAudience ? `${activeAudience} collection` : "Our jewellery catalogue"}
+            </p>
             <h2 className="font-serif text-3xl font-semibold text-[#590f1e]" aria-live="polite">
               {filteredItems.length} {filteredItems.length === 1 ? "design" : "designs"}
             </h2>
+            </div>
             <label className="flex max-w-full flex-wrap items-center gap-3 text-sm font-semibold">
               Category
               <select value={activeCategory} className="min-h-12 max-w-full rounded-md border border-[#bb9764] bg-white px-3"
-                onChange={event => {
-                  setLightboxOpen(false);
-                  const id = event.target.value;
-                  router.push(id === "all" ? "/gallery" : "/gallery?cat=" + id, { scroll: false });
-                }}>
+                onChange={event => changeCategory(event.target.value)}>
                 {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.label}</option>)}
               </select>
             </label>

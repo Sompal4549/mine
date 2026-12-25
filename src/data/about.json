@@ -1,80 +1,80 @@
 {
   "hero": {
-    "sectionSubtitle": "HAMARA ITIHAAS",
-    "title": "Ek Dadaji Ka Hunar, Teen Peedhiyon Ka Bharosa.",
-    "description": "1966 mein, Shri Swamy Nath Sah ne Shitalpur, Ekma (Saran, Bihar) mein ek chhota sa workshop shuru kiya. Unka maanna tha ki har gahna sirf zewraat nahi, balki kisi ki yaadon aur rishtey ka hissa hota hai. Aaj, teen peedhiyon ke baad bhi, hum usi imandari, usi personal dhyan aur usi karigari ke saath kaam karte hain.",
+    "sectionSubtitle": "OUR HISTORY",
+    "title": "One Grandfather's Craft, Three Generations of Trust.",
+    "description": "In 1966, Shri Swamy Nath Sah started a small workshop in Shitalpur, Ekma (Saran, Bihar). He believed that jewellery is more than an ornament—it becomes part of a family's memories and relationships. Three generations later, we continue with the same honesty, personal attention and craftsmanship.",
     "necklaceImage": "/images/banners/about_hero.webp",
     "villageSketch": "/images/home/village-sketch.jpg"
   },
   "founder": {
-    "sectionSubtitle": "Hamare Sthapak",
+    "sectionSubtitle": "OUR FOUNDER",
     "name": "Shri Swamy Nath Sah",
-    "tagline": "Parampra Ka Pujaari",
+    "tagline": "A Guardian of Tradition",
     "image": "/images/about/grandfather.jpg",
     "bioParagraphs": [
-      "1966 mein hamare dadaji, Shri Swamy Nath Sah, ne Shitalpur, Ekma (Saran, Bihar) mein ek chhota sa workshop khola. Unka sapna tha ki har parivaar ko aise gahne milein jo khoobsurat bhi hon aur saalon tak saath nibhayein.",
-      "Dadaji har grahak ki baat dhyan se sunte the. Unki imaandari aur karigari se jo bharosa bana, wahi aaj Shri Swami Jewellers ki neev hai. Teen peedhiyon se hum isi parampara ko aage badha rahe hain."
+      "In 1966, our grandfather Shri Swamy Nath Sah opened a small workshop in Shitalpur, Ekma (Saran, Bihar). His dream was to create jewellery that was beautiful, dependable and made to stay with every family for years.",
+      "He listened carefully to every customer. The trust built through his honesty and craftsmanship remains the foundation of Shri Swami Jewellers. Three generations later, we continue that legacy."
     ],
-    "quote": "Unke liye gahna sirf gehna nahi tha, balki logon ki parampara, bhavna aur zindagi ke khaas palon ka hissa tha."
+    "quote": "To him, jewellery was never just an ornament—it was part of a family's traditions, emotions and most important moments."
   },
   "journey": {
-    "sectionSubtitle": "Hamara Safar",
-    "title": "Chhote Workshop Se Teen Peedhiyon Tak",
+    "sectionSubtitle": "OUR JOURNEY",
+    "title": "From a Small Workshop to Three Generations",
     "timeline": [
       {
         "period": "1966",
-        "badge": "Shuruat",
-        "description": "Shri Swamy Nath Sah dwara Shitalpur, Ekma (Saran, Bihar) mein shuru.",
+        "badge": "The Beginning",
+        "description": "Founded by Shri Swamy Nath Sah in Shitalpur, Ekma (Saran, Bihar).",
         "icon": "store"
       },
       {
         "period": "Teen Peedhiyan",
-        "badge": "Karigari Ki Parampara",
-        "description": "Har peedhi ne pichhli peedhi se karigari ka hunar aur grahakon ka bharosa sambhalna seekha.",
+        "badge": "A Craft Passed Down",
+        "description": "Each generation learned the craft and the responsibility of earning customer trust from the one before it.",
         "icon": "users"
       },
       {
         "period": "Aaj",
-        "badge": "Aadhunik Vistar",
-        "description": "Aaj hum Delhi NCR, Chhapra aur Siwan mein unhi mulyon ke saath kaam karte hain.",
+        "badge": "Serving More Families",
+        "description": "Today, we serve families in Delhi NCR, Chhapra and Siwan with the same values.",
         "icon": "gem"
       }
     ]
   },
   "whatMakesUsDifferent": {
-    "sectionSubtitle": "Hum Alag Kyun Hain?",
+    "sectionSubtitle": "WHY FAMILIES CHOOSE US",
     "items": [
       {
-        "title": "60 Saalon Ki Virasat",
-        "description": "Pariwarik virasat ka bharosa aur karigari.",
+        "title": "60 Years of Heritage",
+        "description": "The trust and craftsmanship of a family legacy.",
         "icon": "award"
       },
       {
-        "title": "Paramparik Maharat",
-        "description": "Alag-alag ilaakon ke paramparik aur durlabh designs.",
+        "title": "Traditional Expertise",
+        "description": "Traditional and rare designs from different regions.",
         "icon": "gem"
       },
       {
         "title": "Custom Designs",
-        "description": "Aapke vichaar, reference ya parivarik parampara ke anusar gahna.",
+        "description": "Jewellery shaped around your idea, reference or family tradition.",
         "icon": "scissors"
       },
       {
         "title": "Expert Repair",
-        "description": "Tooti chain se lekar naazuk gahnon tak, har repair mein poori saavdhani.",
+        "description": "Careful repair for everything from broken chains to delicate ornaments.",
         "icon": "wrench"
       },
       {
-        "title": "Home Repair Service",
-        "description": "Urgent jewellery repair ke liye hum aapke ghar bhi aate hain.",
+        "title": "Eligible Home Repair",
+        "description": "Eligible urgent repair assessments may be available at your home.",
         "icon": "home"
       }
     ]
   },
   "vision": {
-    "sectionSubtitle": "HAMARA DRISHTIKON",
-    "title": "Parampara Ko Sambhalna, Kal Ke Liye Banana",
+    "sectionSubtitle": "OUR VISION",
+    "title": "Preserving Tradition, Creating for Tomorrow",
     "image": "/images/about/kada-engraving.webp",
-    "statement": "Apne pariwar ki virasat ko zinda rakhna, aadhunik seva ke saath kalakari ko milana, aur Dilli, Chhapra tatha Siwan mein custom, traditional aur trusted jewellery solutions ka pehla vikalp banna."
+    "statement": "To keep family heritage alive, combine craftsmanship with modern service, and become the first choice for custom, traditional and trusted jewellery solutions in Delhi, Chhapra and Siwan."
   }
 }

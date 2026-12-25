@@ -57,7 +57,7 @@ export default function GuideArticleView({
   };
 
   return (
-    <div className="w-full bg-[#FAF4E8] text-[#241B19] space-y-8 pb-12">
+    <div className="w-full bg-[#FAF4E8] text-[#241B19] pb-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
 
@@ -93,7 +93,7 @@ export default function GuideArticleView({
       </section>
 
       {/* Content */}
-      <section className="px-4 sm:px-8">
+      <section className="mt-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Article body */}
           <article className="lg:col-span-8 min-w-0 space-y-6">

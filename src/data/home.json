@@ -1,19 +1,85 @@
 {
   "hero": {
     "badge": "60 Years of Family Heritage",
-    "title": "Aapki Pasand, Hamari Karigari.",
-    "description": "Har kisi ki jewellery ki pasand alag hoti hai. Hum aapki pasand samajhte hain aur use khoobsurat jewellery mein badalne mein aapki madad karte hain. 60 saalon se hum aapke rishton ka hissa hain.",
-    "highlightPhrase": "Aapki Pasand, Hamari Karigari.",
+    "title": "Your Choice, Our Craftsmanship.",
+    "description": "Every family has a different jewellery preference. We understand your needs and help turn your idea into beautiful jewellery. Trusted by families since 1966.",
+    "highlightPhrase": "Your Choice, Our Craftsmanship.",
     "primaryCta": {
-      "label": "Explore Our Collection",
-      "href": "/gallery"
+      "label": "Book Eligible Doorstep Assessment",
+      "href": "/doorstep-service"
     },
     "secondaryCta": {
       "label": "Discuss Your Design on WhatsApp",
       "href": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20discuss%20my%20jewellery%20design."
     },
     "image": "/images/banners/home_hero.webp",
-    "imageAlt": "Authentic Indian gold jewellery with personal craftsmanship"
+    "imageAlt": "Authentic Indian gold jewellery with personal craftsmanship",
+    "slides": [
+      {
+        "id": "heritage",
+        "badge": "60 Years of Family Heritage",
+        "title": "Your Choice,",
+        "highlight": "Our Craftsmanship.",
+        "description": "Three generations of honest guidance, traditional craftsmanship and personal attention for every family.",
+        "image": "/images/home/bridal-heritage.webp",
+        "imageAlt": "Heritage bridal jewellery with layered gold necklaces",
+        "primaryCta": { "label": "Discover Our Story", "href": "/about" },
+        "secondaryCta": { "label": "Meet the Family", "href": "/contact" },
+        "meta": "Founded in 1966"
+      },
+      {
+        "id": "collections",
+        "badge": "Curated Jewellery Collections",
+        "title": "Jewellery for",
+        "highlight": "Every Occasion.",
+        "description": "Explore bridal sets, traditional heirlooms, daily-wear essentials, regional designs and personalised pieces for women, men, girls and children.",
+        "image": "/images/home/polki.webp",
+        "imageAlt": "Polki-inspired Indian jewellery collection",
+        "fit": "contain",
+        "primaryCta": { "label": "Explore Collections", "href": "/collections" },
+        "secondaryCta": { "label": "Browse Gallery", "href": "/gallery" },
+        "meta": "Women · Men · Girls · Children"
+      },
+      {
+        "id": "services",
+        "badge": "Design, Repair & Restoration",
+        "title": "More Than Jewellery.",
+        "highlight": "Complete Service.",
+        "description": "Create a new design, restore an old family piece, resize a ring or request a careful jewellery repair from our experienced team.",
+        "image": "/images/home/workshop.webp",
+        "imageAlt": "Jewellery artisan working in a traditional workshop",
+        "fit": "contain",
+        "primaryCta": { "label": "View Our Services", "href": "/services" },
+        "secondaryCta": { "label": "Start a Custom Design", "href": "/services/custom-jewellery-design" },
+        "meta": "Custom Design · Repair · Restoration"
+      },
+      {
+        "id": "partners",
+        "badge": "Trusted Partner Network",
+        "title": "Reliable Hands",
+        "highlight": "Behind Every Creation.",
+        "description": "From hallmarking centres and certified labs to skilled artisans and regional associates, every relationship supports transparent quality.",
+        "image": "/images/home/workshop.webp",
+        "imageAlt": "Master artisan crafting jewellery in a trusted workshop",
+        "fit": "contain",
+        "primaryCta": { "label": "Meet Our Partners", "href": "/partners" },
+        "secondaryCta": { "label": "Become a Partner", "href": "/partners#partner-directory" },
+        "meta": "Verified Network · Delhi NCR & Bihar"
+      },
+      {
+        "id": "doorstep",
+        "badge": "Eligible Home Repair Assessment",
+        "title": "Support That Comes",
+        "highlight": "Closer to You.",
+        "description": "For selected minor repairs, request an area-based home assessment with clear inspection, documented handling and prior approval.",
+        "image": "/images/home/workshop.webp",
+        "imageAlt": "Jewellery artisan carrying out careful repair work",
+        "fit": "contain",
+        "primaryCta": { "label": "Request an Assessment", "href": "/doorstep-service" },
+        "secondaryCta": { "label": "Check Service Areas", "href": "/contact" },
+        "meta": "Delhi NCR · Chhapra · Siwan"
+      }
+    ]
   },
   "quickTicker": [
     {
@@ -48,9 +114,9 @@
     }
   ],
   "heritage": {
-    "sectionSubtitle": "HAMARA ITIHAAS",
-    "title": "Ek Dadaji Ka Hunar, Teen Peedhiyon Ka Bharosa.",
-    "description": "1966 mein, Shri Swamy Nath Sah ne Shitalpur, Ekma (Saran, Bihar) mein ek chhota sa workshop shuru kiya. Unka maanna tha ki har gahna sirf zewraat nahi, balki kisi ki yaadon aur rishtey ka hissa hota hai. Aaj, teen peedhiyon ke baad bhi, hum usi imandari, usi personal dhyan aur usi karigari ke saath kaam karte hain. Aapke har gahne ki zaroorat ko hum apne pariwar ki tarah samajhte hain.",
+    "sectionSubtitle": "OUR HERITAGE",
+    "title": "One Grandfather's Craft, Three Generations of Trust.",
+    "description": "In 1966, Shri Swamy Nath Sah started a small workshop in Shitalpur, Ekma (Saran, Bihar). He believed jewellery becomes part of a family's memories and relationships. Three generations later, we continue with the same honesty, personal attention and craftsmanship.",
     "badge": "Established 1966",
     "grandfatherImage": "/images/about/grandfather.jpg",
     "grandfatherAlt": "Shri Swamy Nath Sah in his original jewellery workshop in 1966",
@@ -59,123 +125,123 @@
     "rootsLabel": "Our Ancestral Roots"
   },
   "needBasedSection": {
-    "sectionSubtitle": "AAPKE LIYE",
-    "title": "Aapko Kis Tarah Ki Jewellery Chahiye?",
-    "description": "Har grahak ki zaroorat alag hoti hai. Chahe woh shaadi ke liye gahna ho, purana gahna naye roop mein lana ho, ya koi durlabh design khojna ho — hum aapke saath hain.",
+    "sectionSubtitle": "MADE FOR YOU",
+    "title": "What Kind of Jewellery Do You Need?",
+    "description": "Every customer has a different need. Whether you are planning for a wedding, redesigning an old piece or looking for a rare design, we are here to help.",
     "cards": [
       {
         "id": "bridal-wedding",
-        "heading": "Apni Shaadi Ke Liye Sabse Khaas Gahne",
-        "description": "Dulhan ke liye parinati haar se lekar matha patti tak — har ritual ke liye sahi design, jo aapki shaadi ko yaadgaar banaye. Parivarik pasand aur rasmon ka dhyan rakhte hue banaya gaya har gehna.",
-        "cta": "Dekhiye Bridal Collection",
+        "heading": "Special Jewellery for Your Wedding",
+        "description": "From bridal necklaces to maang tikkas, find designs for every ritual and celebration. Each piece can reflect your family's style and traditions.",
+        "cta": "View Bridal Collection",
         "href": "/gallery"
       },
       {
         "id": "traditional-rare",
-        "heading": "Paramparik aur Durlabh Designs",
-        "description": "Bhojpuri, Maithil, Awadhi aur prantin ki woh naakshi jo aaj bhi haathon se banaye jaate hain. Aapke parivar ki parampara ko jeevant rakhte hue.",
-        "cta": "Jaaniye Rare Designs Ke Baare Mein",
+        "heading": "Traditional and Rare Designs",
+        "description": "Explore Bhojpuri, Maithil, Awadhi and other regional motifs that are still crafted by hand to keep family heritage alive.",
+        "cta": "Explore Rare Designs",
         "href": "/services/custom-jewellery-design"
       },
       {
         "id": "custom-personalised",
-        "heading": "Aapka Khayal, Aapka Design",
-        "description": "Photo, screenshot, sketch ya sirf ek khayal — hum aapke sapne ko sach jewellery mein badalte hain. Aapka vichaar hamari prathmikta hai.",
-        "cta": "Custom Design Par Baat Karein",
+        "heading": "Your Idea, Your Design",
+        "description": "Share a photo, screenshot, sketch or simply an idea. We will turn it into jewellery made around your preference.",
+        "cta": "Discuss a Custom Design",
         "href": "/services/custom-jewellery-design"
       },
       {
         "id": "old-redesign-restoration",
-        "heading": "Purane Gahne, Nayi Kahani",
-        "description": "Purane haar, bangle ya kada ko naye roop mein jeevant karein. Soone hue gahne ko phir se chamkayein, jiski pehchan woh purana pyaar hai.",
-        "cta": "Restoration Ke Liye Sampark Karein",
+        "heading": "Old Jewellery, a New Story",
+        "description": "Give an old necklace, bangle or kada a new life through careful redesign, restoration or polishing.",
+        "cta": "Request Restoration",
         "href": "/services/jewellery-repair"
       }
     ]
   },
   "servicesSection": {
-    "sectionSubtitle": "HAMARI SEVAAYEN",
-    "title": "Sirf Gahne Nahi, Har Zaroorat Ka Hal.",
-    "description": "Chahe naya gahna banana ho, purana theek karana ho, ya koi durlabh design dhundhna ho — hum har zaroorat ka hal aapke paas hi uplabdha karate hain.",
+    "sectionSubtitle": "OUR SERVICES",
+    "title": "More Than Jewellery. A Complete Service for Every Need.",
+    "description": "Whether you need a new design, a careful repair or a rare traditional piece, our team is here to help.",
     "items": [
       {
         "id": "custom-jewellery-design",
         "title": "Custom Jewellery Design",
-        "description": "Aapka khayal, aapka design. Photo, sketch ya idea share karein, hum usse sachai mein badlenge.",
+        "description": "Share your idea through a photo, sketch or reference and we will turn it into jewellery.",
         "image": "/images/services/service-custom-design.jpg",
         "icon": "diamond",
         "href": "/services/custom-jewellery-design",
-        "ctaText": "Custom Design Shuru Karein"
+        "ctaText": "Start a Custom Design"
       },
       {
         "id": "jewellery-repair",
         "title": "Jewellery Repair",
-        "description": "Toota chain, tuta clasp ya koi gahna jo repair ka intezar kar raha hai — hum dekh bhaal ke saath theek karenge.",
+        "description": "From a broken chain or clasp to a delicate ornament, we handle repairs with care.",
         "image": "/images/services/service-repair.jpg",
         "icon": "tools",
         "href": "/services/jewellery-repair",
-        "ctaText": "Repair Ke Liye Sampark Karein"
+        "ctaText": "Request a Repair"
       },
       {
         "id": "jewellery-customization",
         "title": "Jewellery Customization",
-        "description": "Purane gahne ko naye roop mein dilayein. Resize, redesign ya remodel — aapki pasand ke anusar.",
+        "description": "Give an old piece a fresh look with resizing, redesigning or remodelling based on your preference.",
         "image": "/images/services/service-customization.jpg",
         "icon": "sliders",
         "href": "/services/jewellery-customization",
-        "ctaText": "Customization Ke Baare Mein Jaaniye"
+        "ctaText": "Explore Customisation"
       },
       {
         "id": "jewellery-making",
         "title": "Jewellery Making",
-        "description": "Paramparik haath se banaye gaye gahne, jo peedhiyon tak chalein. 1966 se wohi karigari.",
+        "description": "Handcrafted traditional jewellery made to last for generations, with the same care since 1966.",
         "image": "/images/services/service-making.jpg",
         "icon": "crown",
         "href": "/services/jewellery-making",
-        "ctaText": "Handcrafted Jewellery Mangwayein"
+        "ctaText": "Enquire for Handcrafted Jewellery"
       },
       {
         "id": "old-jewellery-restoration",
         "title": "Old Jewellery Restoration",
-        "description": "Purane parivarik gahne ko uski asli chamak wapas dilayein. Dabe ya toote hue gahne ki marammat aur renewal.",
+        "description": "Restore the original shine and character of an old family piece through careful repair and renewal.",
         "image": "/images/about/gold-bangles-craft.jpg",
         "icon": "hammer",
         "href": "/services/jewellery-repair",
-        "ctaText": "Restoration Ke Liye Call Karein"
+        "ctaText": "Request Restoration"
       },
       {
         "id": "urgent-doorstep-repair",
-        "title": "Urgent Doorstep Jewellery Repair",
-        "description": "Gahna aakhri pal mein toot gaya? Hum aapke ghar aakar theek karte hain, subject to location and availability.",
+        "title": "Urgent Eligible Doorstep Repair",
+        "description": "Request an urgent repair assessment at home. Visit timing and eligibility are subject to location, item and technician availability.",
         "image": "/images/home/urgent-repair.jpg",
         "icon": "home",
         "href": "/services/jewellery-repair",
-        "ctaText": "Urgent Repair Call Karein"
+        "ctaText": "Request Urgent Assessment"
       }
     ],
     "traditionalBanner": {
-      "title": "Market Mein Design Nahi Mila?",
-      "actionText": "Humse Ek Baar Baat Karke Dekhiye!",
+      "title": "Could Not Find the Design You Want?",
+      "actionText": "Share Your Requirement With Us",
       "sketchImage": "/images/home/traditional-sketch.jpg",
       "checklist": [
-        "Purane gahne ki photograph",
-        "Design ka screenshot",
-        "Prantin ka koi reference design",
-        "Haath se banaya sketch ya aapka apna vichaar"
+        "A photograph of the old jewellery",
+        "A screenshot of the design",
+        "A regional or traditional reference design",
+        "A hand-drawn sketch or your own idea"
       ],
       "href": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20share%20my%20jewellery%20design%20reference."
     },
     "urgentRepairBanner": {
       "badge": "URGENT SERVICE",
-      "title": "Function Kal Hai Aur Jewellery Aaj Toot Gayi?",
-      "description": "Ghar baithe urgent jewellery repair ki madad paayein. Jalbasi response, subject to location and availability.",
+      "title": "Jewellery Broke Before an Important Function?",
+      "description": "Request an urgent jewellery repair assessment at home. Visit timing and eligibility are subject to location, item and technician availability.",
       "features": [
         {
-          "label": "Ghar Baithe Repair",
+          "label": "Eligible Home Assessment",
           "icon": "pin"
         },
         {
-          "label": "Jaldi Response",
+          "label": "Quick Response",
           "icon": "clock"
         },
         {
@@ -188,86 +254,86 @@
     }
   },
   "collectionsSection": {
-    "sectionSubtitle": "HAMARE SANGRAH",
-    "title": "Har Occasion Ke Liye Sahi Gahna",
-    "description": "Paramparik gold jewellery se lekar bridal sets, durlabh regional designs aur jhumkas tak — har collection aapki pasand aur zaroorat ko dhyan mein rakhte hue taiyaar kiya gaya hai.",
+    "sectionSubtitle": "OUR COLLECTIONS",
+    "title": "The Right Jewellery for Every Occasion",
+    "description": "From traditional gold jewellery and bridal sets to rare regional designs and everyday essentials, each collection is curated around your style and needs.",
     "collections": [
       {
         "id": "traditional-jewellery",
         "name": "Traditional Jewellery",
-        "subtitle": "Parivarik Parampara Ka Hisa",
-        "description": "Woh gahne jo aapke parivar ki yaadon ka hissa ban jate hain. Rasm-riwaj aur rasmo ke anusar banaye gaye paramparik designs.",
+        "subtitle": "A Part of Family Tradition",
+        "description": "Traditional designs made for family celebrations, rituals and memories that stay with you for years.",
         "image": "/images/gallery/gal-bangles-pair.jpg",
         "tag": "Traditional Roots",
-        "cta": "Dekhiye Collection",
+        "cta": "View Collection",
         "href": "/gallery?cat=traditional-jewellery"
       },
       {
         "id": "bridal-jewellery",
         "name": "Bridal Jewellery",
-        "subtitle": "Dulhan Ke Liye Sabse Khaas Din",
-        "description": "Shaadi ke har ritual ke liye sahi haar, jhumka aur matha patti. Dulhan ki sundarta ko aur badhate hue bridal designs.",
+        "subtitle": "For Her Most Special Day",
+        "description": "Necklaces, jhumkas and bridal accessories for every wedding ritual, designed to make her most important day memorable.",
         "image": "/images/services/custom-gal-3.jpg",
         "tag": "Bridal Masterpiece",
-        "cta": "Bridal Collection Dekhein",
+        "cta": "View Bridal Collection",
         "href": "/gallery?cat=bridal-jewellery"
       },
       {
         "id": "rare-regional-designs",
         "name": "Rare & Regional Designs",
-        "subtitle": "Durlabh Prantin Ke Motifs",
-        "description": "Bhojpuri, Maithil, Awadhi aur anya prantin ki woh durlabh naakshi jo aaj bhi haathon se sanjhaayi jaati hai.",
+        "subtitle": "Rare Regional Motifs",
+        "description": "Rare Bhojpuri, Maithil, Awadhi and other regional motifs, carefully crafted to keep your roots and heritage alive.",
         "image": "/images/services/cust-gal-3.jpg",
         "tag": "Ancestral Roots",
-        "cta": "Jaaniye Rare Designs Ke Baare Mein",
+        "cta": "Explore Rare Designs",
         "href": "/services/custom-jewellery-design"
       },
       {
         "id": "custom-jewellery-creations",
         "name": "Custom Jewellery Creations",
-        "subtitle": "Aapka Khayal, Aapka Design",
-        "description": "Aapka photo, sketch ya idea — hum usse sach jewellery mein badalte hain. Aapki pasand hamari prathmikta hai.",
+        "subtitle": "Your Idea, Your Design",
+        "description": "Share a photo, sketch or idea and we will turn it into a jewellery design made around your preference.",
         "image": "/images/services/custom-necklace-velvet.jpg",
         "tag": "Personalised",
-        "cta": "Custom Design Shuru Karein",
+        "cta": "Start Custom Design",
         "href": "/services/custom-jewellery-design"
       },
       {
         "id": "gold-necklaces",
         "name": "Gold Necklaces",
-        "subtitle": "Har Outfit Ke Liye Sahi Haar",
-        "description": "Rojana pehne jaane wale halke haar se lekar shaadi ke bhare haar tak — har occasion ke liye gold necklace designs.",
+        "subtitle": "A Necklace for Every Outfit",
+        "description": "From lightweight daily necklaces to statement bridal pieces, find gold necklace designs for every occasion.",
         "image": "/images/gallery/gal-necklace-ruby.jpg",
         "tag": "Gold Essentials",
-        "cta": "Gold Necklaces Dekhein",
+        "cta": "View Gold Necklaces",
         "href": "/gallery?cat=gold-necklaces"
       },
       {
         "id": "jhumkas-earrings",
         "name": "Jhumkas & Earrings",
-        "subtitle": "Kaanon Ki Shobha Badhate Designs",
-        "description": "Paramparik jhumkas se lekar aadhunik earrings tak — har style ke liye sahi design, jo aapki sundarta ko nikhare.",
+        "subtitle": "Designed to Frame Your Face",
+        "description": "From traditional jhumkas to modern earrings, discover designs for every style and occasion.",
         "image": "/images/gallery/gal-jhumkas.jpg",
         "tag": "Ear Ornaments",
-        "cta": "Jhumkas Dekhein",
+        "cta": "View Jhumkas",
         "href": "/gallery?cat=jhumkas-earrings"
       },
       {
         "id": "bangles-ornaments",
         "name": "Bangles & Traditional Ornaments",
-        "subtitle": "Haathon Ki Shaan, Peedhiyon Tak",
-        "description": "Haath-forged kadas, bangles aur paramparik aabhushan jo peedhiyon tak chalate hain. Mazboot aur sundar.",
+        "subtitle": "Made to Be Passed Down",
+        "description": "Hand-forged kadas, bangles and traditional ornaments made to be strong, beautiful and treasured by the family.",
         "image": "/images/gallery/gal-bangles-pair.jpg",
         "tag": "Heirloom Bangles",
-        "cta": "Bangles Dekhein",
+        "cta": "View Bangles",
         "href": "/gallery?cat=bangles-ornaments"
       }
     ]
   },
   "customDesignSection": {
-    "sectionSubtitle": "APNA DESIGN BHEJEIN",
-    "title": "Market Mein Design Nahi Mila? Humse Ek Baar Baat Karke Dekhiye!",
-    "description": "Kya aapko market mein apna pasandida design nahi mil raha? Koi pareshani nahi. Aap yeh sab share kar sakte hain: purane gahne ki photograph, kisi design ka screenshot, prantin ka koi reference design, haath se banaya sketch, ya apna apna vichaar. Hum aapke saath baat karenge aur usse recreate ya customise karne mein madad karenge.",
+    "sectionSubtitle": "SHARE YOUR DESIGN",
+    "title": "Could Not Find the Design You Want? Share It With Us.",
+    "description": "Share a photograph of old jewellery, a design screenshot, a regional reference, a hand-drawn sketch or your own idea. We will discuss whether it can be recreated or customised.",
     "shareableItems": [
       "Old jewellery photograph",
       "Screenshot of a design",
@@ -275,11 +341,11 @@
       "Hand-drawn sketch",
       "Your own creative idea"
     ],
-    "cta": "WhatsApp Par Apna Design Bhejein",
+    "cta": "Share Your Design on WhatsApp",
     "href": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20share%20my%20jewellery%20design%20reference."
   },
   "whyChoose": {
-    "title": "Kyun Shri Swami Jewellers Chunein?",
+    "title": "Why Choose Shri Swami Jewellers?",
     "pillars": [
       {
         "title": "60 Years",
@@ -319,8 +385,8 @@
     ]
   },
   "presence": {
-    "sectionSubtitle": "HAMARI MOHRI",
-    "title": "Hum Yahan Aapki Seva Mein Hain",
+    "sectionSubtitle": "WHERE TO FIND US",
+    "title": "Serving Families Across Delhi NCR and Bihar",
     "womanImage": "/images/home/presence-woman.jpg",
     "monumentSketch": "/images/home/delhi-sketch.jpg",
     "regions": [
@@ -340,8 +406,8 @@
     "ancestralNote": "Shitalpur, Ekma, Saran – Our Ancestral Roots"
   },
   "bottomCta": {
-    "title": "Aaiye, Apni Jewellery Ki Kahani Humare Saath Shuru Karein.",
-    "subtitle": "Apni jewellery ki requirement, custom design ya repair ki baat — hum sunne ke liye taiyaar hain. Aapki pasand hamari prathmikta hai.",
+    "title": "Start Your Jewellery Story With Us.",
+    "subtitle": "Tell us about your jewellery requirement, custom design or repair need. We are ready to help.",
     "primaryCta": {
       "label": "WhatsApp Us",
       "href": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20discuss%20my%20jewellery%20requirement."

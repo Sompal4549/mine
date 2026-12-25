@@ -29,10 +29,9 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white text-[#544038]">
-      <section className="relative bg-[#fcf1df] lg:flex lg:min-h-[34vw] lg:items-center">
+      <section className="relative bg-[#fcf1df] lg:flex lg:h-[min(calc(100svh-7rem),760px)] lg:min-h-[500px] lg:max-h-[calc(100svh-7rem)] lg:items-center">
         <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
           <Image src={hero.necklaceImage} priority unoptimized fill alt="Gold necklace on burgundy velvet beside a sketch of Shitalpur" className="object-cover object-right" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf1df] via-transparent lg:bg-gradient-to-r lg:from-[#fcf1df] lg:via-[#fcf1df]/80 lg:to-transparent lg:w-[53%]" />
         </div>
         <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 text-center lg:px-[6%] lg:py-16 lg:text-left">
           <p className={eyebrow}>{hero.sectionSubtitle} &middot; 1966</p>

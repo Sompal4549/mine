@@ -12,17 +12,19 @@ interface EditorialHeroProps {
 export default function EditorialHero({ image, eyebrow, title, description, children }: EditorialHeroProps) {
   return (
     <section className="bg-[#fcf1df]">
-      <div className="mx-auto grid max-w-[1500px] items-center md:grid-cols-2">
-        <Image
-          src={image}
-          alt=""
-          width={760}
-          height={504}
-          priority
-          unoptimized
-          className="mx-auto h-auto w-full max-w-[750px] md:order-last"
-        />
-        <div className="px-5 py-9 text-center md:px-8 md:py-12 md:text-left lg:px-14 xl:px-20">
+      <div className="mx-auto grid max-w-[1500px] items-stretch md:h-[min(calc(100svh-7rem),760px)] md:min-h-[500px] md:max-h-[calc(100svh-7rem)] md:grid-cols-2">
+        <div className="relative aspect-[16/10] w-full overflow-hidden md:order-last md:h-full md:aspect-auto md:min-h-0">
+          <Image
+            src={image}
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="(max-width: 767px) 100vw, 50vw"
+            className="object-cover object-center"
+          />
+        </div>
+        <div className="flex min-h-[350px] flex-col items-center justify-center px-5 py-9 text-center md:h-full md:min-h-0 md:items-start md:px-8 md:py-12 md:text-left lg:px-14 xl:px-20">
           <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#805321]">{eyebrow} · 1966</p>
           <h1 className="mt-4 text-balance font-serif text-[2.5rem] font-semibold leading-[1.06] text-[#590f1e] lg:text-[clamp(3rem,4vw,4rem)]">
             {title}

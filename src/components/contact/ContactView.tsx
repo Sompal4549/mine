@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { validatePhone } from "@/lib/validation";
 import site from "@/data/site.json";
 import EditorialHero from "@/components/common/EditorialHero";
@@ -304,7 +305,7 @@ export default function ContactView() {
                   </a>
                 </div>
 
-                <p className="text-sm leading-6">We use these details and any attached photo to respond to your enquiry. <a href="/privacy" className="underline">Privacy policy</a></p>
+                <p className="text-sm leading-6">We use these details and any attached photo to respond to your enquiry. <Link href="/privacy" className="underline">Privacy policy</Link></p>
                 <button
                   type="submit"
                   disabled={isSubmitting || readingPhoto}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "partner-nari-jewellers",
+    "name": "Nari Jewellers (Sandeep Soni)",
+    "category": "Regional Showroom",
+    "city": "Hasanpura Bazar, Siwan, Bihar",
+    "description": "Trusted associate showroom in Hasanpura Bazar, Siwan, led by Sandeep Soni — offering authentic regional gold jewellery, bridal ornaments, and custom design coordination.",
+    "phone": "",
+    "website": "",
+    "logo": "/images/partners/partner-1.jpg",
+    "featured": true,
+    "active": true,
+    "createdAt": "2026-12-25T05:10:00.000Z"
+  },
+  {
+    "id": "partner-basu-jewellers",
+    "name": "Basu Jewellers (Mukesh Verma)",
+    "category": "Regional Showroom",
+    "city": "Nagli Dairy, New Delhi",
+    "description": "Authorized Delhi NCR associate showroom in Nagli Dairy, New Delhi, led by Mukesh Verma — serving families with hallmarked gold, silver ornaments, and doorstep repair support.",
+    "phone": "",
+    "website": "",
+    "logo": "/images/partners/partner-2.jpg",
+    "featured": true,
+    "active": true,
+    "createdAt": "2026-12-25T05:10:00.000Z"
+  },
+  {
+    "id": "partner-poonam-jewellers",
+    "name": "Poonam Jewellers",
+    "category": "Regional Showroom",
+    "city": "Tekniwas Bazar, Chhapra, Bihar",
+    "description": "Established regional partner in Tekniwas Bazar, Chhapra (Saran, Bihar), specializing in traditional Bhojpuri gold designs, wedding sets, and trusted purity.",
+    "phone": "",
+    "website": "",
+    "logo": "/images/partners/partner-3.jpg",
+    "featured": true,
+    "active": true,
+    "createdAt": "2026-12-25T05:10:00.000Z"
+  },
+  {
+    "id": "partner-janki-jewellers",
+    "name": "Janki Jewellers",
+    "category": "Regional Showroom",
+    "city": "Mairwa Bazar, Mairwa, Bihar",
+    "description": "Trusted associate jewellery house in Mairwa Bazar, Mairwa (Siwan, Bihar), offering handcrafted bridal jewellery, daily-wear gold, and traditional silver payals.",
+    "phone": "",
+    "website": "",
+    "logo": "/images/partners/partner-4.jpg",
+    "featured": true,
+    "active": true,
+    "createdAt": "2026-12-25T05:10:00.000Z"
+  },
+  {
+    "id": "partner-bis-assay",
+    "name": "Saran Hallmark & Assaying Centre",
+    "category": "Hallmarking & Testing",
+    "city": "Chhapra & Delhi NCR",
+    "description": "Government-recognized BIS Hallmarking & XRF purity testing associate ensuring every 22K, 20K, and 18K ornament carries a verified 6-digit HUID code.",
+    "phone": "",
+    "website": "",
+    "logo": "/images/partners/partner-6.jpg",
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-12-25T05:00:00.000Z"
+  },
+  {
+    "id": "partner-karigar-guild",
+    "name": "Shitalpur Paramparik Karigar Guild",
+    "category": "Karigar Workshop",
+    "city": "Ekma, Saran, Bihar",
+    "description": "Third-generation master goldsmiths specializing in hand-forged Bhojpuri, Maithil, and Awadhi motifs including Hansuli, Dholna, and Thappa Kadas.",
+    "phone": "",
+    "website": "",
+    "logo": "/images/partners/partner-5.jpg",
+    "featured": false,
+    "active": true,
+    "createdAt": "2026-12-25T05:00:00.000Z"
+  }
+]

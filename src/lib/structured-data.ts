@@ -78,3 +78,27 @@ export function breadcrumbJsonLd(
     })),
   };
 }
+
+export function serviceJsonLd(data: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  areaServed?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: data.name,
+    description: data.description,
+    serviceType: data.serviceType,
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    areaServed: (data.areaServed ?? ["Delhi NCR", "Chhapra", "Siwan"]).map((name) => ({
+      "@type": "AdministrativeArea",
+      name,
+    })),
+    url: `${SITE_URL}${data.path}`,
+  };
+}

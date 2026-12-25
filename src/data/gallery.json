@@ -23,12 +23,24 @@
       "label": "Gold & Silver Chains"
     },
     {
+      "id": "pendants",
+      "label": "Pendants & Lockets"
+    },
+    {
+      "id": "mangalsutra",
+      "label": "Mangalsutra"
+    },
+    {
       "id": "nosepins",
-      "label": "Gold Nose Pins"
+      "label": "Nose Pins & Nath"
     },
     {
       "id": "necklaces",
       "label": "Necklaces"
+    },
+    {
+      "id": "chokers",
+      "label": "Chokers"
     },
     {
       "id": "earrings",
@@ -47,6 +59,34 @@
       "label": "Bridal Sets"
     },
     {
+      "id": "bridal-accessories",
+      "label": "Maang Tikka & Bridal Accessories"
+    },
+    {
+      "id": "kundan",
+      "label": "Kundan & Polki"
+    },
+    {
+      "id": "temple",
+      "label": "Temple Jewellery"
+    },
+    {
+      "id": "diamond",
+      "label": "Diamond Jewellery"
+    },
+    {
+      "id": "gemstone",
+      "label": "Gemstone Jewellery"
+    },
+    {
+      "id": "mens",
+      "label": "Men's Jewellery"
+    },
+    {
+      "id": "kids",
+      "label": "Kids' Jewellery"
+    },
+    {
       "id": "custom",
       "label": "Custom Designs"
     },
@@ -63,7 +103,9 @@
       "tags": [
         "silver",
         "lightweight",
-        "custom"
+        "girls",
+        "children",
+        "women"
       ],
       "image": "/images/gallery/gal-silver-payal.jpg",
       "description": "Lightweight 92.5 hallmark pure silver daily wear payal with fine filigree link pattern and subtle sweet-sounding ghungroo bells."
@@ -75,7 +117,9 @@
       "tags": [
         "nosepins",
         "lightweight",
-        "custom"
+        "bridal-accessories",
+        "diamond",
+        "girls"
       ],
       "image": "/images/gallery/gal-gold-nosepin.jpg",
       "description": "Featherlight (under 1g) handcrafted 22K gold nose pin set with brilliant-cut floral diamond solitaire. Comfortable everyday screw-back fitting."
@@ -87,7 +131,8 @@
       "tags": [
         "chains",
         "lightweight",
-        "custom"
+        "mangalsutra",
+        "mens"
       ],
       "image": "/images/gallery/gal-gold-chain.jpg",
       "description": "Lightweight 22K gold daily wear chain (6g–10g) in sturdy box-link design with durable lobster clasp for everyday comfort."
@@ -99,7 +144,8 @@
       "tags": [
         "silver",
         "chains",
-        "lightweight"
+        "lightweight",
+        "mens"
       ],
       "image": "/images/gallery/gal-silver-chain-payal.jpg",
       "description": "Contemporary lightweight sterling silver daily wear chain and modern payal set with anti-tarnish rhodium shine."
@@ -111,7 +157,11 @@
       "tags": [
         "necklaces",
         "bridal",
-        "custom"
+        "chokers",
+        "kundan",
+        "polki",
+        "gemstone",
+        "women"
       ],
       "image": "/images/gallery/gal-necklace-ruby.jpg",
       "description": "Exquisite 22K hallmarked antique choker set with natural rubies and cascading south sea pearls.",
@@ -123,7 +173,11 @@
       "category": "earrings",
       "tags": [
         "earrings",
-        "custom"
+        "temple",
+        "bridal-accessories",
+        "girls",
+        "children",
+        "women"
       ],
       "image": "/images/gallery/gal-jhumkas.jpg",
       "description": "Intricate flower-stud jhumkas with delicate seed pearl latkans and antique gold finish.",
@@ -134,7 +188,12 @@
       "title": "Pair of Antique Embossed Gold Kadas",
       "category": "bangles",
       "tags": [
-        "bangles"
+        "bangles",
+        "temple",
+        "mens",
+        "kids",
+        "children",
+        "women"
       ],
       "image": "/images/gallery/gal-bangles-pair.jpg",
       "description": "Hand-forged 22K solid gold bangles featuring traditional temple leaf and floral motifs.",
@@ -146,7 +205,12 @@
       "category": "rings",
       "tags": [
         "rings",
-        "custom"
+        "custom",
+        "diamond",
+        "gemstone",
+        "mens",
+        "girls",
+        "children"
       ],
       "image": "/images/gallery/gal-ring-ruby.jpg",
       "description": "Vibrant pigeon-blood ruby center enveloped by brilliant-cut diamond petals in 18K yellow gold.",
@@ -157,7 +221,13 @@
       "title": "Temple Heritage Gold Pendant Necklace",
       "category": "necklaces",
       "tags": [
-        "necklaces"
+        "necklaces",
+        "pendants",
+        "temple",
+        "mens",
+        "girls",
+        "children",
+        "women"
       ],
       "image": "/images/gallery/gal-pendant-necklace.jpg",
       "description": "Authentic temple jewelry pendant depicting sacred motifs with natural ruby and pearl accents.",
@@ -169,7 +239,8 @@
       "category": "bangles",
       "tags": [
         "bangles",
-        "custom"
+        "custom",
+        "diamond"
       ],
       "image": "/images/gallery/gal-diamond-flower-bangle.jpg",
       "description": "Contemporary diamond cluster flowers set along a carved antique gold band with secure screw lock.",
@@ -182,7 +253,10 @@
       "tags": [
         "bridal",
         "necklaces",
-        "earrings"
+        "earrings",
+        "bridal-accessories",
+        "kundan",
+        "polki"
       ],
       "image": "/images/gallery/gal-bridal-set.jpg",
       "description": "Complete wedding bridal ensemble including grand choker, matching earrings and traditional maang tikka.",
@@ -194,11 +268,122 @@
       "category": "necklaces",
       "tags": [
         "necklaces",
-        "custom"
+        "custom",
+        "gemstone"
       ],
       "image": "/images/gallery/gal-emerald-necklace.jpg",
       "description": "Heirloom style necklace crafted with deep green Colombian emerald center and fine filigree chain.",
       "illustration": "/images/gallery/design-8.webp"
+    },
+    {
+      "id": "gal-13",
+      "title": "Temple Gold Pendant & Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "temple",
+        "necklaces",
+        "custom",
+        "mens",
+        "girls",
+        "children",
+        "women"
+      ],
+      "image": "/images/gallery/gal-pendant-necklace.jpg",
+      "description": "A versatile temple-inspired pendant that can be made as a locket, long haar pendant or everyday chain accent.",
+      "illustration": "/images/gallery/design-5.webp"
+    },
+    {
+      "id": "gal-14",
+      "title": "Classic Gold Mangalsutra Chain",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "chains",
+        "lightweight",
+        "daily",
+        "women"
+      ],
+      "image": "/images/gallery/gal-gold-chain.jpg",
+      "description": "A refined daily-wear mangalsutra style with a lightweight gold chain and scope for a personalised pendant.",
+      "illustration": "/images/gallery/design-1.webp"
+    },
+    {
+      "id": "gal-15",
+      "title": "Kundan Polki Bridal Choker",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "chokers",
+        "bridal",
+        "kundan",
+        "polki"
+      ],
+      "image": "/images/gallery/gal-necklace-ruby.jpg",
+      "description": "A statement bridal choker reference with traditional stone setting, rich gold work and heirloom character.",
+      "illustration": "/images/gallery/design-1.webp"
+    },
+    {
+      "id": "gal-16",
+      "title": "Bridal Maang Tikka & Nath Set",
+      "category": "bridal-accessories",
+      "tags": [
+        "bridal-accessories",
+        "bridal",
+        "nosepins",
+        "custom"
+      ],
+      "image": "/images/gallery/gal-gold-nosepin.jpg",
+      "description": "Coordinate your bridal look with a matching maang tikka, nath and nose pin set made to suit your ceremony style.",
+      "illustration": "/images/gallery/design-2.webp"
+    },
+    {
+      "id": "gal-17",
+      "title": "Diamond & Gemstone Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "diamond",
+        "gemstone",
+        "custom",
+        "mens",
+        "girls",
+        "children",
+        "women"
+      ],
+      "image": "/images/gallery/gal-ring-ruby.jpg",
+      "description": "A colourful gemstone ring reference with diamond accents, available in a personalised stone, metal and size combination.",
+      "illustration": "/images/gallery/design-4.webp"
+    },
+    {
+      "id": "gal-18",
+      "title": "Men's Hand-Engraved Gold Kada",
+      "category": "bangles",
+      "tags": [
+        "bangles",
+        "mens",
+        "custom",
+        "temple"
+      ],
+      "image": "/images/gallery/gal-bangle-carved.jpg",
+      "description": "A solid gold kada with hand-carved detailing, designed for a classic men’s jewellery wardrobe or family gifting.",
+      "illustration": "/images/gallery/design-10.webp"
+    },
+    {
+      "id": "gal-19",
+      "title": "Lightweight Kids' Gold Bracelet",
+      "category": "bangles",
+      "tags": [
+        "bangles",
+        "kids",
+        "lightweight",
+        "custom",
+        "girls",
+        "children"
+      ],
+      "image": "/images/gallery/gal-bangles-pair.jpg",
+      "description": "A lightweight bracelet reference for children’s gifting, with comfort-focused sizing and custom motif options.",
+      "illustration": "/images/gallery/design-3.webp"
     },
     {
       "id": "gal-9",

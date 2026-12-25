@@ -5,11 +5,90 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/common/Ornaments";
-import navData from "@/data/navigation.json";
-import siteData from "@/data/site.json";
+import fallbackNavData from "@/data/navigation.json";
+import fallbackSiteData from "@/data/site.json";
 import EnquiryModal from "@/components/common/EnquiryModal";
 
-export default function Header() {
+const COLLECTION_AUDIENCES = [
+  {
+    id: "women",
+    label: "Women",
+    description: "Bridal, festive & daily wear",
+    categories: [
+      ["All Women's Jewellery", "all"],
+      ["Bridal Sets", "bridal"],
+      ["Necklace Sets", "necklaces"],
+      ["Chokers", "chokers"],
+      ["Jhumkas & Earrings", "earrings"],
+      ["Bangles & Kadas", "bangles"],
+      ["Rings", "rings"],
+      ["Pendants & Lockets", "pendants"],
+      ["Mangalsutra", "mangalsutra"],
+      ["Maang Tikka & Nath", "bridal-accessories"],
+      ["Nose Pins", "nosepins"],
+      ["Chains", "chains"],
+      ["Kundan & Polki", "kundan"],
+      ["Temple Jewellery", "temple"],
+      ["Diamond & Gemstone", "diamond"],
+      ["Silver & Payal", "silver"],
+    ],
+  },
+  {
+    id: "men",
+    label: "Men",
+    description: "Strong, classic & personal",
+    categories: [
+      ["All Men's Jewellery", "all"],
+      ["Rings & Bands", "rings"],
+      ["Gold Chains", "chains"],
+      ["Kadas & Bracelets", "bangles"],
+      ["Pendants & Lockets", "pendants"],
+      ["Necklaces", "necklaces"],
+      ["Silver Jewellery", "silver"],
+      ["Gemstone Jewellery", "gemstone"],
+    ],
+  },
+  {
+    id: "girls",
+    label: "Girls",
+    description: "Delicate, playful & gifting",
+    categories: [
+      ["All Girls' Jewellery", "all"],
+      ["Earrings & Studs", "earrings"],
+      ["Rings", "rings"],
+      ["Pendants & Lockets", "pendants"],
+      ["Bracelets & Bangles", "bangles"],
+      ["Nose Pins", "nosepins"],
+      ["Silver Gifts", "silver"],
+    ],
+  },
+  {
+    id: "children",
+    label: "Children",
+    description: "Comfort-first little heirlooms",
+    categories: [
+      ["All Children's Jewellery", "all"],
+      ["Baby Bangles & Bracelets", "bangles"],
+      ["Kids' Earrings", "earrings"],
+      ["Kids' Rings", "rings"],
+      ["Pendants & Lockets", "pendants"],
+      ["Silver Payal & Gifts", "silver"],
+    ],
+  },
+] as const;
+
+function collectionHref(audience: string, category: string) {
+  return `/collections/${audience}/${category}`;
+}
+
+type HeaderProps = {
+  navigation?: typeof fallbackNavData;
+  site?: typeof fallbackSiteData;
+};
+
+export default function Header({ navigation = fallbackNavData, site = fallbackSiteData }: HeaderProps) {
+  const navData = navigation;
+  const siteData = site;
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -75,7 +154,7 @@ export default function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {navData.mainNav.map((item) => {
-              if (item.children) {
+              if (item.label === "Collections" || item.children) {
                 const parentActive = isParentActive(item);
                 const isOpen = openDropdown === item.label;
                 return (
@@ -112,44 +191,57 @@ export default function Header() {
                       />
                     </Link>
 
-                    {/* Dropdown Menu */}
+                    {/* Collections mega menu / regular dropdown */}
                     {isOpen && (
-                      <div className="absolute top-full left-0 w-72 bg-[#ffffff] border border-[#C18A32]/40 rounded-sm shadow-xl p-2 z-50">
-                        <div className="py-1">
-                          {item.children.map((child) => (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              className={`block px-3 py-2 rounded-lg transition-colors group ${
-                                pathname === child.href || pathname === child.href + "/"
-                                  ? "bg-[#650D1B] text-[#ffffff]"
-                                  : "hover:bg-[#f4f4f5] text-[#241B19]"
-                              }`}
-                            >
-                              <div
-                                className={`text-[13px] font-semibold ${
+                      item.label === "Collections" ? (
+                        <div className="absolute top-full left-1/2 z-50 w-[min(94vw,980px)] -translate-x-1/2 border border-[#C18A32]/40 bg-[#ffffff] p-5 shadow-xl">
+                          <div className="mb-4 flex items-center justify-between border-b border-[#eadbc5] pb-3">
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#986530]">Shop by audience</p>
+                              <p className="mt-1 font-serif text-xl font-semibold text-[#650D1B]">Find jewellery made for you</p>
+                            </div>
+                            <Link href="/collections" className="text-xs font-semibold text-[#650D1B] hover:underline">View all collections →</Link>
+                          </div>
+                          <div className="grid grid-cols-4 gap-5">
+                            {COLLECTION_AUDIENCES.map((audience) => (
+                              <div key={audience.id}>
+                                <Link href={collectionHref(audience.id, "all")} className="block border-b border-[#eadbc5] pb-2 text-[#650D1B] hover:text-[#986530]">
+                                  <p className="font-serif text-lg font-semibold">{audience.label}</p>
+                                  <p className="mt-0.5 text-[10px] text-[#765548]">{audience.description}</p>
+                                </Link>
+                                <div className="mt-2 space-y-0.5">
+                                  {audience.categories.slice(1).map(([label, category]) => (
+                                    <Link key={category} href={collectionHref(audience.id, category)} className="block py-1 text-[11px] text-[#544038] hover:text-[#650D1B] hover:underline">
+                                      {label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="absolute top-full left-0 z-50 w-72 rounded-sm border border-[#C18A32]/40 bg-[#ffffff] p-2 shadow-xl">
+                          <div className="py-1">
+                            {item.children?.map((child) => (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                className={`block rounded-lg px-3 py-2 transition-colors group ${
                                   pathname === child.href || pathname === child.href + "/"
-                                    ? "text-[#ffffff]"
-                                    : "text-[#650D1B] group-hover:text-[#4A101B]"
+                                    ? "bg-[#650D1B] text-[#ffffff]"
+                                    : "text-[#241B19] hover:bg-[#f4f4f5]"
                                 }`}
                               >
-                                {child.label}
-                              </div>
-                              {child.description && (
-                                <p
-                                  className={`text-[11px] mt-0.5 line-clamp-1 ${
-                                    pathname === child.href || pathname === child.href + "/"
-                                      ? "text-[#ffffff]/80"
-                                      : "text-[#65564E]"
-                                  }`}
-                                >
-                                  {child.description}
-                                </p>
-                              )}
-                            </Link>
-                          ))}
+                                <div className={`text-[13px] font-semibold ${pathname === child.href || pathname === child.href + "/" ? "text-[#ffffff]" : "text-[#650D1B] group-hover:text-[#4A101B]"}`}>
+                                  {child.label}
+                                </div>
+                                {child.description && <p className={`mt-0.5 line-clamp-1 text-[11px] ${pathname === child.href || pathname === child.href + "/" ? "text-[#ffffff]/80" : "text-[#65564E]"}`}>{child.description}</p>}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+                      )
                     )}
                   </div>
                 );
@@ -230,6 +322,32 @@ export default function Header() {
             {/* Mobile Nav Links */}
             <div className="py-6 flex-1 space-y-2">
               {navData.mainNav.map((item) => {
+                if (item.label === "Collections") {
+                  return (
+                    <div key={item.label} className="border-b border-[#e7e5e4]/60 pb-3">
+                      <Link href="/collections" className="block px-3 py-2 text-[14px] font-bold uppercase tracking-wider text-[#650D1B]">
+                        Collections
+                      </Link>
+                      <div className="grid grid-cols-2 gap-3 px-3 pt-2">
+                        {COLLECTION_AUDIENCES.map((audience) => (
+                          <div key={audience.id} className="rounded-lg bg-[#fbf6ee] p-2">
+                            <Link href={collectionHref(audience.id, "all")} className="font-serif text-lg font-semibold text-[#650D1B]">
+                              {audience.label}
+                            </Link>
+                            <div className="mt-1 space-y-0.5">
+                              {audience.categories.slice(1).map(([label, category]) => (
+                                <Link key={category} href={collectionHref(audience.id, category)} className="block py-1 text-[11px] text-[#544038] hover:text-[#650D1B]">
+                                  {label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+
                 if (item.children) {
                   return (
                     <div key={item.label} className="border-b border-[#e7e5e4]/60 pb-2">
