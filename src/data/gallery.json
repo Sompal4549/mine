@@ -97,340 +97,1343 @@
   ],
   "items": [
     {
-      "id": "gal-silver-payal",
-      "title": "Delicate 92.5 Pure Silver Payal (Chandi Ki Payal)",
+      "id": "real-rani-haar",
+      "title": "22K Gold Heritage Rani Haar (Long Bridal Necklace)",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real-rani-haar.jpg",
+      "description": "Handcrafted 22K gold Rani Haar featuring textured filigree straps, floral motifs, a swirling medallion centrepiece, and V-fringe gold droplets."
+    },
+    {
+      "id": "real-gold-choker",
+      "title": "22K Gold Bridal Filigree Choker (Hasli Set)",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "necklaces",
+        "women"
+      ],
+      "image": "/images/gallery/real-gold-choker.jpg",
+      "description": "Traditional 22K gold bridal choker crafted with intricate jaali filigree, floral border detailing, and cascading gold pyramid drops."
+    },
+    {
+      "id": "real-gold-earrings",
+      "title": "22K Gold Traditional Chandbali Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real-gold-earrings.jpg",
+      "description": "Statement 22K gold chandbali earrings with beaded chain drops, floral lattice carving, and delicate gold tassels."
+    },
+    {
+      "id": "real-gold-pendant",
+      "title": "22K Gold Meenakari Bridal Pendant (Locket)",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "mangalsutra",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real-gold-pendant.jpg",
+      "description": "Heirloom 22K gold pendant accented with vibrant red meenakari floral work and fine waterfall gold chain fringe."
+    },
+    {
+      "id": "real-gold-ring",
+      "title": "22K Gold Floral Statement Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real-gold-ring.jpg",
+      "description": "Traditional 22K gold scalloped floral ring with matte-finished petals, diamond-cut radiating ribs, and central five-petal bloom."
+    },
+    {
+      "id": "real-silver-kada",
+      "title": "92.5 Pure Silver Engraved Kada Collection",
       "category": "silver",
       "tags": [
         "silver",
-        "lightweight",
-        "girls",
-        "children",
-        "women"
+        "mens",
+        "bangles"
       ],
-      "image": "/images/gallery/gal-silver-payal.jpg",
-      "description": "Lightweight 92.5 hallmark pure silver daily wear payal with fine filigree link pattern and subtle sweet-sounding ghungroo bells."
+      "image": "/images/gallery/real-silver-kada.jpg",
+      "description": "Hand-engraved 92.5 pure silver kadas featuring traditional geometric patterns and sacred motifs for daily wear."
     },
     {
-      "id": "gal-gold-nosepin",
-      "title": "Sparkling Diamond & 22K Gold Nose Pin (Laung / Nathiya)",
+      "id": "real-mens-om-ring",
+      "title": "22K Gold Men's Om Motif Signet Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "mens",
+        "traditional"
+      ],
+      "image": "/images/gallery/real-mens-om-ring.jpg",
+      "description": "Solid 22K gold men's rectangular signet ring with horizontal ridged face, beaded side borders, and raised Om motif."
+    },
+    {
+      "id": "real-mangalsutra-fan",
+      "title": "18K Gold Dual-Loop Fan Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real-mangalsutra-fan.jpg",
+      "description": "Ornate 18K gold dual-loop mangalsutra pendant with fine filigree work and red enamel teardrop tassels."
+    },
+    {
+      "id": "real-mangalsutra-bar",
+      "title": "18K Gold Bar-Top Paisley Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real-mangalsutra-bar.jpg",
+      "description": "Classic bar-top dual-loop 18K gold mangalsutra pendant with paisley filigree and enamel-tipped drops."
+    },
+    {
+      "id": "real-ring-kite-1",
+      "title": "22K Gold Traditional Kite-Shaped Embossed Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real-ring-kite-1.jpg",
+      "description": "Traditional kite-shaped 22K gold ring with embossed floral motifs and delicate beaded edges."
+    },
+    {
+      "id": "real-ring-kite-2",
+      "title": "22K Gold Filigree Diamond-Shaped Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real-ring-kite-2.jpg",
+      "description": "Handcrafted diamond-shaped 22K gold ring featuring fine filigree latticework and traditional border detailing."
+    },
+    {
+      "id": "real-ring-daisy",
+      "title": "22K Gold Daily-Wear Daisy Floral Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "lightweight",
+        "women",
+        "girls"
+      ],
+      "image": "/images/gallery/real-ring-daisy.jpg",
+      "description": "Lightweight daily-wear 22K gold ring with a delicate daisy floral motif on a split shank."
+    },
+    {
+      "id": "real-ring-infinity",
+      "title": "22K Gold Daily-Wear Infinity Bow Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "lightweight",
+        "women",
+        "girls"
+      ],
+      "image": "/images/gallery/real-ring-infinity.jpg",
+      "description": "Slender everyday 22K gold ring crafted with a modern infinity bow design for comfortable daily wear."
+    },
+    {
+      "id": "real-patta-necklace-fan",
+      "title": "22K Gold Patta Necklace with Filigree Fan Pendant",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-patta-necklace-fan.webp",
+      "description": "Traditional 22K gold flat-link belt necklace featuring a large semi-circular filigree pendant with hanging chain tassels."
+    },
+    {
+      "id": "real-patta-necklace-sunburst",
+      "title": "22K Gold Heritage Patta Necklace with Sunburst Pendant",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-patta-necklace-sunburst.webp",
+      "description": "Ornate gold flat-chain necklace with a scalloped sunburst medallion pendant and fine gold chain fringe."
+    },
+    {
+      "id": "real-crescent-fan-haar",
+      "title": "Gold Crescent Fan Haar Necklace",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-crescent-fan-haar.webp",
+      "description": "Traditional gold necklace with a textured collar band, bold circular fan centrepiece, and red-enameled teardrop drops."
+    },
+    {
+      "id": "real-pleated-sunburst-necklace",
+      "title": "Gold Pleated Sunburst Necklace",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-pleated-sunburst-necklace.webp",
+      "description": "Gold necklace showcasing a pleated sunburst centrepiece with subtle enamel work and hanging teardrop drops."
+    },
+    {
+      "id": "real-kanthi-collar-1",
+      "title": "Ornate Gold Kanthi Collar Necklace",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-kanthi-collar-1.webp",
+      "description": "Traditional curved gold kanthi necklace with a fan-shaped central pendant, red enamel accents, and hanging chain drops."
+    },
+    {
+      "id": "real-kanthi-meenakari",
+      "title": "Meenakari Fan Pendant Gold Kanthi Necklace",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-kanthi-meenakari.webp",
+      "description": "Traditional gold collar necklace richly detailed with meenakari enamel, an ornate semi-circular pendant, and teardrop drops."
+    },
+    {
+      "id": "real-916-medallion-necklace",
+      "title": "916 Hallmark Gold Medallion Bridal Necklace",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-916-medallion-necklace.webp",
+      "description": "Ornate 916 hallmark gold necklace featuring circular medallion and paisley filigree work with tiered teardrop tassels."
+    },
+    {
+      "id": "real-choker-floral-drop",
+      "title": "Filigree Floral Drop Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-floral-drop.webp",
+      "description": "Intricate openwork gold choker featuring a central red-enameled flower and a dangling stone-set pendant drop."
+    },
+    {
+      "id": "real-choker-three-medallion",
+      "title": "Three-Medallion Embossed Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-three-medallion.webp",
+      "description": "Wide traditional gold choker adorned with leaf-motif borders, floral meshwork, and three embossed medallion motifs."
+    },
+    {
+      "id": "real-choker-lattice-drop",
+      "title": "Floral Lattice Drop Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-lattice-drop.webp",
+      "description": "Curved gold choker featuring a central carved flower and a cascading beaded lattice fringe."
+    },
+    {
+      "id": "real-choker-meenakari",
+      "title": "Floral Studded Meenakari Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-meenakari.webp",
+      "description": "Detailed gold choker with a central eight-petal flower, beaded rosette band, red enamel accents, and hanging ghungroo drops."
+    },
+    {
+      "id": "real-choker-cascading-fringe",
+      "title": "Cascading Floral Fringe Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-cascading-fringe.webp",
+      "description": "Wide curved gold choker with openwork filigree panels, a red-enameled floral center, and a tiered medallion fringe."
+    },
+    {
+      "id": "real-choker-leaf-pattern",
+      "title": "Leaf-Pattern Gold Floral Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-leaf-pattern.webp",
+      "description": "Traditional gold choker necklace featuring textured leaf links, an asymmetric floral accent, and delicate dangling drops."
+    },
+    {
+      "id": "real-choker-filigree-piece",
+      "title": "Handcrafted Filigree Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-choker-filigree-piece.webp",
+      "description": "Handcrafted gold filigree choker featuring latticework detailing, scalloped edges, small gold bead drops, and a central teardrop pendant."
+    },
+    {
+      "id": "real-ring-tray-1",
+      "title": "Filigree Sunburst Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-tray-1.webp",
+      "description": "Large circular gold filigree cocktail ring with scalloped floral border and beaded centrepiece."
+    },
+    {
+      "id": "real-ring-tray-2",
+      "title": "Meenakari Sunray Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-tray-2.webp",
+      "description": "Circular gold cocktail ring with radiating sunray petals, enamel accents, and a raised beaded dome."
+    },
+    {
+      "id": "real-ring-tray-3",
+      "title": "Beaded Halo Gold Statement Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-tray-3.webp",
+      "description": "Traditional gold cocktail ring with scalloped floral petals and red-accented filigree ring."
+    },
+    {
+      "id": "real-ring-tray-4",
+      "title": "Layered Dome Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-tray-4.webp",
+      "description": "Layered circular gold cocktail ring with concentric filigree and diamond-cut floral detailing."
+    },
+    {
+      "id": "real-ring-glove-1",
+      "title": "Scalloped Medallion Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-glove-1.webp",
+      "description": "Oversized circular gold floral ring with intricate filigree petals and beaded border."
+    },
+    {
+      "id": "real-ring-glove-2",
+      "title": "Openwork Chakra Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-glove-2.webp",
+      "description": "Circular openwork gold statement ring with lacy floral filigree and central rosette."
+    },
+    {
+      "id": "real-ring-glove-3",
+      "title": "Enamel Halo Floral Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-glove-3.webp",
+      "description": "Statement gold cocktail ring with scalloped petals and subtle red enamel inner ring."
+    },
+    {
+      "id": "real-ring-glove-4",
+      "title": "Sunburst Ribbed Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-glove-4.webp",
+      "description": "Bold circular gold ring featuring ribbed sunray petals and central floral dome."
+    },
+    {
+      "id": "real-mens-ring-1",
+      "title": "Men's 22K Gold Engraved Square Signet Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "mens",
+        "traditional"
+      ],
+      "image": "/images/gallery/real/real-mens-ring-1.webp",
+      "description": "Classic square men's gold ring with textured border and polished centre motif."
+    },
+    {
+      "id": "real-mens-ring-2",
+      "title": "Men's 22K Gold Diagonal-Cut Signet Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "mens",
+        "traditional"
+      ],
+      "image": "/images/gallery/real/real-mens-ring-2.webp",
+      "description": "Geometric men's gold signet ring with sharp diamond-cut diagonal grooves."
+    },
+    {
+      "id": "real-mens-ring-3",
+      "title": "Men's 22K Gold Octagonal Floral Signet Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "mens",
+        "traditional"
+      ],
+      "image": "/images/gallery/real/real-mens-ring-3.webp",
+      "description": "Octagonal-face men's gold ring with recessed floral centrepiece and grooved shoulders."
+    },
+    {
+      "id": "real-ring-filigree-beaded",
+      "title": "Filigree Beaded Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-filigree-beaded.webp",
+      "description": "Circular traditional gold cocktail ring featuring radial filigree work surrounded by a beaded medallion border."
+    },
+    {
+      "id": "real-ring-meenakari-lotus",
+      "title": "Meenakari Lotus Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-meenakari-lotus.webp",
+      "description": "Traditional gold cocktail ring showcasing layered petal borders and a red-enamel accented inner floral ring."
+    },
+    {
+      "id": "real-ring-sunburst-enamel",
+      "title": "Sunburst Enamel Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-sunburst-enamel.webp",
+      "description": "Bold round gold ring featuring a central floral dome framed by red enamel accents and trapezoidal outer petals."
+    },
+    {
+      "id": "real-ring-openwork-filigree",
+      "title": "Openwork Filigree Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-openwork-filigree.webp",
+      "description": "Circular gold cocktail ring with textured fan-shaped outer petals and an airy beaded filigree center."
+    },
+    {
+      "id": "real-ring-fluted-petal",
+      "title": "Fluted Petal Floral Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-fluted-petal.webp",
+      "description": "Large round gold ring displaying fluted outer petals around a raised central flower and subtle enamel highlights."
+    },
+    {
+      "id": "real-ring-stone-dome",
+      "title": "Stone-Accented Dome Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-stone-dome.webp",
+      "description": "Gold cocktail ring featuring six textured circular domes bordered by orange-red stones around a central flower."
+    },
+    {
+      "id": "real-ring-ornate-floral",
+      "title": "Ornate Gold Floral Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-ornate-floral.webp",
+      "description": "Large circular gold cocktail ring featuring layered filigree petals, a white beaded inner ring, and red enamel accents."
+    },
+    {
+      "id": "real-ring-meenakari-flower",
+      "title": "Meenakari Gold Flower Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-meenakari-flower.webp",
+      "description": "Bold domed gold cocktail ring adorned with a central sculpted flower, perforated leaf motifs, and red enamel detailing."
+    },
+    {
+      "id": "real-ring-heart-petal",
+      "title": "Heart-Petal Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-heart-petal.webp",
+      "description": "Circular gold statement ring featuring a border of red-dotted heart-shaped petals surrounding a beaded ring and central flower."
+    },
+    {
+      "id": "real-ring-sunburst-red",
+      "title": "Sunburst Enamel Gold Statement Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-sunburst-red.webp",
+      "description": "Wide gold cocktail ring with scalloped sun-ray petals encircling a red-and-orange enameled floral center."
+    },
+    {
+      "id": "real-ring-layered-lotus",
+      "title": "Layered Lotus Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-layered-lotus.webp",
+      "description": "Multi-tiered floral gold cocktail ring with textured scalloped petals and subtle enamel tips."
+    },
+    {
+      "id": "real-ring-ribbed-starburst",
+      "title": "Ribbed Petal Starburst Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-ribbed-starburst.webp",
+      "description": "Circular gold cocktail ring featuring ribbed teardrop outer petals and a central flower framed by enamel triangles."
+    },
+    {
+      "id": "real-ring-swirl-filigree",
+      "title": "Swirl Filigree Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-swirl-filigree.webp",
+      "description": "Openwork gold cocktail ring with curving paisley-style outer petals tipped with red enamel around a sunburst center."
+    },
+    {
+      "id": "real-ring-granulated-dome",
+      "title": "Granulated Dome Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-granulated-dome.webp",
+      "description": "Gold floral cocktail ring with smooth matte outer petals and an intricate granulated dome center accented with red enamel."
+    },
+    {
+      "id": "real-ring-beaded-pinwheel",
+      "title": "Beaded Rim Pinwheel Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-beaded-pinwheel.webp",
+      "description": "Round gold cocktail ring bordered by spherical gold beads encircling a pinwheel swirl motif with red enamel highlights."
+    },
+    {
+      "id": "real-ring-perforated-scallop",
+      "title": "Perforated Scallop Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-perforated-scallop.webp",
+      "description": "Floral gold cocktail ring featuring lacy perforated outer scallops, a ring of tear-drop beads, and a central rosette."
+    },
+    {
+      "id": "real-ring-two-tone-beaded",
+      "title": "Two-Tone Beaded Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-two-tone-beaded.webp",
+      "description": "Gold floral statement ring with raised dome-tipped petals, a silver-toned beaded circle, and a granulated center."
+    },
+    {
+      "id": "real-ring-disc-sunray",
+      "title": "Disc-Border Sunray Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-disc-sunray.webp",
+      "description": "Large gold cocktail ring with overlapping textured disc petals, a rhodium-finish beaded ring, and a central red stone accent."
+    },
+    {
+      "id": "real-ring-red-lattice",
+      "title": "Red Lattice Floral Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-red-lattice.webp",
+      "description": "Gold cocktail ring with scalloped disc edges, a checkered red enamel border, and a raised eight-petal central flower."
+    },
+    {
+      "id": "real-ring-enamel-wheel",
+      "title": "Enamel Wheel Gold Cocktail Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-enamel-wheel.webp",
+      "description": "Bold circular gold cocktail ring with ribbed disc petals, a white beaded ring, and a spoked orange-red enamel center."
+    },
+    {
+      "id": "real-ring-double-scallop",
+      "title": "Double-Scallop Sunburst Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-double-scallop.webp",
+      "description": "Gold cocktail ring featuring double-rimmed scalloped petals, a silver-toned beaded border, and a beaded dome center."
+    },
+    {
+      "id": "real-ring-five-petal",
+      "title": "Five-Petal Perforated Gold Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-ring-five-petal.webp",
+      "description": "Round gold cocktail ring with lacy dotted outer scallops, a matte textured band, and a delicate five-petal flower center."
+    },
+    {
+      "id": "real-earrings-3tier-glove",
+      "title": "Three-Tier Crescent Gold Chandbali Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-3tier-glove.webp",
+      "description": "Matching pair of intricate three-tier crescent gold drop earrings with leaf and bead danglers."
+    },
+    {
+      "id": "real-earrings-4tier-jhalar",
+      "title": "Four-Tier Crescent Gold Jhalar Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-4tier-jhalar.webp",
+      "description": "Matching pair of long four-tier scalloped crescent gold drop earrings with hanging leaf charms."
+    },
+    {
+      "id": "real-earrings-enamel-jhumka",
+      "title": "Enamel-Accented Gold Chandbali Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-enamel-jhumka.webp",
+      "description": "Pair of three-tier gold crescent drop earrings finished with mini jhumka bells and subtle meenakari accents."
+    },
+    {
+      "id": "real-earrings-bead-fringe",
+      "title": "18K Gold Crescent Drop Earrings with Bead Fringe",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-bead-fringe.webp",
+      "description": "Matching pair of 18K gold three-tier crescent drop earrings with red and green accents and beaded fringes."
+    },
+    {
+      "id": "real-earrings-3tier-jhumka",
+      "title": "Three-Tier Crescent Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-3tier-jhumka.webp",
+      "description": "Matching pair of long three-tiered crescent gold earrings accented with enamel flowers and dangling jhumka bells."
+    },
+    {
+      "id": "real-earrings-heart-scroll",
+      "title": "Heart-Scroll Gold Chandelier Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-heart-scroll.webp",
+      "description": "Pair of intricate gold chandelier earrings combining crescent tiers, open heart-scroll motifs, and delicate gold bead drops."
+    },
+    {
+      "id": "real-earrings-paisley-jhumka",
+      "title": "Paisley Crescent Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-paisley-jhumka.webp",
+      "description": "Pair of gold chandbali earrings featuring peacock-inspired paisley studs, floral crescent frames, and mini jhumka drops."
+    },
+    {
+      "id": "real-earrings-gandhi-1",
+      "title": "Three-Tier Red Enamel Gold Chandbali Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-gandhi-1.webp",
+      "description": "Matching pair of long three-tiered crescent gold chandbali earrings embellished with red enamel accents and chain drops."
+    },
+    {
+      "id": "real-earrings-gandhi-2",
+      "title": "Floral Stud Three-Tier Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-gandhi-2.webp",
+      "description": "Matching pair of three-tiered gold earrings combining circular floral studs, scalloped crescents, and hanging chain drops."
+    },
+    {
+      "id": "real-earrings-gandhi-3",
+      "title": "Enamel Accent Three-Tier Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-gandhi-3.webp",
+      "description": "Matching pair of three-tiered crescent gold earrings highlighted with red enamel dots and pointed chain tassels."
+    },
+    {
+      "id": "real-earrings-gandhi-4",
+      "title": "Triple-Tier Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-gandhi-4.webp",
+      "description": "Matching pair of cascading three-tier gold jhumka earrings featuring paisley studs, filigree domes, and ghungroo bead clusters."
+    },
+    {
+      "id": "real-earrings-gandhi-5",
+      "title": "Pleated Border Three-Tier Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-gandhi-5.webp",
+      "description": "Matching pair of three-tiered gold chandbali earrings with ribbed fan borders, red enamel accents, and beaded chain tassels."
+    },
+    {
+      "id": "real-jhumka-paisley-8gm",
+      "title": "Triple-Tier Paisley Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-jhumka-paisley-8gm.webp",
+      "description": "Pair of three-tier dome gold jhumka earrings featuring paisley-shaped studs and cascading ghungroo bead drops."
+    },
+    {
+      "id": "real-jhumka-filigree-8gm",
+      "title": "Three-Tier Filigree Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-jhumka-filigree-8gm.webp",
+      "description": "Pair of three-tier gold jhumka earrings with textured paisley tops, red accents, and dangling gold bead clusters."
+    },
+    {
+      "id": "real-jhumka-floral-8gm",
+      "title": "Floral Stud Triple-Tier Gold Jhumkas",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-jhumka-floral-8gm.webp",
+      "description": "Pair of three-tier gold jhumka earrings with scalloped round studs accented in red enamel and hanging bead drops."
+    },
+    {
+      "id": "real-jhumka-scalloped-8gm",
+      "title": "Scalloped Round Triple-Tier Gold Jhumkas",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-jhumka-scalloped-8gm.webp",
+      "description": "Pair of triple-tier gold jhumka earrings topped with scalloped round floral studs and layered gold bead fringe."
+    },
+    {
+      "id": "real-earrings-2tier-5gm",
+      "title": "Two-Tier Crescent Gold Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-2tier-5gm.webp",
+      "description": "Pair of two-tier chandbali-style gold drop earrings with teardrop studs, red enamel accents, and gold chain tassels."
+    },
+    {
+      "id": "real-earrings-scalloped-5gm",
+      "title": "Scalloped Crescent Gold Chandbali Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-scalloped-5gm.webp",
+      "description": "Pair of two-tier gold chandbali earrings featuring floral top studs, scalloped crescents, and five-strand bead tassels."
+    },
+    {
+      "id": "real-earrings-floral-5gm",
+      "title": "Floral Crescent Gold Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-floral-5gm.webp",
+      "description": "Pair of two-tier crescent gold drop earrings with floral studs, red enamel touches, and layered beaded tassels."
+    },
+    {
+      "id": "real-earrings-round-5gm",
+      "title": "Round Stud Crescent Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-round-5gm.webp",
+      "description": "Pair of two-tier crescent gold earrings featuring circular scalloped studs, heart charms, and a bottom drop tassel."
+    },
+    {
+      "id": "real-earrings-3tier-7gm-1",
+      "title": "Three-Tier Enamel Gold Chandbali Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-3tier-7gm-1.webp",
+      "description": "Pair of three-tier gold chandbali earrings decorated with red-accented filigree crescents and pointed enamel drops."
+    },
+    {
+      "id": "real-earrings-3tier-7gm-2",
+      "title": "Long Three-Tier Gold Crescent Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-3tier-7gm-2.webp",
+      "description": "Pair of three-tier scalloped gold crescent earrings accented with floral bead clusters and a bottom tassel."
+    },
+    {
+      "id": "real-earrings-ribbed-7gm",
+      "title": "Ribbed Three-Tier Gold Chandbali Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-earrings-ribbed-7gm.webp",
+      "description": "Pair of three-tier crescent gold earrings featuring a ribbed fan-shaped lower tier and red-enamel pointed drops."
+    },
+    {
+      "id": "real-jhumka-peacock",
+      "title": "Peacock Motif Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-jhumka-peacock.webp",
+      "description": "Pair of gold jhumka earrings featuring colorful enamel peacock studs and classic domed bells with dangling bead drops."
+    },
+    {
+      "id": "real-studs-faceted-ball",
+      "title": "Faceted Gold Ball Stud Earrings",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "lightweight",
+        "women",
+        "girls"
+      ],
+      "image": "/images/gallery/real/real-studs-faceted-ball.webp",
+      "description": "Lightweight hammered faceted gold ball stud earrings with secure screw-back closures for comfortable daily wear."
+    },
+    {
+      "id": "real-mangalsutra-scalloped",
+      "title": "18K Gold Scalloped Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-scalloped.webp",
+      "description": "Curved dual-loop 18K gold mangalsutra pendant with red enamel accents and teardrop tassels."
+    },
+    {
+      "id": "real-mangalsutra-floral-fan",
+      "title": "18K Gold Floral Fan Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-floral-fan.webp",
+      "description": "Wide fan-shaped dual-loop 18K gold mangalsutra pendant with a sculpted central flower motif."
+    },
+    {
+      "id": "real-mangalsutra-leaf-top",
+      "title": "18K Gold Leaf-Top Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-leaf-top.webp",
+      "description": "Leaf-topped dual-loop 18K gold mangalsutra pendant with perforated side medallions and fine gold drops."
+    },
+    {
+      "id": "real-mangalsutra-enamel-drop",
+      "title": "Enamel Drop Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-enamel-drop.webp",
+      "description": "Gold mangalsutra pendant featuring twin attachment loops, a central stone-set floral motif, and dangling teardrop charms."
+    },
+    {
+      "id": "real-pendant-hanuman",
+      "title": "Hanuman Ram-Naam Gold Circular Pendant",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "traditional",
+        "mens",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-pendant-hanuman.webp",
+      "description": "Circular devotional gold pendant depicting Lord Hanuman at the center encircled by ten medallions inscribed with 'Ram'."
+    },
+    {
+      "id": "real-mangalsutra-meenakari-fringe",
+      "title": "Meenakari Fringe Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-meenakari-fringe.webp",
+      "description": "Gold mangalsutra pendant featuring twin chain loops, red enamel floral inlay, beaded trim, and dangling teardrop charms."
+    },
+    {
+      "id": "real-pendant-durga",
+      "title": "Goddess Durga Embossed Gold Pendant",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-pendant-durga.webp",
+      "description": "Circular devotional gold pendant featuring an embossed Goddess Durga motif framed by a diamond-cut beaded border."
+    },
+    {
+      "id": "real-set-pendant-earrings",
+      "title": "Embossed Gold Pendant & Earring Set",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "earrings",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-set-pendant-earrings.webp",
+      "description": "Traditional textured gold jewellery set featuring a scalloped fan pendant with matching curved bird-motif earrings."
+    },
+    {
+      "id": "real-mangalsutra-vati-1",
+      "title": "Traditional Single-Vati Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-vati-1.webp",
+      "description": "Classic lightweight gold vati mangalsutra pendant with twin chain loops for everyday wear."
+    },
+    {
+      "id": "real-pendants-engraved-lockets",
+      "title": "Engraved Gold Heart & Leaf Locket Pendants",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women",
+        "girls"
+      ],
+      "image": "/images/gallery/real/real-pendants-engraved-lockets.webp",
+      "description": "Lightweight engraved gold heart and leaf-shaped locket pendants with delicate beaded borders."
+    },
+    {
+      "id": "real-mangalsutra-catalog-1",
+      "title": "Lightweight Filigree Gold Mangalsutra Pendants",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-mangalsutra-catalog-1.webp",
+      "description": "Delicate filigree gold mangalsutra pendants with fine hanging bead drops."
+    },
+    {
+      "id": "real-nath-filigree-18k",
+      "title": "18K Gold Filigree Bridal Nath Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-filigree-18k.webp",
+      "description": "Large circular 18K gold wire bridal nath with a scrollwork crescent base and hanging leaf charms."
+    },
+    {
+      "id": "real-nath-meenakari-18k",
+      "title": "18K Meenakari Gold Bridal Nath Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-meenakari-18k.webp",
+      "description": "Large 18K gold bridal nath decorated with red and green meenakari enamel, a heart motif, and hanging charms."
+    },
+    {
+      "id": "real-nath-floral-beaded",
+      "title": "Floral Gold Bridal Nath Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-floral-beaded.webp",
+      "description": "Traditional gold bridal nath featuring a floral beaded ring, dangling teardrop charm, and beaded crescent border."
+    },
+    {
+      "id": "real-nath-peacock",
+      "title": "Peacock Gold Bridal Nath Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-peacock.webp",
+      "description": "Ornate gold bridal nath crafted with a peacock motif on an engraved crescent base and beaded top arc."
+    },
+    {
+      "id": "real-nath-lightweight",
+      "title": "Filigree Gold Nath Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-lightweight.webp",
+      "description": "Lightweight gold nath featuring delicate filigree motifs along the lower curve and dangling faceted drops."
+    },
+    {
+      "id": "real-nath-cutwork-floral",
+      "title": "Cutwork Floral Gold Nath Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-cutwork-floral.webp",
+      "description": "Delicate gold nath lined with cutwork floral discs, a star-patterned side medallion, and dangling gold drops."
+    },
+    {
+      "id": "real-nath-enamel-single",
+      "title": "Meenakari Lightweight Gold Nath Designs",
       "category": "nosepins",
       "tags": [
         "nosepins",
         "lightweight",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-enamel-single.webp",
+      "description": "Lightweight gold nath nose rings decorated with vibrant orange-red enamel work and delicate bead drops."
+    },
+    {
+      "id": "real-nath-paisley-single",
+      "title": "Paisley & Floral Gold Nath Collection",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
         "bridal-accessories",
-        "diamond",
-        "girls"
-      ],
-      "image": "/images/gallery/gal-gold-nosepin.jpg",
-      "description": "Featherlight (under 1g) handcrafted 22K gold nose pin set with brilliant-cut floral diamond solitaire. Comfortable everyday screw-back fitting."
-    },
-    {
-      "id": "gal-gold-chain",
-      "title": "Sleek 22K Hallmarked Gold Daily Wear Chain",
-      "category": "chains",
-      "tags": [
-        "chains",
-        "lightweight",
-        "mangalsutra",
-        "mens"
-      ],
-      "image": "/images/gallery/gal-gold-chain.jpg",
-      "description": "Lightweight 22K gold daily wear chain (6g–10g) in sturdy box-link design with durable lobster clasp for everyday comfort."
-    },
-    {
-      "id": "gal-silver-chain-payal",
-      "title": "Italian 92.5 Silver Sleek Chain & Minimal Payal Set",
-      "category": "silver",
-      "tags": [
-        "silver",
-        "chains",
-        "lightweight",
-        "mens"
-      ],
-      "image": "/images/gallery/gal-silver-chain-payal.jpg",
-      "description": "Contemporary lightweight sterling silver daily wear chain and modern payal set with anti-tarnish rhodium shine."
-    },
-    {
-      "id": "gal-1",
-      "title": "Royal Gold Choker with Ruby Cabochons",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "bridal",
-        "chokers",
-        "kundan",
-        "polki",
-        "gemstone",
         "women"
       ],
-      "image": "/images/gallery/gal-necklace-ruby.jpg",
-      "description": "Exquisite 22K hallmarked antique choker set with natural rubies and cascading south sea pearls.",
-      "illustration": "/images/gallery/design-1.webp"
+      "image": "/images/gallery/real/real-nath-paisley-single.webp",
+      "description": "Traditional gold nose rings showcasing intricate paisley and floral filigree with dangling bead drops."
     },
     {
-      "id": "gal-2",
-      "title": "Traditional Handcrafted Gold Jhumkas",
-      "category": "earrings",
-      "tags": [
-        "earrings",
-        "temple",
-        "bridal-accessories",
-        "girls",
-        "children",
-        "women"
-      ],
-      "image": "/images/gallery/gal-jhumkas.jpg",
-      "description": "Intricate flower-stud jhumkas with delicate seed pearl latkans and antique gold finish.",
-      "illustration": "/images/gallery/design-2.webp"
-    },
-    {
-      "id": "gal-3",
-      "title": "Pair of Antique Embossed Gold Kadas",
-      "category": "bangles",
-      "tags": [
-        "bangles",
-        "temple",
-        "mens",
-        "kids",
-        "children",
-        "women"
-      ],
-      "image": "/images/gallery/gal-bangles-pair.jpg",
-      "description": "Hand-forged 22K solid gold bangles featuring traditional temple leaf and floral motifs.",
-      "illustration": "/images/gallery/design-3.webp"
-    },
-    {
-      "id": "gal-4",
-      "title": "Floral Ruby & Diamond Statement Ring",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "custom",
-        "diamond",
-        "gemstone",
-        "mens",
-        "girls",
-        "children"
-      ],
-      "image": "/images/gallery/gal-ring-ruby.jpg",
-      "description": "Vibrant pigeon-blood ruby center enveloped by brilliant-cut diamond petals in 18K yellow gold.",
-      "illustration": "/images/gallery/design-4.webp"
-    },
-    {
-      "id": "gal-5",
-      "title": "Temple Heritage Gold Pendant Necklace",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "pendants",
-        "temple",
-        "mens",
-        "girls",
-        "children",
-        "women"
-      ],
-      "image": "/images/gallery/gal-pendant-necklace.jpg",
-      "description": "Authentic temple jewelry pendant depicting sacred motifs with natural ruby and pearl accents.",
-      "illustration": "/images/gallery/design-5.webp"
-    },
-    {
-      "id": "gal-6",
-      "title": "Diamond Floral Openable Bangle",
-      "category": "bangles",
-      "tags": [
-        "bangles",
-        "custom",
-        "diamond"
-      ],
-      "image": "/images/gallery/gal-diamond-flower-bangle.jpg",
-      "description": "Contemporary diamond cluster flowers set along a carved antique gold band with secure screw lock.",
-      "illustration": "/images/gallery/design-6.webp"
-    },
-    {
-      "id": "gal-7",
-      "title": "Grand Royal Bridal Necklace Set",
-      "category": "bridal",
-      "tags": [
-        "bridal",
-        "necklaces",
-        "earrings",
-        "bridal-accessories",
-        "kundan",
-        "polki"
-      ],
-      "image": "/images/gallery/gal-bridal-set.jpg",
-      "description": "Complete wedding bridal ensemble including grand choker, matching earrings and traditional maang tikka.",
-      "illustration": "/images/gallery/design-7.webp"
-    },
-    {
-      "id": "gal-8",
-      "title": "Antique Gold Necklace with Emerald Centerpiece",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "custom",
-        "gemstone"
-      ],
-      "image": "/images/gallery/gal-emerald-necklace.jpg",
-      "description": "Heirloom style necklace crafted with deep green Colombian emerald center and fine filigree chain.",
-      "illustration": "/images/gallery/design-8.webp"
-    },
-    {
-      "id": "gal-13",
-      "title": "Temple Gold Pendant & Locket",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "temple",
-        "necklaces",
-        "custom",
-        "mens",
-        "girls",
-        "children",
-        "women"
-      ],
-      "image": "/images/gallery/gal-pendant-necklace.jpg",
-      "description": "A versatile temple-inspired pendant that can be made as a locket, long haar pendant or everyday chain accent.",
-      "illustration": "/images/gallery/design-5.webp"
-    },
-    {
-      "id": "gal-14",
-      "title": "Classic Gold Mangalsutra Chain",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "chains",
-        "lightweight",
-        "daily",
-        "women"
-      ],
-      "image": "/images/gallery/gal-gold-chain.jpg",
-      "description": "A refined daily-wear mangalsutra style with a lightweight gold chain and scope for a personalised pendant.",
-      "illustration": "/images/gallery/design-1.webp"
-    },
-    {
-      "id": "gal-15",
-      "title": "Kundan Polki Bridal Choker",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "chokers",
-        "bridal",
-        "kundan",
-        "polki"
-      ],
-      "image": "/images/gallery/gal-necklace-ruby.jpg",
-      "description": "A statement bridal choker reference with traditional stone setting, rich gold work and heirloom character.",
-      "illustration": "/images/gallery/design-1.webp"
-    },
-    {
-      "id": "gal-16",
-      "title": "Bridal Maang Tikka & Nath Set",
+      "id": "real-tikka-crescent-star",
+      "title": "Crescent Star Gold Maang Tikka",
       "category": "bridal-accessories",
       "tags": [
         "bridal-accessories",
         "bridal",
-        "nosepins",
-        "custom"
-      ],
-      "image": "/images/gallery/gal-gold-nosepin.jpg",
-      "description": "Coordinate your bridal look with a matching maang tikka, nath and nose pin set made to suit your ceremony style.",
-      "illustration": "/images/gallery/design-2.webp"
-    },
-    {
-      "id": "gal-17",
-      "title": "Diamond & Gemstone Cocktail Ring",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "diamond",
-        "gemstone",
-        "custom",
-        "mens",
-        "girls",
-        "children",
         "women"
       ],
-      "image": "/images/gallery/gal-ring-ruby.jpg",
-      "description": "A colourful gemstone ring reference with diamond accents, available in a personalised stone, metal and size combination.",
-      "illustration": "/images/gallery/design-4.webp"
+      "image": "/images/gallery/real/real-tikka-crescent-star.webp",
+      "description": "Traditional gold maang tikka showcasing a crescent and star pendant with scalloped edges and hanging gold drops."
     },
     {
-      "id": "gal-18",
-      "title": "Men's Hand-Engraved Gold Kada",
-      "category": "bangles",
+      "id": "real-tikka-floral-tassel",
+      "title": "Floral Gold Tassel Maang Tikka",
+      "category": "bridal-accessories",
       "tags": [
-        "bangles",
-        "mens",
-        "custom",
-        "temple"
+        "bridal-accessories",
+        "bridal",
+        "women"
       ],
-      "image": "/images/gallery/gal-bangle-carved.jpg",
-      "description": "A solid gold kada with hand-carved detailing, designed for a classic men’s jewellery wardrobe or family gifting.",
-      "illustration": "/images/gallery/design-10.webp"
+      "image": "/images/gallery/real/real-tikka-floral-tassel.webp",
+      "description": "Ornate gold maang tikka with an engraved oval pendant, floral connector, and cascading gold chain tassels."
     },
     {
-      "id": "gal-19",
-      "title": "Lightweight Kids' Gold Bracelet",
-      "category": "bangles",
+      "id": "real-tikka-heart-1",
+      "title": "Heart-Motif Gold Maang Tikka",
+      "category": "bridal-accessories",
       "tags": [
-        "bangles",
-        "kids",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-tikka-heart-1.webp",
+      "description": "Delicate 22K gold maang tikka with a fine link chain and scalloped heart pendant."
+    },
+    {
+      "id": "real-silver-payal-filigree",
+      "title": "92.5 Pure Silver Filigree Payal Pair",
+      "category": "silver",
+      "tags": [
+        "silver",
         "lightweight",
-        "custom",
         "girls",
-        "children"
+        "women"
       ],
-      "image": "/images/gallery/gal-bangles-pair.jpg",
-      "description": "A lightweight bracelet reference for children’s gifting, with comfort-focused sizing and custom motif options.",
-      "illustration": "/images/gallery/design-3.webp"
+      "image": "/images/gallery/real/real-silver-payal-filigree.webp",
+      "description": "Matching pair of intricate 92.5 silver anklets featuring scalloped filigree borders, tiny ghungroo clusters, and pink stone accents."
     },
     {
-      "id": "gal-9",
-      "title": "Precision Chain Soldering & Clasp Repair",
-      "category": "repair",
+      "id": "real-bracelets-twotone",
+      "title": "Two-Tone Link Wrist Bracelets",
+      "category": "mens",
       "tags": [
-        "repair"
+        "mens",
+        "silver",
+        "lightweight"
       ],
-      "image": "/images/gallery/gal-soldering.jpg",
-      "description": "Micro-soldering under magnification repairing snapped gold link chains without visible joint marks.",
-      "illustration": "/images/gallery/design-9.webp"
-    },
-    {
-      "id": "gal-10",
-      "title": "Hand-Carved Floral Kada Close-up",
-      "category": "bangles",
-      "tags": [
-        "bangles",
-        "custom"
-      ],
-      "image": "/images/gallery/gal-bangle-carved.jpg",
-      "description": "Master artisan detailing deep-relief floral engravings on solid 22K gold bangle.",
-      "illustration": "/images/gallery/design-10.webp"
-    },
-    {
-      "id": "gal-11",
-      "title": "Complete Antique Necklace Restoration",
-      "category": "repair",
-      "tags": [
-        "repair"
-      ],
-      "image": "/images/gallery/gal-before-after.jpg",
-      "isBeforeAfter": true,
-      "description": "Restoring a 50-year-old tarnished broken necklace to its original imperial shine and structure.",
-      "illustration": "/images/gallery/design-11.webp"
-    },
-    {
-      "id": "gal-12",
-      "title": "Micro-Torch Ring Resizing & Stone Tightening",
-      "category": "repair",
-      "tags": [
-        "repair",
-        "rings"
-      ],
-      "image": "/images/gallery/gal-torch-ring.jpg",
-      "description": "Thermal heat shield soldering resizing a delicate ring without affecting gemstone brilliance.",
-      "illustration": "/images/gallery/design-12.webp"
+      "image": "/images/gallery/real/real-bracelets-twotone.webp",
+      "description": "Contemporary silver and rose-gold-tone link wrist bracelets crafted for everyday styling."
     }
   ],
   "featuredVideos": {

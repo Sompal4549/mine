@@ -13,6 +13,8 @@ import {
   DEFAULT_OG_IMAGE,
   OG_IMAGE_WIDTH,
   OG_IMAGE_HEIGHT,
+  toAbsoluteUrl,
+  ogImageType,
 } from "@/lib/seo";
 import { organizationJsonLd } from "@/lib/structured-data";
 import { getSiteSettings } from "@/lib/cms";
@@ -86,7 +88,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = settings.seo.title || DEFAULT_TITLE;
   const description = settings.seo.description || DEFAULT_DESCRIPTION;
-  const image = settings.seo.ogImage || DEFAULT_OG_IMAGE;
+  const image = toAbsoluteUrl(settings.seo.ogImage || DEFAULT_OG_IMAGE);
+  const imageType = ogImageType(image);
   return {
     ...baseMetadata,
     title: { default: title, template: `%s | ${SITE_NAME}` },
@@ -95,7 +98,16 @@ export async function generateMetadata(): Promise<Metadata> {
       ...baseMetadata.openGraph,
       title,
       description,
-      images: [{ url: image, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: `${SITE_NAME} social preview` }],
+      images: [
+        {
+          url: image,
+          secureUrl: image.startsWith("https://") ? image : undefined,
+          ...(imageType ? { type: imageType } : {}),
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: `${SITE_NAME} social preview`,
+        },
+      ],
     },
     twitter: {
       ...baseMetadata.twitter,

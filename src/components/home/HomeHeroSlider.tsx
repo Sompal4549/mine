@@ -45,38 +45,48 @@ export default function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-label="Explore Shri Swami Jewellers"
       aria-roledescription="carousel"
-      className="relative isolate min-h-[560px] overflow-hidden bg-[#300610] text-white md:h-[min(calc(100svh-7rem),760px)] md:min-h-[500px] md:max-h-[calc(100svh-7rem)]"
+      className="relative isolate overflow-hidden bg-[#300610] text-white lg:h-[min(calc(100svh-7rem),760px)] lg:min-h-[500px] lg:max-h-[calc(100svh-7rem)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}
     >
-      {slides.map((slide, index) => (
-        <div key={slide.id} aria-hidden={index !== active} className={`absolute inset-0 transition-opacity duration-700 ${index === active ? "z-0 opacity-100" : "-z-10 opacity-0"}`}>
-          <div className="absolute inset-0 lg:left-[45%]">
-            <Image src={slide.image} alt={slide.imageAlt} fill priority={index === 0} unoptimized className={slide.fit === "contain" ? "object-contain object-center" : "object-cover object-[68%_center]"} sizes="(max-width: 1023px) 100vw, 55vw" />
+      <div className="relative h-[280px] w-full overflow-hidden bg-[#24040c] sm:h-[380px] lg:absolute lg:inset-0 lg:h-full lg:bg-transparent">
+        {slides.map((slide, index) => (
+          <div key={slide.id} aria-hidden={index !== active} className={`absolute inset-0 transition-opacity duration-700 ${index === active ? "z-0 opacity-100" : "-z-10 opacity-0"}`}>
+            <div className="relative h-full w-full lg:absolute lg:inset-0 lg:left-[45%] lg:w-auto">
+              <Image
+                src={slide.image}
+                alt={slide.imageAlt}
+                fill
+                priority={index === 0}
+                unoptimized
+                className={slide.fit === "contain" ? "object-contain object-center" : "object-cover object-center lg:object-[68%_center]"}
+                sizes="(max-width: 1023px) 100vw, 55vw"
+              />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
 
-      <div className="relative z-10 mx-auto flex h-full min-h-0 w-full max-w-[1600px] items-center px-5 pb-24 pt-20 md:px-[7%] md:pb-28 md:pt-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center px-5 pb-6 pt-7 sm:px-8 sm:pt-9 lg:h-full lg:min-h-0 lg:px-[7%] lg:pb-28 lg:pt-24">
         <div className="w-full max-w-4xl lg:max-w-[54%]" aria-live="polite">
           <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.24em] text-[#f2d29c]">
             <span className="h-px w-9 bg-current" />{current.badge}
           </p>
-          <h1 className="mt-8 w-full max-w-[min(100%,900px)] text-balance font-serif text-[clamp(2.25rem,4.8vw,5rem)] font-medium leading-[1.04] tracking-[-0.025em] break-words">
+          <h1 className="mt-4 w-full max-w-[min(100%,900px)] text-balance font-serif text-[clamp(2.1rem,4.8vw,5rem)] font-medium leading-[1.06] tracking-[-0.025em] break-words lg:mt-8">
             {current.title}<br /><em className="text-[#f6d89e]">{current.highlight}</em>
           </h1>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-[#fff4e5] md:text-base">{current.description}</p>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#f5d69e]">{current.meta}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <p className="mt-4 max-w-lg text-sm leading-7 text-[#fff4e5] md:text-base lg:mt-6">{current.description}</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[.16em] text-[#f5d69e] lg:mt-5">{current.meta}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-5 lg:mt-8">
             <SlideLink href={current.primaryCta.href} primary>{current.primaryCta.label}<ArrowRight size={17} /></SlideLink>
             <SlideLink href={current.secondaryCta.href}>{current.secondaryCta.label}</SlideLink>
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-5 right-5 z-20 flex items-center justify-between md:left-[7%] md:right-[7%]">
+      <div className="relative z-20 flex items-center justify-between px-5 pb-6 sm:px-8 lg:absolute lg:bottom-6 lg:left-[7%] lg:right-[7%] lg:px-0 lg:pb-0">
         <div className="flex items-center gap-2" aria-label="Choose a hero slide">
           {slides.map((slide, index) => <button key={slide.id} type="button" aria-label={`Show ${slide.badge}`} aria-current={index === active} onClick={() => setActive(index)} className={`h-1.5 transition-all ${index === active ? "w-12 bg-[#f5d69e]" : "w-5 bg-white/45 hover:bg-white/80"}`} />)}
         </div>

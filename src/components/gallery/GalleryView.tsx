@@ -113,10 +113,10 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
   };
 
   const lightboxImages = filteredItems.map((item) => ({
-    src: item.illustration ?? item.image,
+    src: item.image,
     alt: item.title,
     title: item.title,
-    description: item.illustration ? "AI design illustration. Ask us about materials and availability." : item.description,
+    description: item.description,
   }));
 
   const handleOpenVideo = (video: GalleryVideo) => {
@@ -128,7 +128,7 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
     <div className="w-full text-[#544038] bg-white">
       <EditorialHero image={heroImage} eyebrow={activeAudience ? `${audienceLabel.toUpperCase()} COLLECTION` : galleryData.hero.sectionSubtitle}
         title={activeAudience ? `${activeCategoryLabel} for ${audienceLabel}` : galleryData.hero.title}
-        description={activeAudience ? `Explore our ${activeCategoryLabel.toLowerCase()} designs for ${audienceLabel.toLowerCase()}, with custom sizing and traditional craftsmanship from Shri Swami Jewellers.` : "Explore jewellery styles and repair techniques. AI illustrations are labelled so you can distinguish them from gallery photos."} />
+        description={activeAudience ? `Explore our ${activeCategoryLabel.toLowerCase()} designs for ${audienceLabel.toLowerCase()}, with custom sizing and traditional craftsmanship from Shri Swami Jewellers.` : "Explore our real handcrafted gold, silver, bridal and custom jewellery collection from Shri Swami Jewellers."} />
 
       {/* MAIN GALLERY BODY */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 space-y-5">
@@ -192,9 +192,8 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
               <article key={item.id} className="flex flex-col items-start">
                 <button className="group w-full text-left" onClick={() => { setLightboxIndex(idx); setLightboxOpen(true); }}>
                   <span className="relative block aspect-[3/2] overflow-hidden rounded-md bg-[#f9f2e7]">
-                    <Image src={item.illustration ?? item.image} alt="" fill unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+                    <Image src={item.image} alt="" fill unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
                   </span>
-                  {item.illustration && <span className="mt-3 block text-xs font-medium text-[#825525]">AI design illustration</span>}
                   <span className="mb-2 mt-2 block font-serif text-xl font-semibold leading-tight text-[#590f1e] sm:text-2xl">{item.title}</span>
                 </button>
                 <a href={"https://wa.me/918595355297?text=" + encodeURIComponent("Hello, I would like to discuss this style: " + item.title)}

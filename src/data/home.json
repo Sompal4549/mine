@@ -21,8 +21,8 @@
         "title": "Your Choice,",
         "highlight": "Our Craftsmanship.",
         "description": "Three generations of honest guidance, traditional craftsmanship and personal attention for every family.",
-        "image": "/images/home/bridal-heritage.webp",
-        "imageAlt": "Heritage bridal jewellery with layered gold necklaces",
+        "image": "/images/gallery/real-rani-haar.jpg",
+        "imageAlt": "22K Gold Heritage Rani Haar with floral filigree and droplet fringe",
         "primaryCta": { "label": "Discover Our Story", "href": "/about" },
         "secondaryCta": { "label": "Meet the Family", "href": "/contact" },
         "meta": "Founded in 1966"
@@ -33,9 +33,9 @@
         "title": "Jewellery for",
         "highlight": "Every Occasion.",
         "description": "Explore bridal sets, traditional heirlooms, daily-wear essentials, regional designs and personalised pieces for women, men, girls and children.",
-        "image": "/images/home/polki.webp",
-        "imageAlt": "Polki-inspired Indian jewellery collection",
-        "fit": "contain",
+        "image": "/images/gallery/real-gold-choker.jpg",
+        "imageAlt": "22K Gold Bridal Choker with intricate filigree and pyramid drops",
+        "fit": "cover",
         "primaryCta": { "label": "Explore Collections", "href": "/collections" },
         "secondaryCta": { "label": "Browse Gallery", "href": "/gallery" },
         "meta": "Women · Men · Girls · Children"
