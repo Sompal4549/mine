@@ -18,11 +18,12 @@ function escapeHtml(text: string): string {
 }
 
 function createTransporter() {
-  const host = serverEnv("SMTP_HOST", "NEXT_PUBLIC_SMTP_HOST");
-  const port = parseInt(serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT") || "587", 10);
-  const secure = serverEnv("SMTP_SECURE", "NEXT_PUBLIC_SMTP_SECURE") === "true";
-  const user = serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
-  const pass = serverEnv("SMTP_PASS", "NEXT_PUBLIC_SMTP_PASS");
+  const host = serverEnv("SMTP_HOST", "NEXT_PUBLIC_SMTP_HOST")?.trim();
+  const port = parseInt((serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT") || "587").trim(), 10);
+  const secure = serverEnv("SMTP_SECURE", "NEXT_PUBLIC_SMTP_SECURE")?.trim() === "true";
+  const user = serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER")?.trim();
+  // Strip spaces from Gmail App Passwords (Google displays them as "xxxx xxxx xxxx xxxx")
+  const pass = serverEnv("SMTP_PASS", "NEXT_PUBLIC_SMTP_PASS")?.replace(/\s+/g, "");
   if (!host || !user || !pass) {
     throw new Error("SMTP credentials are not configured in environment variables.");
   }

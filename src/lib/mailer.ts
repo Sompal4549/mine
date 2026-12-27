@@ -10,11 +10,12 @@ function serverEnv(name: string, legacyName: string): string | undefined {
   return process.env[name] ?? process.env[legacyName];
 }
 
-const smtpHost = serverEnv("SMTP_HOST", "NEXT_PUBLIC_SMTP_HOST");
-const smtpPort = serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT");
-const smtpSecure = serverEnv("SMTP_SECURE", "NEXT_PUBLIC_SMTP_SECURE");
-const smtpUser = serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
-const smtpPass = serverEnv("SMTP_PASS", "NEXT_PUBLIC_SMTP_PASS");
+const smtpHost = serverEnv("SMTP_HOST", "NEXT_PUBLIC_SMTP_HOST")?.trim();
+const smtpPort = serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT")?.trim();
+const smtpSecure = serverEnv("SMTP_SECURE", "NEXT_PUBLIC_SMTP_SECURE")?.trim();
+const smtpUser = serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER")?.trim();
+// Strip spaces from Gmail App Passwords (Google displays them as "xxxx xxxx xxxx xxxx")
+const smtpPass = serverEnv("SMTP_PASS", "NEXT_PUBLIC_SMTP_PASS")?.replace(/\s+/g, "");
 
 const transporter = nodemailer.createTransport({
   host: smtpHost,
