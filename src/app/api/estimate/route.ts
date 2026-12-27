@@ -9,7 +9,7 @@ import {
   parseMetalRatesResponse,
 } from "@/lib/pricing";
 import { STORE_BRANCHES, INDIAN_STATES, type InvoiceLineItem, type InvoicePayload } from "@/lib/invoice-types";
-import { sendInvoiceOrEstimateEmail } from "@/lib/invoice-email";
+import { sendInvoiceOrEstimateEmail, sendAdminEstimateNotification } from "@/lib/invoice-email";
 
 const RATE_LIMIT = { limit: 6, windowMs: 60_000 };
 const MAX_ITEMS = 30;
@@ -165,8 +165,17 @@ export async function POST(request: NextRequest) {
         "1. This is an official price estimate, not a tax invoice. 2. Making charges and final weight may vary slightly upon customization or sizing. 3. All gold ornaments are BIS Hallmarked.",
     };
 
-    await sendInvoiceOrEstimateEmail(payload, true);
-    return NextResponse.json({ success: true, estimateNumber: estNo });
+    // Send customer estimate (without self-CC) + dedicated Admin Alert email so
+    // Gmail/Outlook deliver a separate inbox alert with customer details & Reply-To.
+    await sendInvoiceOrEstimateEmail(payload, false);
+    let adminNotified = false;
+    try {
+      const adminRes = await sendAdminEstimateNotification(payload);
+      adminNotified = !adminRes.skipped;
+    } catch (adminErr) {
+      console.error("[estimate] Failed to send admin notification:", adminErr);
+    }
+    return NextResponse.json({ success: true, estimateNumber: estNo, adminNotified });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Could not send estimate email.";
     return NextResponse.json({ error: msg }, { status: 500 });

@@ -1,4 +1,4 @@
-import { buildInvoiceEmailHtml } from "./invoice-email";
+import { buildInvoiceEmailHtml, buildAdminEstimateNotificationHtml } from "./invoice-email";
 import type { InvoicePayload } from "./invoice-types";
 
 const basePayload: InvoicePayload = {
@@ -61,5 +61,16 @@ describe("buildInvoiceEmailHtml", () => {
     expect(html).toContain("IGST (3.0%)");
     expect(html).toContain("SSJ/EST/26-1001");
     expect(html).toContain("PRICE ESTIMATE / QUOTATION");
+  });
+
+  it("includes admin lead alert banner, Reply/WhatsApp links, and escaped details", () => {
+    const html = buildAdminEstimateNotificationHtml(basePayload);
+    expect(html).toContain("Admin Alert");
+    expect(html).toContain("New Customer Estimate Request");
+    expect(html).toContain("Reply to Customer");
+    expect(html).toContain("https://wa.me/919999900000");
+    expect(html).not.toContain("<script>");
+    expect(html).toContain("&lt;script&gt;");
+    expect(html).toContain("SSJ/EST/26-1001");
   });
 });

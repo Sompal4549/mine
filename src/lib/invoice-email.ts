@@ -228,6 +228,53 @@ export function buildInvoiceEmailHtml(
 </html>`;
 }
 
+function buildLogoAttachments() {
+  const pubDir = path.join(process.cwd(), "public");
+  const attachments: Array<{ filename: string; path: string; cid: string }> = [];
+  const markPath = path.join(pubDir, "brand-mark-logo.png");
+  const wordPath = path.join(pubDir, "shri-swami-gold-logo.png");
+  if (fs.existsSync(markPath)) attachments.push({ filename: "brand-mark.png", path: markPath, cid: "ssj-logo-mark" });
+  if (fs.existsSync(wordPath)) attachments.push({ filename: "shri-swami-gold.png", path: wordPath, cid: "ssj-logo-wordmark" });
+  return attachments;
+}
+
+export function buildAdminEstimateNotificationHtml(payload: InvoicePayload): string {
+  const totals = calcInvoiceTotals(payload);
+  const phoneDigits = (payload.customerPhone || "").replace(/\D/g, "");
+  const waHref =
+    phoneDigits.length >= 10
+      ? `https://wa.me/${phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits}?text=${encodeURIComponent(
+          `Hello ${payload.customerName}, thank you for requesting estimate ${payload.docNumber} (${formatINR(totals.grandTotal)}) from Shri Swami Jewellers. How can we assist you?`
+        )}`
+      : "";
+  const estimateHtml = buildInvoiceEmailHtml(payload);
+  const leadBanner = `
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" align="center" style="max-width:740px;margin:0 auto 14px auto;border-collapse:collapse;background-color:#fff8e8;border:2px solid #986530;">
+    <tr>
+      <td style="padding:14px 20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#241B19;">
+        <div style="font-size:10px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#986530;">Admin Alert &middot; New Customer Estimate Request</div>
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:bold;color:#590f1e;margin-top:4px;">${escapeHtml(payload.docNumber)} &mdash; ${formatINR(totals.grandTotal)}</div>
+        <div style="margin-top:8px;">
+          <strong>Customer:</strong> ${escapeHtml(payload.customerName)}<br/>
+          <strong>Email:</strong> <a href="mailto:${escapeHtml(payload.customerEmail)}" style="color:#590f1e;">${escapeHtml(payload.customerEmail)}</a><br/>
+          <strong>Phone:</strong> ${escapeHtml(payload.customerPhone || "—")}<br/>
+          <strong>State / GST:</strong> ${escapeHtml(payload.customerState)} (${payload.supplyType === "intra" ? "CGST 1.5% + SGST 1.5%" : "IGST 3.0%"})<br/>
+          <strong>Items:</strong> ${payload.items.length} line item(s) &middot; Total Net Wt: ${totals.totalNetWeight.toFixed(2)} g
+        </div>
+        <div style="margin-top:10px;">
+          <a href="mailto:${escapeHtml(payload.customerEmail)}?subject=${encodeURIComponent(`Re: Price Estimate ${payload.docNumber}`)}" style="display:inline-block;background-color:#590f1e;color:#ffffff;text-decoration:none;font-size:11px;font-weight:bold;padding:7px 12px;margin-right:8px;">Reply to Customer</a>
+          ${waHref ? `<a href="${escapeHtml(waHref)}" style="display:inline-block;background-color:#15803d;color:#ffffff;text-decoration:none;font-size:11px;font-weight:bold;padding:7px 12px;">Message on WhatsApp</a>` : ""}
+        </div>
+      </td>
+    </tr>
+  </table>`;
+
+  return estimateHtml.replace(
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" align="center" style="max-width:740px;margin:0 auto;border-collapse:collapse;background-color:#ffffff;border:2px solid #C6A15B;">',
+    `${leadBanner}<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" align="center" style="max-width:740px;margin:0 auto;border-collapse:collapse;background-color:#ffffff;border:2px solid #C6A15B;">`
+  );
+}
+
 export async function sendInvoiceOrEstimateEmail(payload: InvoicePayload, ccAdmin = true) {
   const transporter = createTransporter();
   const fromName = serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers";
@@ -235,13 +282,7 @@ export async function sendInvoiceOrEstimateEmail(payload: InvoicePayload, ccAdmi
   const adminEmail = serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL");
   const docLabel = payload.docType === "estimate" ? "Price Estimate" : "Tax Invoice";
   const html = buildInvoiceEmailHtml(payload);
-
-  const pubDir = path.join(process.cwd(), "public");
-  const attachments: Array<{ filename: string; path: string; cid: string }> = [];
-  const markPath = path.join(pubDir, "brand-mark-logo.png");
-  const wordPath = path.join(pubDir, "shri-swami-gold-logo.png");
-  if (fs.existsSync(markPath)) attachments.push({ filename: "brand-mark.png", path: markPath, cid: "ssj-logo-mark" });
-  if (fs.existsSync(wordPath)) attachments.push({ filename: "shri-swami-gold.png", path: wordPath, cid: "ssj-logo-wordmark" });
+  const attachments = buildLogoAttachments();
 
   const info = await transporter.sendMail({
     from: `"${fromName}" <${fromEmail}>`,
@@ -253,4 +294,31 @@ export async function sendInvoiceOrEstimateEmail(payload: InvoicePayload, ccAdmi
   });
 
   return { messageId: info.messageId };
+}
+
+/**
+ * Sends a dedicated Admin Alert email whenever a customer generates an estimate
+ * from a product page or cart. Uses a distinct subject & Reply-To header so
+ * Gmail/Outlook reliably deliver it to the admin inbox (even when ADMIN_EMAIL
+ * matches SMTP_USER, where self-CC threads are otherwise collapsed into Sent).
+ */
+export async function sendAdminEstimateNotification(payload: InvoicePayload) {
+  const adminEmail = serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
+  if (!adminEmail) return { skipped: true as const };
+
+  const transporter = createTransporter();
+  const fromName = serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers";
+  const fromEmail = serverEnv("SMTP_FROM_EMAIL", "NEXT_PUBLIC_SMTP_FROM_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
+  const totals = calcInvoiceTotals(payload);
+
+  const info = await transporter.sendMail({
+    from: `"${fromName} Alerts" <${fromEmail}>`,
+    to: adminEmail,
+    replyTo: payload.customerEmail,
+    subject: `[New Estimate] ${payload.docNumber} — ${payload.customerName} (${formatINR(totals.grandTotal)})`,
+    html: buildAdminEstimateNotificationHtml(payload),
+    attachments: buildLogoAttachments(),
+  });
+
+  return { messageId: info.messageId, skipped: false as const };
 }
