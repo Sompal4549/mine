@@ -43,31 +43,31 @@ const categoryAliases = new Map([
 const categories = [...galleryData.categories, { id: "traditional", label: "Traditional" }];
 
 const CATEGORY_HERO_IMAGES: Record<string, string> = {
-  bridal: "/images/home/bridal.webp",
-  necklaces: "/images/home/polki.webp",
-  chokers: "/images/home/polki.webp",
-  earrings: "/images/services/jhumka-design.webp",
-  bangles: "/images/home/bangles.webp",
-  rings: "/images/home/ring.webp",
-  pendants: "/images/gallery/design-5.webp",
-  mangalsutra: "/images/services/chain-making.webp",
-  "bridal-accessories": "/images/gallery/gal-gold-nosepin.jpg",
-  nosepins: "/images/gallery/gal-gold-nosepin.jpg",
-  chains: "/images/gallery/gal-gold-chain.jpg",
-  kundan: "/images/home/polki.webp",
-  temple: "/images/home/temple.webp",
-  diamond: "/images/home/ring.webp",
-  gemstone: "/images/services/emerald-collar.webp",
-  silver: "/images/gallery/gal-silver-payal.jpg",
-  mens: "/images/home/bangles.webp",
-  kids: "/images/home/bangles.webp",
+  bridal: "/images/gallery/real-916-medallion-campaign.jpg",
+  necklaces: "/images/gallery/real-kanthi-meenakari.jpg",
+  chokers: "/images/gallery/real-gold-choker.jpg",
+  earrings: "/images/gallery/real-earrings-3tier-jhumka.jpg",
+  bangles: "/images/gallery/real-silver-kada-campaign.jpg",
+  rings: "/images/gallery/real-ring-filigree-beaded.jpg",
+  pendants: "/images/gallery/real-gold-pendant.jpg",
+  mangalsutra: "/images/gallery/real-mangalsutra-campaign.jpg",
+  "bridal-accessories": "/images/gallery/real-tikka-crescent-star.jpg",
+  nosepins: "/images/gallery/real-nath-peacock.jpg",
+  chains: "/images/gallery/real-rani-haar.jpg",
+  kundan: "/images/gallery/real-choker-meenakari.jpg",
+  temple: "/images/gallery/real-pendant-durga-campaign.jpg",
+  diamond: "/images/gallery/real-gold-ring.jpg",
+  gemstone: "/images/gallery/real-kanthi-meenakari.jpg",
+  silver: "/images/gallery/real-silver-payal-campaign.jpg",
+  mens: "/images/gallery/real-mens-om-ring.jpg",
+  kids: "/images/gallery/real-ring-daisy.jpg",
 };
 
 const AUDIENCE_HERO_IMAGES: Record<string, string> = {
-  women: "/images/home/bridal.webp",
-  men: "/images/home/bangles.webp",
-  girls: "/images/services/jhumka-design.webp",
-  children: "/images/home/bangles.webp",
+  women: "/images/gallery/real-kanthi-meenakari.jpg",
+  men: "/images/gallery/real-mens-om-ring.jpg",
+  girls: "/images/gallery/real-gold-earrings.jpg",
+  children: "/images/gallery/real-ring-daisy.jpg",
 };
 
 export default function GalleryView({ category = "all", audience = "" }: { category?: string; audience?: string }) {
@@ -78,7 +78,10 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
   const activeCategory = categories.some(c => c.id === initial) ? initial : "all";
   const activeCategoryLabel = categories.find(c => c.id === activeCategory)?.label ?? "Jewellery";
   const audienceLabel = activeAudience ? activeAudience.charAt(0).toUpperCase() + activeAudience.slice(1) : "";
-  const heroImage = CATEGORY_HERO_IMAGES[activeCategory] ?? AUDIENCE_HERO_IMAGES[activeAudience] ?? "/images/services/emerald-collar.webp";
+  const heroImage =
+    activeAudience === "men" || activeAudience === "girls" || activeAudience === "children"
+      ? AUDIENCE_HERO_IMAGES[activeAudience]
+      : CATEGORY_HERO_IMAGES[activeCategory] ?? AUDIENCE_HERO_IMAGES[activeAudience] ?? "/images/gallery/real-rani-haar.jpg";
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
@@ -191,8 +194,8 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
             {filteredItems.map((item, idx) => (
               <article key={item.id} className="flex flex-col items-start">
                 <button className="group w-full text-left" onClick={() => { setLightboxIndex(idx); setLightboxOpen(true); }}>
-                  <span className="relative block aspect-[3/2] overflow-hidden rounded-md bg-[#f9f2e7]">
-                    <Image src={item.image} alt="" fill unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-[#2a0610]">
+                    <Image src={item.image} alt="" fill unoptimized className="object-contain p-1.5 motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
                   </span>
                   <span className="mb-2 mt-2 block font-serif text-xl font-semibold leading-tight text-[#590f1e] sm:text-2xl">{item.title}</span>
                 </button>

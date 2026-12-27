@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -11,22 +11,22 @@ export default function PremiumCollections() {
       </p>
       <div className="mx-auto mt-8 grid max-w-6xl grid-cols-3 gap-x-3 gap-y-8 sm:grid-cols-4 md:grid-cols-6 md:gap-6">
         {[
-          ["bridal", "Bridal Sets", "bridal"],
-          ["necklaces", "Necklace Sets", "necklace"],
-          ["earrings", "Jhumkas & Earrings", "jhumkas"],
-          ["bangles", "Bangles & Kadas", "bangles"],
-          ["rings", "Rings", "ring"],
-          ["pendants", "Pendants & Lockets", "polki"],
-          ["mangalsutra", "Mangalsutra", "necklace"],
-          ["bridal-accessories", "Maang Tikka & Nath", "bridal"],
-          ["nosepins", "Nose Pins", "ring"],
-          ["chains", "Gold Chains", "necklace"],
-          ["silver", "Silver & Payal", "payal"],
-          ["mens", "Men's Jewellery", "bangles"],
+          ["bridal", "Bridal Sets", "/images/gallery/real-gold-choker.jpg"],
+          ["necklaces", "Necklace Sets", "/images/gallery/real-rani-haar.jpg"],
+          ["earrings", "Jhumkas & Earrings", "/images/gallery/real-gold-earrings.jpg"],
+          ["bangles", "Bangles & Kadas", "/images/gallery/real-silver-kada.jpg"],
+          ["rings", "Rings", "/images/gallery/real-gold-ring.jpg"],
+          ["pendants", "Pendants & Lockets", "/images/gallery/real-gold-pendant.jpg"],
+          ["mangalsutra", "Mangalsutra", "/images/gallery/real-mangalsutra-fan.jpg"],
+          ["bridal-accessories", "Maang Tikka & Nath", "/images/gallery/real-tikka-crescent-star.jpg"],
+          ["nosepins", "Nose Pins", "/images/gallery/real-nath-peacock.jpg"],
+          ["chains", "Gold Chains", "/images/gallery/real-rani-haar.jpg"],
+          ["silver", "Silver & Payal", "/images/gallery/real-silver-payal-campaign.jpg"],
+          ["mens", "Men's Jewellery", "/images/gallery/real-mens-om-ring.jpg"],
         ].map(([id, label, photo]) => (
           <Link key={id} href={`/collections/women/${id}`} className="group text-[#590f1e]">
             <div className="relative mb-3 aspect-square overflow-hidden rounded-full ring-1 ring-[#d4b583] ring-offset-4 ring-offset-[#fbf6ee]">
-              <Image src={`/images/home/${photo}.webp`} alt="" fill quality={92} sizes="(max-width:768px) 32vw, 180px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+              <Image src={photo} alt="" fill unoptimized sizes="(max-width:768px) 32vw, 180px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
             </div>
             <span className="font-serif text-lg font-semibold md:text-xl">{label}</span>
           </Link>

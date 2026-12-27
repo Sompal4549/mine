@@ -124,7 +124,7 @@ export default function ContactView() {
 
   return (
     <div className="w-full text-[#544038] bg-[#fafaf9]">
-      <EditorialHero image="/images/home/sketch.webp" eyebrow={contactData.hero.sectionSubtitle} title={contactData.hero.title} description={contactData.hero.description}>
+      <EditorialHero image="/images/gallery/real-gold-choker.jpg" eyebrow={contactData.hero.sectionSubtitle} title={contactData.hero.title} description={contactData.hero.description}>
         <a href="#contact-form" className="bg-[#590f1e] px-5 py-4 text-sm font-semibold text-white">Send a message</a>
         <a href="#visit" className="py-3 font-semibold text-[#590f1e] underline">Plan a visit</a>
       </EditorialHero>

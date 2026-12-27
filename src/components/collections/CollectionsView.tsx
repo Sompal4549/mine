@@ -190,17 +190,17 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
                     className="grid items-center gap-8 md:grid-cols-12 lg:gap-14"
                   >
                     <div
-                      className={`group overflow-hidden bg-[#f8f1e6] md:col-span-7 ${
+                      className={`group overflow-hidden bg-[#2a0610] md:col-span-7 ${
                         isReversed ? "md:order-2" : ""
                       }`}
                     >
-                      <Link href={targetHref} className="relative block aspect-[16/10] w-full overflow-hidden">
+                      <Link href={targetHref} className="relative block aspect-[4/3] w-full overflow-hidden">
                         <Image
                           src={col.image}
                           alt={col.name}
                           fill
                           unoptimized
-                          className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.1] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
+                          className="object-contain p-2 brightness-[1.03] contrast-[1.04] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
                         />
                       </Link>
                     </div>
@@ -260,14 +260,14 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
                       <div>
                         <Link
                           href={targetHref}
-                          className="relative block aspect-[4/3] w-full overflow-hidden bg-[#f8f1e6]"
+                          className="relative block aspect-[4/3] w-full overflow-hidden bg-[#2a0610]"
                         >
                           <Image
                             src={col.image}
                             alt={col.name}
                             fill
                             unoptimized
-                            className="object-cover brightness-[1.04] contrast-[1.05] saturate-[1.1] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
+                            className="object-contain p-2 brightness-[1.03] contrast-[1.04] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
                           />
                         </Link>
                         <p className="mt-4 text-[11px] font-semibold uppercase tracking-[.18em] text-[#855725]">
@@ -373,7 +373,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
       <section className="grid items-center bg-[#f9f2e7] md:grid-cols-2">
         <div className="relative aspect-[3/2] md:h-full md:aspect-auto">
           <Image
-            src="/images/home/temple.webp"
+            src="/images/gallery/real-rani-haar.jpg"
             unoptimized
             fill
             alt="Traditional handcrafted Indian gold jewellery"
