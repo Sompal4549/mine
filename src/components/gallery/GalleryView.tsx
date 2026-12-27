@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import EditorialHero from "@/components/common/EditorialHero";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Play, Image as ImageIcon, PlayCircle, MessageCircle } from "lucide-react";
 import galleryData from "@/data/gallery.json";
@@ -64,10 +65,10 @@ const CATEGORY_HERO_IMAGES: Record<string, string> = {
 };
 
 const AUDIENCE_HERO_IMAGES: Record<string, string> = {
-  women: "/images/gallery/real-kanthi-meenakari.jpg",
-  men: "/images/gallery/real-mens-om-ring.jpg",
-  girls: "/images/gallery/real-gold-earrings.jpg",
-  children: "/images/gallery/real-ring-daisy.jpg",
+  women: "/images/collection-heroes/women-model-hero.png",
+  men: "/images/collection-heroes/mens-model-hero.png",
+  girls: "/images/collection-heroes/girls-model-hero.png",
+  children: "/images/collection-heroes/children-model-hero.png",
 };
 
 export default function GalleryView({ category = "all", audience = "" }: { category?: string; audience?: string }) {
@@ -87,10 +88,12 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState<GalleryVideo | null>(null);
 
-  // Filter items based on active category
-  const filteredItems = galleryData.items.filter((item) => {
+  // Filter items based on audience first, then category. If a category has no
+  // audience-specific products yet, show that audience's featured designs so
+  // every collection route remains useful instead of rendering an empty page.
+  const audienceItems = galleryData.items.filter((item) => {
     const tags = item.tags ?? [];
-    const isAudienceMatch = !activeAudience || (
+    return !activeAudience || (
       activeAudience === "men"
         ? tags.includes("mens")
         : activeAudience === "girls"
@@ -99,12 +102,16 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
             ? tags.includes("children") || tags.includes("kids")
             : tags.includes("women") || !tags.some(tag => ["mens", "girls", "children", "kids"].includes(tag))
     );
+  });
 
-    if (!isAudienceMatch) return false;
+  const categoryItems = audienceItems.filter((item) => {
+    const tags = item.tags ?? [];
     if (activeCategory === "all") return true;
     if (activeCategory === "traditional") return ["bridal", "bangles", "earrings", "necklaces"].includes(item.category);
     return tags.includes(activeCategory) || item.category === activeCategory;
   });
+
+  const filteredItems = categoryItems.length > 0 ? categoryItems : audienceItems;
 
   const changeCategory = (id: string) => {
     setLightboxOpen(false);
@@ -195,10 +202,13 @@ export default function GalleryView({ category = "all", audience = "" }: { categ
               <article key={item.id} className="flex flex-col items-start">
                 <button className="group w-full text-left" onClick={() => { setLightboxIndex(idx); setLightboxOpen(true); }}>
                   <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-[#2a0610]">
-                    <Image src={item.image} alt="" fill unoptimized className="object-contain p-1.5 motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+                    <Image src={(item as typeof item & { modelImage?: string }).modelImage ?? item.image} alt="" fill unoptimized className="object-contain p-1.5 motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
                   </span>
                   <span className="mb-2 mt-2 block font-serif text-xl font-semibold leading-tight text-[#590f1e] sm:text-2xl">{item.title}</span>
                 </button>
+                <Link href={`/product/${item.id}`} className="mb-1 text-xs font-semibold uppercase tracking-[.14em] text-[#986530] hover:underline">
+                  View product
+                </Link>
                 <a href={"https://wa.me/918595355297?text=" + encodeURIComponent("Hello, I would like to discuss this style: " + item.title)}
                   className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#590f1e] hover:underline">
                   <MessageCircle size={16} /> Discuss design

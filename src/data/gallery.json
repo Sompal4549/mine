@@ -512,7 +512,9 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real/real-choker-filigree-piece.webp",
+      "image": "/images/gallery/premium/real-choker-filigree-piece-model.png",
+      "modelImage": "/images/gallery/premium/real-choker-filigree-piece-model.png",
+      "standImage": "/images/gallery/premium/real-choker-filigree-piece-stand.png",
       "description": "Traditional 22K gold bridal choker necklace with intricate filigree work."
     },
     {
@@ -524,7 +526,7 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real/real-choker-lattice-drop.webp",
+      "image": "/images/gallery/premium/real-choker-lattice-drop-premium.png",
       "description": "Traditional 22K gold bridal choker necklace with intricate filigree work."
     },
     {
@@ -536,7 +538,7 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real/real-choker-three-medallion.webp",
+      "image": "/images/gallery/premium/real-choker-three-medallion-premium.png",
       "description": "Traditional 22K gold bridal choker necklace with intricate filigree work."
     },
     {
@@ -898,7 +900,7 @@
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real/real-locket-leaf-1.webp",
+      "image": "/images/gallery/real/real-locket-leaf-1-premium.png",
       "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
     },
     {

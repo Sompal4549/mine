@@ -22,9 +22,11 @@ export default function PremiumCollections() {
           ["nosepins", "Nose Pins", "/images/gallery/real-nath-peacock.jpg"],
           ["chains", "Gold Chains", "/images/gallery/real-rani-haar.jpg"],
           ["silver", "Silver & Payal", "/images/gallery/real-silver-payal-campaign.jpg"],
-          ["mens", "Men's Jewellery", "/images/gallery/real-mens-om-ring.jpg"],
+          ["mens", "Men's Jewellery", "/images/collection-heroes/mens-model-hero.png"],
+          ["girls", "Girls' Jewellery", "/images/collection-heroes/girls-model-hero.png"],
+          ["children", "Children's Jewellery", "/images/collection-heroes/children-model-hero.png"],
         ].map(([id, label, photo]) => (
-          <Link key={id} href={`/collections/women/${id}`} className="group text-[#590f1e]">
+          <Link key={id} href={`/collections/${id === "mens" ? "men" : id === "kids" || id === "children" ? "children" : id === "girls" ? "girls" : "women"}/${id}`} className="group text-[#590f1e]">
             <div className="relative mb-3 aspect-square overflow-hidden rounded-full ring-1 ring-[#d4b583] ring-offset-4 ring-offset-[#fbf6ee]">
               <Image src={photo} alt="" fill unoptimized sizes="(max-width:768px) 32vw, 180px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
             </div>
