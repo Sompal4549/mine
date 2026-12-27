@@ -130,7 +130,7 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
         aria-label="Service quick links"
         className="border-b border-[#e9dcc8] bg-[#fbf5ea]"
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 grid-cols-2 py-2 md:grid-cols-4 md:py-4">
           {[
             { icon: ArrowLeft, label: "All Services", href: "/services" },
             { icon: ShieldCheck, label: "100% BIS Hallmarked", href: "/trust-centre" },
@@ -151,8 +151,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 3. SPECIFIC SERVICE CONTENT */}
       {isCustomDesign && (
-        <section className="bg-white px-5 py-14 lg:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12 lg:gap-16">
+        <section className="bg-white py-14 lg:py-20">
+          <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 items-center gap-10 md:grid-cols-12 lg:gap-16">
             <div className="space-y-5 md:col-span-6">
               <p className={eyebrow}>Bespoke Creation</p>
               <h2 className={heading}>{data.introHeading}</h2>
@@ -199,8 +199,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
       )}
 
       {isRepair && (
-        <section className="bg-white px-5 py-14 lg:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12 lg:gap-14">
+        <section className="bg-white py-14 lg:py-20">
+          <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 items-center gap-10 md:grid-cols-12 lg:gap-14">
             <div className="space-y-6 md:col-span-6">
               <div>
                 <p className={eyebrow}>Precision Restoration</p>
@@ -250,8 +250,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
       )}
 
       {isCustomization && (
-        <section className="bg-white px-5 py-14 lg:py-20">
-          <div className="mx-auto max-w-6xl space-y-10">
+        <section className="bg-white py-14 lg:py-20">
+          <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14 space-y-10">
             <div className="text-center">
               <p className={eyebrow}>Why Choose Our Customization Service</p>
               <h2 className={`mt-2 ${heading}`}>{data.whyChooseCustomization.title}</h2>
@@ -286,8 +286,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
       )}
 
       {isMaking && (
-        <section className="bg-white px-5 py-14 lg:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12 lg:gap-16">
+        <section className="bg-white py-14 lg:py-20">
+          <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 items-center gap-10 md:grid-cols-12 lg:gap-16">
             <div className="space-y-5 md:col-span-6">
               <p className={eyebrow}>Hand-Forged Karigari</p>
               <h2 className={heading}>{data.introHeading}</h2>
@@ -334,8 +334,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
       )}
 
       {/* 4. 5-STEP ROYAL BURGUNDY PROCESS TIMELINE (Matches About Timeline) */}
-      <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-[#460b18] py-14 text-white lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
             {data.processSubtitle}
           </p>
@@ -375,8 +375,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 5. CURATED WORK GALLERY (Matches Collections & Home) */}
       {data.galleryImages && data.galleryImages.length > 0 && (
-        <section className="bg-[#f8f1e6] px-5 py-14 lg:py-20">
-          <div className="mx-auto max-w-6xl">
+        <section className="bg-[#f8f1e6] py-14 lg:py-20">
+          <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#e9dcc8] pb-5">
               <div>
                 <p className={eyebrow}>{data.gallerySubtitle}</p>
@@ -428,8 +428,8 @@ export default function ServiceDetailView({ data }: ServiceDetailViewProps) {
 
       {/* 6. WHY CHOOSE SHRI SWAMI JEWELLERS */}
       {data.whyChoosePillars && (
-        <section className="bg-white px-5 py-14 lg:py-20">
-          <div className="mx-auto max-w-6xl">
+        <section className="bg-white py-14 lg:py-20">
+          <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
             <div className="text-center">
               {data.whyChooseSubtitle && (
                 <p className={eyebrow}>{data.whyChooseSubtitle}</p>

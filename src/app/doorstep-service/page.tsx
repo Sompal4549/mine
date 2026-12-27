@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, FileText, MapPin, ShieldCheck, Wrench } from "lucide-react";
@@ -72,8 +73,8 @@ export default function DoorstepServicePage() {
         <Link href="/services/jewellery-repair" className="inline-flex min-h-11 items-center border-b border-[#986530] text-sm font-semibold text-[#590f1e]">View Repair Service</Link>
       </EditorialHero>
 
-      <section className="border-b border-[#e9dcc8] bg-[#fbf5ea] px-5 py-12 lg:py-16">
-        <div className="mx-auto max-w-6xl">
+      <section className="border-b border-[#e9dcc8] bg-[#fbf5ea] py-12 lg:py-16">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">How it works</p>
           <h2 className="mt-2 font-serif text-4xl font-semibold text-[#590f1e] lg:text-5xl">Safe, documented and area-aware</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
@@ -88,8 +89,8 @@ export default function DoorstepServicePage() {
         </div>
       </section>
 
-      <section id="request-service" className="scroll-mt-24 bg-white px-5 py-14 lg:py-20">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.05fr_.95fr]">
+      <section id="request-service" className="scroll-mt-24 bg-white py-14 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 items-start gap-10 lg:grid-cols-[1.05fr_.95fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">Before you book</p>
             <h2 className="mt-2 font-serif text-4xl font-semibold text-[#590f1e] lg:text-5xl">What stays at home and what goes to a workshop?</h2>
@@ -104,7 +105,9 @@ export default function DoorstepServicePage() {
 
             <p className="mt-6 text-xs leading-5 text-[#65564e]">Final scope, estimate, liability limits and workshop handover terms are confirmed with customer approval on the written job card.</p>
           </div>
-          <DoorstepRequestForm />
+          <Suspense fallback={<div className="border border-[#d8b778] bg-white p-7 text-sm text-[#65564e]">Loading booking form…</div>}>
+            <DoorstepRequestForm />
+          </Suspense>
         </div>
       </section>
 

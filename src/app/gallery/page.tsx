@@ -18,10 +18,30 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function GalleryPage({ searchParams }: {
-  searchParams: Promise<{ cat?: string | string[]; audience?: string | string[] }>;
+  searchParams: Promise<{
+    cat?: string | string[];
+    audience?: string | string[];
+    q?: string | string[];
+    purity?: string | string[];
+    price?: string | string[];
+    occasion?: string | string[];
+    sort?: string | string[];
+  }>;
 }) {
-  const { cat, audience } = await searchParams;
-  const category = typeof cat === "string" ? cat : "all";
-  const activeAudience = typeof audience === "string" ? audience : "";
-  return <GalleryView key={`${activeAudience}-${category}`} category={category} audience={activeAudience} />;
+  const sp = await searchParams;
+  const pick = (v?: string | string[], fallback = "") => (typeof v === "string" ? v : fallback);
+  const category = pick(sp.cat, "all");
+  const activeAudience = pick(sp.audience);
+  return (
+    <GalleryView
+      key={`${activeAudience}-${category}`}
+      category={category}
+      audience={activeAudience}
+      initialQuery={pick(sp.q)}
+      initialPurity={pick(sp.purity, "all")}
+      initialPrice={pick(sp.price, "all")}
+      initialOccasion={pick(sp.occasion, "all")}
+      initialSort={pick(sp.sort, "featured")}
+    />
+  );
 }

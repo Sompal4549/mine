@@ -3,7 +3,7 @@
     "sectionSubtitle": "OUR GALLERY",
     "title": "A Glimpse of Our Craftsmanship",
     "description": "Explore our jewellery collection, custom creations, traditional designs and real work from our workshop.",
-    "necklaceImage": "/images/gallery/real-rani-haar.jpg"
+    "necklaceImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp"
   },
   "categories": [
     {
@@ -97,6 +97,1023 @@
   ],
   "items": [
     {
+      "id": "real-nath-paisley-single",
+      "title": "Floral Paisley Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-paisley-single.webp",
+      "description": "Handcrafted 22K gold bridal nath nose ring with floral paisley filigree, enamel accents, and hanging bead drops.",
+      "standImage": "/images/gallery/real/real-nath-paisley-single.webp",
+      "realImage": "/images/gallery/real/real-nath-paisley-single.webp"
+    },
+    {
+      "id": "real-locket-kite-1",
+      "title": "Kite-Cut Engraved Gold Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women",
+        "girls",
+        "kids"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-kite-1-stand.webp",
+      "description": "Diamond/kite-shaped engraved 22K gold locket with beaded trim and hanging triple gold drops.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-kite-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-kite-1-model.webp",
+      "realImage": "/images/gallery/real/real-locket-kite-1.webp"
+    },
+    {
+      "id": "real-locket-heart-3",
+      "title": "Filigree Heart Gold Locket Pendant",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women",
+        "girls",
+        "kids"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-heart-3-stand.webp",
+      "description": "Classic heart-shaped engraved 22K gold locket pendant with scalloped beaded border and triple bead drops.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-heart-3-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-heart-3-model.webp",
+      "realImage": "/images/gallery/real/real-locket-heart-3.webp"
+    },
+    {
+      "id": "real-kanthi-collar-1",
+      "title": "22K Gold Heritage Kanthi Collar Necklace",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-kanthi-collar-1-stand.webp",
+      "description": "22K Gold Heritage Kanthi Collar Necklace featuring intricate heritage goldwork balanced for graceful bridal and festive drape.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-kanthi-collar-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-kanthi-collar-1-model.webp",
+      "realImage": "/images/gallery/real/real-kanthi-collar-1.webp"
+    },
+    {
+      "id": "real-mangalsutra-scalloped",
+      "title": "Scalloped Heritage Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-scalloped-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-scalloped-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-scalloped-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-scalloped.webp"
+    },
+    {
+      "id": "real-earrings-scalloped-5gm",
+      "title": "Scalloped Filigree 22K Gold Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-scalloped-5gm-stand.webp",
+      "description": "Handcrafted Scalloped Filigree 22K Gold Drop Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-scalloped-5gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-scalloped-5gm-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-scalloped-5gm.webp"
+    },
+    {
+      "id": "real-patta-necklace-fan",
+      "title": "22K Gold Patta Necklace with Fan Pendant",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-patta-necklace-fan-stand.webp",
+      "description": "22K Gold Patta Necklace with Fan Pendant featuring intricate heritage goldwork balanced for graceful bridal and festive drape.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-patta-necklace-fan-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-patta-necklace-fan-model.webp",
+      "realImage": "/images/gallery/real/real-patta-necklace-fan.webp"
+    },
+    {
+      "id": "real-patta-necklace-sunburst",
+      "title": "22K Gold Patta Necklace with Sunburst Pendant",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-patta-necklace-sunburst-stand.webp",
+      "description": "22K Gold Patta Necklace with Sunburst Pendant featuring intricate heritage goldwork balanced for graceful bridal and festive drape.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-patta-necklace-sunburst-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-patta-necklace-sunburst-model.webp",
+      "realImage": "/images/gallery/real/real-patta-necklace-sunburst.webp"
+    },
+    {
+      "id": "real-choker-filigree-piece",
+      "title": "Handcrafted Filigree 22K Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-choker-filigree-piece-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-choker-filigree-piece-model.webp",
+      "standImage": "/images/webp-100kb/gallery/premium/real-choker-filigree-piece-stand.webp",
+      "description": "Traditional 22K gold bridal choker necklace with intricate filigree work.",
+      "realImage": "/images/gallery/real/real-choker-filigree-piece.webp"
+    },
+    {
+      "id": "real-choker-lattice-drop",
+      "title": "Lattice-Drop Heritage 22K Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-choker-lattice-drop-stand.webp",
+      "description": "Traditional 22K gold bridal choker necklace with intricate filigree work.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-choker-lattice-drop-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-choker-lattice-drop-model.webp",
+      "realImage": "/images/gallery/real/real-choker-lattice-drop.webp"
+    },
+    {
+      "id": "real-choker-three-medallion",
+      "title": "Three-Medallion Bridal 22K Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-choker-three-medallion-stand.webp",
+      "description": "Traditional 22K gold bridal choker necklace with intricate filigree work.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-choker-three-medallion-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-choker-three-medallion-model.webp",
+      "realImage": "/images/gallery/real/real-choker-three-medallion.webp"
+    },
+    {
+      "id": "real-crescent-fan-haar",
+      "title": "22K Gold Crescent Fan Bridal Haar",
+      "category": "necklaces",
+      "tags": [
+        "necklaces",
+        "bridal",
+        "traditional",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-crescent-fan-haar-stand.webp",
+      "description": "22K Gold Crescent Fan Bridal Haar featuring intricate heritage goldwork balanced for graceful bridal and festive drape.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-crescent-fan-haar-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-crescent-fan-haar-model.webp",
+      "realImage": "/images/gallery/real/real-crescent-fan-haar.webp"
+    },
+    {
+      "id": "real-earrings-2tier-5gm",
+      "title": "Two-Tier Filigree 22K Gold Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-2tier-5gm-stand.webp",
+      "description": "Handcrafted Two-Tier Filigree 22K Gold Drop Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-2tier-5gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-2tier-5gm-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-2tier-5gm.webp"
+    },
+    {
+      "id": "real-earrings-3tier-7gm-1",
+      "title": "Three-Tier Classic 22K Gold Jhumka Drops",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-3tier-7gm-1-stand.webp",
+      "description": "Handcrafted Three-Tier Classic 22K Gold Jhumka Drops by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-3tier-7gm-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-3tier-7gm-1-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-3tier-7gm-1.webp"
+    },
+    {
+      "id": "real-earrings-3tier-7gm-2",
+      "title": "Three-Tier Floral 22K Gold Chandbali Drops",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-3tier-7gm-2-stand.webp",
+      "description": "Handcrafted Three-Tier Floral 22K Gold Chandbali Drops by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-3tier-7gm-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-3tier-7gm-2-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-3tier-7gm-2.webp"
+    },
+    {
+      "id": "real-earrings-3tier-glove",
+      "title": "Three-Tier Beaded Fringe 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-3tier-glove-stand.webp",
+      "description": "Handcrafted Three-Tier Beaded Fringe 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-3tier-glove-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-3tier-glove-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-3tier-glove.webp"
+    },
+    {
+      "id": "real-earrings-4tier-jhalar",
+      "title": "Four-Tier Bridal Jhalar 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-4tier-jhalar-stand.webp",
+      "description": "Handcrafted Four-Tier Bridal Jhalar 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-4tier-jhalar-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-4tier-jhalar-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-4tier-jhalar.webp"
+    },
+    {
+      "id": "real-earrings-bead-fringe",
+      "title": "Beaded Fringe Traditional 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-bead-fringe-stand.webp",
+      "description": "Handcrafted Beaded Fringe Traditional 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-bead-fringe-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-bead-fringe-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-bead-fringe.webp"
+    },
+    {
+      "id": "real-earrings-enamel-jhumka",
+      "title": "Meenakari Enamel Accent 22K Gold Jhumka",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-enamel-jhumka-stand.webp",
+      "description": "Handcrafted Meenakari Enamel Accent 22K Gold Jhumka by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-enamel-jhumka-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-enamel-jhumka-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-enamel-jhumka.webp"
+    },
+    {
+      "id": "real-earrings-floral-5gm",
+      "title": "Floral Motif Lightweight 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-floral-5gm-stand.webp",
+      "description": "Handcrafted Floral Motif Lightweight 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-floral-5gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-floral-5gm-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-floral-5gm.webp"
+    },
+    {
+      "id": "real-earrings-gandhi-1",
+      "title": "Classic Round Filigree 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-1-stand.webp",
+      "description": "Handcrafted Classic Round Filigree 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-1-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-gandhi-1.webp"
+    },
+    {
+      "id": "real-earrings-gandhi-2",
+      "title": "Scalloped Rim Heritage 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-2-stand.webp",
+      "description": "Handcrafted Scalloped Rim Heritage 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-2-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-gandhi-2.webp"
+    },
+    {
+      "id": "real-earrings-gandhi-3",
+      "title": "Traditional Carved Medallion 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-3-stand.webp",
+      "description": "Handcrafted Traditional Carved Medallion 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-3-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-3-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-gandhi-3.webp"
+    },
+    {
+      "id": "real-earrings-gandhi-4",
+      "title": "Vintage Drop Pattern 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-4-stand.webp",
+      "description": "Handcrafted Vintage Drop Pattern 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-4-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-4-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-gandhi-4.webp"
+    },
+    {
+      "id": "real-earrings-gandhi-5",
+      "title": "Ornate Bell Heritage 22K Gold Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-5-stand.webp",
+      "description": "Handcrafted Ornate Bell Heritage 22K Gold Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-5-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-gandhi-5-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-gandhi-5.webp"
+    },
+    {
+      "id": "real-earrings-heart-scroll",
+      "title": "Heart Scrollwork 22K Gold Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-heart-scroll-stand.webp",
+      "description": "Handcrafted Heart Scrollwork 22K Gold Drop Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-heart-scroll-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-heart-scroll-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-heart-scroll.webp"
+    },
+    {
+      "id": "real-earrings-paisley-jhumka",
+      "title": "Paisley Engraved 22K Gold Jhumka Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-paisley-jhumka-stand.webp",
+      "description": "Handcrafted Paisley Engraved 22K Gold Jhumka Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-paisley-jhumka-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-paisley-jhumka-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-paisley-jhumka.webp"
+    },
+    {
+      "id": "real-earrings-ribbed-7gm",
+      "title": "Ribbed Sunburst 22K Gold Statement Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-ribbed-7gm-stand.webp",
+      "description": "Handcrafted Ribbed Sunburst 22K Gold Statement Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-ribbed-7gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-ribbed-7gm-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-ribbed-7gm.webp"
+    },
+    {
+      "id": "real-earrings-round-5gm",
+      "title": "Circular Lattice 22K Gold Drop Earrings",
+      "category": "earrings",
+      "tags": [
+        "traditional",
+        "women",
+        "earrings"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-earrings-round-5gm-stand.webp",
+      "description": "Handcrafted Circular Lattice 22K Gold Drop Earrings by Shri Swami Jewellers, designed with traditional filigree detailing, crisp diamond-cut highlights, and balanced comfort for festive and bridal wear.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-earrings-round-5gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-earrings-round-5gm-model.webp",
+      "realImage": "/images/gallery/real/real-earrings-round-5gm.webp"
+    },
+    {
+      "id": "real-jhumka-filigree-8gm",
+      "title": "Filigree Dome 22K Gold Bridal Jhumka",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-jhumka-filigree-8gm.webp",
+      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing.",
+      "standImage": "/images/gallery/real/real-jhumka-filigree-8gm.webp",
+      "realImage": "/images/gallery/real/real-jhumka-filigree-8gm.webp"
+    },
+    {
+      "id": "real-jhumka-floral-8gm",
+      "title": "Floral Carved 22K Gold Bridal Jhumka",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-jhumka-floral-8gm-stand.webp",
+      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-jhumka-floral-8gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-jhumka-floral-8gm-model.webp",
+      "realImage": "/images/gallery/real/real-jhumka-floral-8gm.webp"
+    },
+    {
+      "id": "real-jhumka-scalloped-8gm",
+      "title": "Scalloped Bell 22K Gold Bridal Jhumka",
+      "category": "earrings",
+      "tags": [
+        "earrings",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-jhumka-scalloped-8gm-stand.webp",
+      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-jhumka-scalloped-8gm-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-jhumka-scalloped-8gm-model.webp",
+      "realImage": "/images/gallery/real/real-jhumka-scalloped-8gm.webp"
+    },
+    {
+      "id": "real-locket-bell-1",
+      "title": "Temple Bell Engraved 22K Gold Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-bell-1-stand.webp",
+      "description": "Temple Bell Engraved 22K Gold Locket shaped in luminous 22K gold with crisp engraving, ideal for daily wear chains and thoughtful gifting.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-bell-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-bell-1-model.webp",
+      "realImage": "/images/gallery/real/real-locket-bell-1.webp"
+    },
+    {
+      "id": "real-locket-heart-1",
+      "title": "Filigree Beaded Heart 22K Gold Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-heart-1-stand.webp",
+      "description": "Filigree Beaded Heart 22K Gold Locket shaped in luminous 22K gold with crisp engraving, ideal for daily wear chains and thoughtful gifting.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-heart-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-heart-1-model.webp",
+      "realImage": "/images/gallery/real/real-locket-heart-1.webp"
+    },
+    {
+      "id": "real-locket-heart-2",
+      "title": "Floral Engraved Heart 22K Gold Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-heart-2-stand.webp",
+      "description": "Floral Engraved Heart 22K Gold Locket shaped in luminous 22K gold with crisp engraving, ideal for daily wear chains and thoughtful gifting.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-heart-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-heart-2-model.webp",
+      "realImage": "/images/gallery/real/real-locket-heart-2.webp"
+    },
+    {
+      "id": "real-locket-leaf-2",
+      "title": "Engraved Leaf Motif 22K Gold Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-leaf-2-stand.webp",
+      "description": "Engraved Leaf Motif 22K Gold Locket shaped in luminous 22K gold with crisp engraving, ideal for daily wear chains and thoughtful gifting.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-leaf-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-leaf-2-model.webp",
+      "realImage": "/images/gallery/real/real-locket-leaf-2.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-1",
+      "title": "Traditional Filigree Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-1-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-1-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-1.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-2",
+      "title": "Crescent Scroll Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-2-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-2-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-2.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-3",
+      "title": "Floral Arch Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-3-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-3-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-3-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-3.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-4",
+      "title": "Lotus Drop Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-4-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-4-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-4-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-4.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-5",
+      "title": "Dual-Loop Heritage Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-5-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-5-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-5-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-5.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-6",
+      "title": "Peacock Feather Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-6-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-6-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-6-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-6.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-7",
+      "title": "Scalloped Fan Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-7-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-7-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-7-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-7.webp"
+    },
+    {
+      "id": "real-mangalsutra-design-8",
+      "title": "Ornate Temple Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-8-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-8-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-design-8-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-design-8.webp"
+    },
+    {
+      "id": "real-mangalsutra-enamel-drop",
+      "title": "Meenakari Enamel Drop Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-enamel-drop-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-enamel-drop-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-enamel-drop-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-enamel-drop.webp"
+    },
+    {
+      "id": "real-mangalsutra-floral-fan",
+      "title": "Floral Fan Filigree Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-floral-fan-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-floral-fan-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-floral-fan-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-floral-fan.webp"
+    },
+    {
+      "id": "real-mangalsutra-leaf-top",
+      "title": "Leaf-Crown Heritage Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-leaf-top-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-leaf-top-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-leaf-top-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-leaf-top.webp"
+    },
+    {
+      "id": "real-mangalsutra-vati-1",
+      "title": "Classic Double-Vati Gold Mangalsutra Pendant",
+      "category": "mangalsutra",
+      "tags": [
+        "mangalsutra",
+        "pendants",
+        "lightweight",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mangalsutra-vati-1-stand.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-vati-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mangalsutra-vati-1-model.webp",
+      "realImage": "/images/gallery/real/real-mangalsutra-vati-1.webp"
+    },
+    {
+      "id": "real-mens-ring-1",
+      "title": "Classic Signet 22K Gold Men's Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "mens"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mens-ring-1-stand.webp",
+      "description": "Classic Signet 22K Gold Men's Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mens-ring-1-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mens-ring-1-model.webp",
+      "realImage": "/images/gallery/real/real-mens-ring-1.webp"
+    },
+    {
+      "id": "real-mens-ring-2",
+      "title": "Textured Band 22K Gold Men's Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "mens"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mens-ring-2-stand.webp",
+      "description": "Textured Band 22K Gold Men's Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mens-ring-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mens-ring-2-model.webp",
+      "realImage": "/images/gallery/real/real-mens-ring-2.webp"
+    },
+    {
+      "id": "real-mens-ring-3",
+      "title": "Heritage Crest 22K Gold Men's Ring",
+      "category": "rings",
+      "tags": [
+        "rings",
+        "traditional",
+        "mens"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-mens-ring-3-stand.webp",
+      "description": "Heritage Crest 22K Gold Men's Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-mens-ring-3-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-mens-ring-3-model.webp",
+      "realImage": "/images/gallery/real/real-mens-ring-3.webp"
+    },
+    {
+      "id": "real-nath-cutwork-floral",
+      "title": "Cutwork Floral Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-cutwork-floral-stand.webp",
+      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-cutwork-floral-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-cutwork-floral-model.webp",
+      "realImage": "/images/gallery/real/real-nath-cutwork-floral.webp"
+    },
+    {
+      "id": "real-nath-floral-beaded",
+      "title": "Beaded Floral Rim Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-floral-beaded-stand.webp",
+      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-floral-beaded-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-floral-beaded-model.webp",
+      "realImage": "/images/gallery/real/real-nath-floral-beaded.webp"
+    },
+    {
+      "id": "real-nath-lightweight",
+      "title": "Lightweight Daily-Wear Gold Nose Ring",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-lightweight-stand.webp",
+      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-lightweight-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-lightweight-model.webp",
+      "realImage": "/images/gallery/real/real-nath-lightweight.webp"
+    },
+    {
+      "id": "real-nath-meenakari-18k",
+      "title": "Meenakari Enamel 18K Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-meenakari-18k-stand.webp",
+      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing.",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-meenakari-18k-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-meenakari-18k-model.webp",
+      "realImage": "/images/gallery/real/real-nath-meenakari-18k.webp"
+    },
+    {
+      "id": "real-locket-heart-4",
+      "title": "Scalloped Edge Heart 22K Gold Locket",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women",
+        "girls"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-locket-heart-4-stand.webp",
+      "standImage": "/images/webp-100kb/gallery/premium/real-locket-heart-4-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-locket-heart-4-model.webp",
+      "description": "Lightweight engraved gold locket pendant for daily wear.",
+      "realImage": "/images/gallery/real/real-locket-heart-4.webp"
+    },
+    {
+      "id": "real-nath-design-1",
+      "title": "Classic Crescent Filigree Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-design-1.webp",
+      "standImage": "/images/gallery/real/real-nath-design-1.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-design-1.webp"
+    },
+    {
+      "id": "real-nath-design-2",
+      "title": "Pearl-Drop Heritage Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-design-2-stand.webp",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-design-2-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-design-2-model.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-design-2.webp"
+    },
+    {
+      "id": "real-nath-design-3",
+      "title": "Floral Hoop Traditional Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-design-3-stand.webp",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-design-3-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-design-3-model.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-design-3.webp"
+    },
+    {
+      "id": "real-nath-design-4",
+      "title": "Beaded Fringe Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-design-4-stand.webp",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-design-4-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-design-4-model.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-design-4.webp"
+    },
+    {
+      "id": "real-nath-design-5",
+      "title": "Enamel Leaf Motif Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-design-5.webp",
+      "standImage": "/images/gallery/real/real-nath-design-5.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-design-5.webp"
+    },
+    {
+      "id": "real-nath-design-6",
+      "title": "Openwork Sunray Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/gallery/real/real-nath-design-6.webp",
+      "standImage": "/images/gallery/real/real-nath-design-6.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-design-6.webp"
+    },
+    {
+      "id": "real-nath-enamel-single",
+      "title": "Red Enamel Crescent Gold Bridal Nath",
+      "category": "nosepins",
+      "tags": [
+        "nosepins",
+        "bridal-accessories",
+        "bridal",
+        "women"
+      ],
+      "image": "/images/webp-100kb/gallery/premium/real-nath-enamel-single-stand.webp",
+      "standImage": "/images/webp-100kb/gallery/premium/real-nath-enamel-single-stand.webp",
+      "modelImage": "/images/webp-100kb/gallery/premium/real-nath-enamel-single-model.webp",
+      "description": "Handcrafted traditional gold bridal nath with filigree detailing.",
+      "realImage": "/images/gallery/real/real-nath-enamel-single.webp"
+    },
+    {
+      "id": "real-pendant-hanuman",
+      "title": "Lord Hanuman Embossed 22K Gold Pendant",
+      "category": "pendants",
+      "tags": [
+        "pendants",
+        "lightweight",
+        "women",
+        "mens"
+      ],
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798379364/shri-swami-jewellers/gallery/real-pendant-hanuman-campaign.webp",
+      "description": "Detailed Lord Hanuman embossed 22K gold devotional pendant suitable for men and women, finished with crisp hand engraving for daily faith and gifting.",
+      "realImage": "/images/gallery/real/real-pendant-hanuman.webp"
+    },
+    {
+      "id": "real-choker-meenakari",
+      "title": "Floral Studded Meenakari Gold Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women",
+        "kundan",
+        "gemstone"
+      ],
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378517/shri-swami-jewellers/gallery/real-choker-meenakari-campaign.webp",
+      "description": "Detailed gold choker with a central eight-petal flower, beaded rosette band, red enamel accents, and hanging ghungroo drops.",
+      "realImage": "/images/gallery/real/real-choker-meenakari.webp"
+    },
+    {
+      "id": "real-choker-leaf-pattern",
+      "title": "Leaf-Pattern Gold Floral Choker",
+      "category": "chokers",
+      "tags": [
+        "chokers",
+        "bridal",
+        "women",
+        "traditional"
+      ],
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378520/shri-swami-jewellers/gallery/real-choker-leaf-campaign.webp",
+      "description": "Traditional gold choker necklace featuring textured leaf links, an asymmetric floral accent, and delicate dangling drops.",
+      "realImage": "/images/gallery/real/real-choker-leaf-pattern.webp"
+    },
+    {
       "id": "real-silver-kada",
       "title": "92.5 Pure Silver Engraved Kada Collection",
       "category": "silver",
@@ -106,7 +1123,7 @@
         "bangles",
         "custom"
       ],
-      "image": "/images/gallery/real-silver-kada-campaign.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378529/shri-swami-jewellers/gallery/real-silver-kada-campaign.webp",
       "description": "Hand-engraved 92.5 pure silver kadas featuring traditional geometric patterns and sacred motifs for daily wear."
     },
     {
@@ -122,8 +1139,9 @@
         "gemstone",
         "diamond"
       ],
-      "image": "/images/gallery/real-kanthi-meenakari.jpg",
-      "description": "Traditional gold collar necklace richly detailed with meenakari enamel, an ornate semi-circular pendant, and teardrop drops."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378532/shri-swami-jewellers/gallery/real-kanthi-meenakari.webp",
+      "description": "Traditional gold collar necklace richly detailed with meenakari enamel, an ornate semi-circular pendant, and teardrop drops.",
+      "realImage": "/images/gallery/real/real-kanthi-meenakari.webp"
     },
     {
       "id": "real-ring-filigree-beaded",
@@ -134,8 +1152,9 @@
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real-ring-filigree-beaded.jpg",
-      "description": "Circular traditional gold cocktail ring featuring radial filigree work surrounded by a beaded medallion border."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378533/shri-swami-jewellers/gallery/real-ring-filigree-beaded.webp",
+      "description": "Circular traditional gold cocktail ring featuring radial filigree work surrounded by a beaded medallion border.",
+      "realImage": "/images/gallery/real/real-ring-filigree-beaded.webp"
     },
     {
       "id": "real-earrings-3tier-jhumka",
@@ -146,8 +1165,9 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real-earrings-3tier-jhumka.jpg",
-      "description": "Matching pair of long three-tiered crescent gold earrings accented with enamel flowers and dangling jhumka bells."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378536/shri-swami-jewellers/gallery/real-earrings-3tier-jhumka.webp",
+      "description": "Matching pair of long three-tiered crescent gold earrings accented with enamel flowers and dangling jhumka bells.",
+      "realImage": "/images/gallery/real/real-earrings-3tier-jhumka.webp"
     },
     {
       "id": "real-mangalsutra-meenakari-fringe",
@@ -160,8 +1180,9 @@
         "chains",
         "bridal"
       ],
-      "image": "/images/gallery/real-mangalsutra-campaign.jpg",
-      "description": "Gold mangalsutra pendant featuring twin chain loops, red enamel floral inlay, beaded trim, and dangling teardrop charms."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378539/shri-swami-jewellers/gallery/real-mangalsutra-campaign.webp",
+      "description": "Gold mangalsutra pendant featuring twin chain loops, red enamel floral inlay, beaded trim, and dangling teardrop charms.",
+      "realImage": "/images/gallery/real/real-mangalsutra-meenakari-fringe.webp"
     },
     {
       "id": "real-nath-peacock",
@@ -173,8 +1194,9 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real-nath-peacock.jpg",
-      "description": "Ornate gold bridal nath crafted with a peacock motif on an engraved crescent base and beaded top arc."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378542/shri-swami-jewellers/gallery/real-nath-peacock.webp",
+      "description": "Ornate gold bridal nath crafted with a peacock motif on an engraved crescent base and beaded top arc.",
+      "realImage": "/images/gallery/real/real-nath-peacock.webp"
     },
     {
       "id": "real-tikka-crescent-star",
@@ -185,8 +1207,9 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real-tikka-crescent-star.jpg",
-      "description": "Traditional gold maang tikka showcasing a crescent and star pendant with scalloped edges and hanging gold drops."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378544/shri-swami-jewellers/gallery/real-tikka-crescent-star.webp",
+      "description": "Traditional gold maang tikka showcasing a crescent and star pendant with scalloped edges and hanging gold drops.",
+      "realImage": "/images/gallery/real/real-tikka-crescent-star.webp"
     },
     {
       "id": "real-silver-payal-filigree",
@@ -199,8 +1222,9 @@
         "women",
         "kids"
       ],
-      "image": "/images/gallery/real-silver-payal-campaign.jpg",
-      "description": "Matching pair of intricate 92.5 silver anklets featuring scalloped filigree borders, tiny ghungroo clusters, and pink stone accents."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378547/shri-swami-jewellers/gallery/real-silver-payal-campaign.webp",
+      "description": "Matching pair of intricate 92.5 silver anklets featuring scalloped filigree borders, tiny ghungroo clusters, and pink stone accents.",
+      "realImage": "/images/gallery/real/real-silver-payal-filigree.webp"
     },
     {
       "id": "real-916-medallion-necklace",
@@ -213,8 +1237,9 @@
         "women",
         "custom"
       ],
-      "image": "/images/gallery/real-916-medallion-campaign.jpg",
-      "description": "Ornate 916 hallmark gold necklace featuring circular medallion and paisley filigree work with tiered teardrop tassels."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378549/shri-swami-jewellers/gallery/real-916-medallion-campaign.webp",
+      "description": "Ornate 916 hallmark gold necklace featuring circular medallion and paisley filigree work with tiered teardrop tassels.",
+      "realImage": "/images/gallery/real/real-916-medallion-necklace.webp"
     },
     {
       "id": "real-jhumka-paisley-8gm",
@@ -226,8 +1251,9 @@
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real-jhumka-paisley-campaign.jpg",
-      "description": "Pair of three-tier dome gold jhumka earrings featuring paisley-shaped studs and cascading ghungroo bead drops."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378551/shri-swami-jewellers/gallery/real-jhumka-paisley-campaign.webp",
+      "description": "Pair of three-tier dome gold jhumka earrings featuring paisley-shaped studs and cascading ghungroo bead drops.",
+      "realImage": "/images/gallery/real/real-jhumka-paisley-8gm.webp"
     },
     {
       "id": "real-jhumka-peacock",
@@ -238,8 +1264,9 @@
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real-jhumka-peacock-campaign.jpg",
-      "description": "Pair of gold jhumka earrings featuring colorful enamel peacock studs and classic domed bells with dangling bead drops."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378553/shri-swami-jewellers/gallery/real-jhumka-peacock-campaign.webp",
+      "description": "Pair of gold jhumka earrings featuring colorful enamel peacock studs and classic domed bells with dangling bead drops.",
+      "realImage": "/images/gallery/real/real-jhumka-peacock.webp"
     },
     {
       "id": "real-pendant-durga",
@@ -252,8 +1279,9 @@
         "temple",
         "custom"
       ],
-      "image": "/images/gallery/real-pendant-durga-campaign.jpg",
-      "description": "Circular devotional gold pendant featuring an embossed Goddess Durga motif framed by a diamond-cut beaded border."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378556/shri-swami-jewellers/gallery/real-pendant-durga-campaign.webp",
+      "description": "Circular devotional gold pendant featuring an embossed Goddess Durga motif framed by a diamond-cut beaded border.",
+      "realImage": "/images/gallery/real/real-pendant-durga.webp"
     },
     {
       "id": "real-rani-haar",
@@ -269,7 +1297,7 @@
         "kundan",
         "chains"
       ],
-      "image": "/images/gallery/real-rani-haar.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp",
       "description": "Handcrafted 22K gold Rani Haar featuring textured filigree straps, floral motifs, a swirling medallion centrepiece, and V-fringe gold droplets."
     },
     {
@@ -285,7 +1313,7 @@
         "custom",
         "kundan"
       ],
-      "image": "/images/gallery/real-gold-choker.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378565/shri-swami-jewellers/gallery/real-gold-choker.webp",
       "description": "Traditional 22K gold bridal choker crafted with intricate jaali filigree, floral border detailing, and cascading gold pyramid drops."
     },
     {
@@ -297,7 +1325,7 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real-gold-earrings.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378575/shri-swami-jewellers/gallery/real-gold-earrings.webp",
       "description": "Statement 22K gold chandbali earrings with beaded chain drops, floral lattice carving, and delicate gold tassels."
     },
     {
@@ -312,7 +1340,7 @@
         "kundan",
         "gemstone"
       ],
-      "image": "/images/gallery/real-gold-pendant.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378586/shri-swami-jewellers/gallery/real-gold-pendant.webp",
       "description": "Heirloom 22K gold pendant accented with vibrant red meenakari floral work and fine waterfall gold chain fringe."
     },
     {
@@ -324,7 +1352,7 @@
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real-gold-ring.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378591/shri-swami-jewellers/gallery/real-gold-ring.webp",
       "description": "Traditional 22K gold scalloped floral ring with matte-finished petals, diamond-cut radiating ribs, and central five-petal bloom."
     },
     {
@@ -337,7 +1365,7 @@
         "traditional",
         "custom"
       ],
-      "image": "/images/gallery/real-mens-om-ring.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378592/shri-swami-jewellers/gallery/real-mens-om-ring.webp",
       "description": "Solid 22K gold men's rectangular signet ring with horizontal ridged face, beaded side borders, and raised Om motif."
     },
     {
@@ -352,7 +1380,7 @@
         "chains",
         "custom"
       ],
-      "image": "/images/gallery/real-mangalsutra-fan.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378595/shri-swami-jewellers/gallery/real-mangalsutra-fan.webp",
       "description": "Ornate 18K gold dual-loop mangalsutra pendant with fine filigree work and red enamel teardrop tassels."
     },
     {
@@ -366,7 +1394,7 @@
         "women",
         "chains"
       ],
-      "image": "/images/gallery/real-mangalsutra-bar.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378599/shri-swami-jewellers/gallery/real-mangalsutra-bar.webp",
       "description": "Classic bar-top dual-loop 18K gold mangalsutra pendant with paisley filigree and enamel-tipped drops."
     },
     {
@@ -378,7 +1406,7 @@
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real-ring-kite-1.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378601/shri-swami-jewellers/gallery/real-ring-kite-1.webp",
       "description": "Traditional kite-shaped 22K gold ring with embossed floral motifs and delicate beaded edges."
     },
     {
@@ -390,7 +1418,7 @@
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real-ring-kite-2.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378605/shri-swami-jewellers/gallery/real-ring-kite-2.webp",
       "description": "Handcrafted diamond-shaped 22K gold ring featuring fine filigree latticework and traditional border detailing."
     },
     {
@@ -405,7 +1433,7 @@
         "diamond",
         "kids"
       ],
-      "image": "/images/gallery/real-ring-daisy.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378607/shri-swami-jewellers/gallery/real-ring-daisy.webp",
       "description": "Lightweight daily-wear 22K gold ring with a delicate daisy floral motif on a split shank."
     },
     {
@@ -420,7 +1448,7 @@
         "diamond",
         "kids"
       ],
-      "image": "/images/gallery/real-ring-infinity.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378608/shri-swami-jewellers/gallery/real-ring-infinity.webp",
       "description": "Slender everyday 22K gold ring crafted with a modern infinity bow design for comfortable daily wear."
     },
     {
@@ -434,22 +1462,9 @@
         "kundan",
         "gemstone"
       ],
-      "image": "/images/gallery/real-choker-floral-drop.jpg",
-      "description": "Intricate openwork gold choker featuring a central red-enameled flower and a dangling stone-set pendant drop."
-    },
-    {
-      "id": "real-choker-meenakari",
-      "title": "Floral Studded Meenakari Gold Choker",
-      "category": "chokers",
-      "tags": [
-        "chokers",
-        "bridal",
-        "women",
-        "kundan",
-        "gemstone"
-      ],
-      "image": "/images/gallery/real-choker-meenakari.jpg",
-      "description": "Detailed gold choker with a central eight-petal flower, beaded rosette band, red enamel accents, and hanging ghungroo drops."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378612/shri-swami-jewellers/gallery/real-choker-floral-drop.webp",
+      "description": "Intricate openwork gold choker featuring a central red-enameled flower and a dangling stone-set pendant drop.",
+      "realImage": "/images/gallery/real/real-choker-floral-drop.webp"
     },
     {
       "id": "real-choker-cascading-fringe",
@@ -461,21 +1476,9 @@
         "women",
         "traditional"
       ],
-      "image": "/images/gallery/real-choker-cascading-fringe.jpg",
-      "description": "Wide curved gold choker with openwork filigree panels, a red-enameled floral center, and a tiered medallion fringe."
-    },
-    {
-      "id": "real-choker-leaf-pattern",
-      "title": "Leaf-Pattern Gold Floral Choker",
-      "category": "chokers",
-      "tags": [
-        "chokers",
-        "bridal",
-        "women",
-        "traditional"
-      ],
-      "image": "/images/gallery/real-choker-leaf-pattern.jpg",
-      "description": "Traditional gold choker necklace featuring textured leaf links, an asymmetric floral accent, and delicate dangling drops."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378615/shri-swami-jewellers/gallery/real-choker-cascading-fringe.webp",
+      "description": "Wide curved gold choker with openwork filigree panels, a red-enameled floral center, and a tiered medallion fringe.",
+      "realImage": "/images/gallery/real/real-choker-cascading-fringe.webp"
     },
     {
       "id": "real-nath-filigree-18k",
@@ -487,857 +1490,37 @@
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real-nath-filigree-18k.jpg",
-      "description": "Large circular 18K gold wire bridal nath with a scrollwork crescent base and hanging leaf charms."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378619/shri-swami-jewellers/gallery/real-nath-filigree-18k.webp",
+      "description": "Large circular 18K gold wire bridal nath with a scrollwork crescent base and hanging leaf charms.",
+      "realImage": "/images/gallery/real/real-nath-filigree-18k.webp"
     },
     {
       "id": "real-bracelets-twotone",
-      "title": "Bracelets Twotone",
+      "title": "Two-Tone Engraved Sterling Silver Kada Bracelet",
       "category": "silver",
       "tags": [
         "silver",
         "lightweight",
         "mens",
-        "women"
+        "women",
+        "bangles"
       ],
-      "image": "/images/gallery/real/real-bracelets-twotone.webp",
-      "description": "92.5 pure silver jewellery crafted for daily wear and gifting."
-    },
-    {
-      "id": "real-choker-filigree-piece",
-      "title": "22K Gold Choker Filigree Piece",
-      "category": "chokers",
-      "tags": [
-        "chokers",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/premium/real-choker-filigree-piece-model.png",
-      "modelImage": "/images/gallery/premium/real-choker-filigree-piece-model.png",
-      "standImage": "/images/gallery/premium/real-choker-filigree-piece-stand.png",
-      "description": "Traditional 22K gold bridal choker necklace with intricate filigree work."
-    },
-    {
-      "id": "real-choker-lattice-drop",
-      "title": "22K Gold Choker Lattice Drop",
-      "category": "chokers",
-      "tags": [
-        "chokers",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/premium/real-choker-lattice-drop-premium.png",
-      "description": "Traditional 22K gold bridal choker necklace with intricate filigree work."
-    },
-    {
-      "id": "real-choker-three-medallion",
-      "title": "22K Gold Choker Three Medallion",
-      "category": "chokers",
-      "tags": [
-        "chokers",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/premium/real-choker-three-medallion-premium.png",
-      "description": "Traditional 22K gold bridal choker necklace with intricate filigree work."
-    },
-    {
-      "id": "real-crescent-fan-haar",
-      "title": "22K Gold Crescent Fan Haar",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "bridal",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-crescent-fan-haar.webp",
-      "description": "Handcrafted 22K gold necklace crafted for weddings and family celebrations."
-    },
-    {
-      "id": "real-earrings-2tier-5gm",
-      "title": "22K Gold Earrings 2tier 5gm",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-2tier-5gm.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-3tier-7gm-1",
-      "title": "22K Gold Earrings 3tier 7gm 1",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-3tier-7gm-1.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-3tier-7gm-2",
-      "title": "22K Gold Earrings 3tier 7gm 2",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-3tier-7gm-2.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-3tier-glove",
-      "title": "22K Gold Earrings 3tier Glove",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-3tier-glove.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-4tier-jhalar",
-      "title": "22K Gold Earrings 4tier Jhalar",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-4tier-jhalar.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-bead-fringe",
-      "title": "22K Gold Earrings Bead Fringe",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-bead-fringe.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-enamel-jhumka",
-      "title": "22K Gold Earrings Enamel Jhumka",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-enamel-jhumka.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-floral-5gm",
-      "title": "22K Gold Earrings Floral 5gm",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-floral-5gm.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-gandhi-1",
-      "title": "22K Gold Earrings Gandhi 1",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-gandhi-1.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-gandhi-2",
-      "title": "22K Gold Earrings Gandhi 2",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-gandhi-2.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-gandhi-3",
-      "title": "22K Gold Earrings Gandhi 3",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-gandhi-3.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-gandhi-4",
-      "title": "22K Gold Earrings Gandhi 4",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-gandhi-4.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-gandhi-5",
-      "title": "22K Gold Earrings Gandhi 5",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-gandhi-5.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-heart-scroll",
-      "title": "22K Gold Earrings Heart Scroll",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-heart-scroll.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-paisley-jhumka",
-      "title": "22K Gold Earrings Paisley Jhumka",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-paisley-jhumka.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-ribbed-7gm",
-      "title": "22K Gold Earrings Ribbed 7gm",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-ribbed-7gm.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-round-5gm",
-      "title": "22K Gold Earrings Round 5gm",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-round-5gm.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-earrings-scalloped-5gm",
-      "title": "22K Gold Earrings Scalloped 5gm",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-earrings-scalloped-5gm.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-jhumka-filigree-8gm",
-      "title": "22K Gold Jhumka Filigree 8gm",
-      "category": "earrings",
-      "tags": [
-        "earrings",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-jhumka-filigree-8gm.webp",
-      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing."
-    },
-    {
-      "id": "real-jhumka-floral-8gm",
-      "title": "22K Gold Jhumka Floral 8gm",
-      "category": "earrings",
-      "tags": [
-        "earrings",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-jhumka-floral-8gm.webp",
-      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing."
-    },
-    {
-      "id": "real-jhumka-scalloped-8gm",
-      "title": "22K Gold Jhumka Scalloped 8gm",
-      "category": "earrings",
-      "tags": [
-        "earrings",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-jhumka-scalloped-8gm.webp",
-      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing."
-    },
-    {
-      "id": "real-kanthi-collar-1",
-      "title": "22K Gold Kanthi Collar 1",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "bridal",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-kanthi-collar-1.webp",
-      "description": "Handcrafted 22K gold necklace crafted for weddings and family celebrations."
-    },
-    {
-      "id": "real-locket-bell-1",
-      "title": "Gold Locket Bell 1",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-bell-1.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-locket-heart-1",
-      "title": "Gold Locket Heart 1",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-heart-1.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-locket-heart-2",
-      "title": "Gold Locket Heart 2",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-heart-2.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-locket-heart-3",
-      "title": "Gold Locket Heart 3",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-heart-3.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-locket-heart-4",
-      "title": "Gold Locket Heart 4",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-heart-4.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-locket-kite-1",
-      "title": "Gold Locket Kite 1",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-kite-1.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378620/shri-swami-jewellers/gallery/real/real-bracelets-twotone.webp",
+      "description": "Sleek two-tone sterling silver kada bracelet crafted for comfortable everyday styling and gifting for both men and women.",
+      "realImage": "/images/gallery/real/real-bracelets-twotone.webp"
     },
     {
       "id": "real-locket-leaf-1",
-      "title": "Gold Locket Leaf 1",
+      "title": "Engraved Leaf & Bird 22K Gold Locket with Drops",
       "category": "pendants",
       "tags": [
         "pendants",
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real/real-locket-leaf-1-premium.png",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-locket-leaf-2",
-      "title": "Gold Locket Leaf 2",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-locket-leaf-2.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-mangalsutra-catalog-1",
-      "title": "Gold Mangalsutra Catalog 1",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-catalog-1.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-1",
-      "title": "Gold Mangalsutra Design 1",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-1.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-2",
-      "title": "Gold Mangalsutra Design 2",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-2.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-3",
-      "title": "Gold Mangalsutra Design 3",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-3.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-4",
-      "title": "Gold Mangalsutra Design 4",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-4.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-5",
-      "title": "Gold Mangalsutra Design 5",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-5.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-6",
-      "title": "Gold Mangalsutra Design 6",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-6.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-7",
-      "title": "Gold Mangalsutra Design 7",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-7.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-design-8",
-      "title": "Gold Mangalsutra Design 8",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-design-8.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-enamel-drop",
-      "title": "Gold Mangalsutra Enamel Drop",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-enamel-drop.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-floral-fan",
-      "title": "Gold Mangalsutra Floral Fan",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-floral-fan.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-leaf-top",
-      "title": "Gold Mangalsutra Leaf Top",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-leaf-top.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-scalloped",
-      "title": "Gold Mangalsutra Scalloped",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-scalloped.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mangalsutra-vati-1",
-      "title": "Gold Mangalsutra Vati 1",
-      "category": "mangalsutra",
-      "tags": [
-        "mangalsutra",
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-mangalsutra-vati-1.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
-    },
-    {
-      "id": "real-mens-ring-1",
-      "title": "22K Gold Mens Ring 1",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "mens"
-      ],
-      "image": "/images/gallery/real/real-mens-ring-1.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-mens-ring-2",
-      "title": "22K Gold Mens Ring 2",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "mens"
-      ],
-      "image": "/images/gallery/real/real-mens-ring-2.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-mens-ring-3",
-      "title": "22K Gold Mens Ring 3",
-      "category": "rings",
-      "tags": [
-        "rings",
-        "traditional",
-        "mens"
-      ],
-      "image": "/images/gallery/real/real-mens-ring-3.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-nath-cutwork-floral",
-      "title": "Gold Nath Cutwork Floral",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-cutwork-floral.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-design-1",
-      "title": "Gold Nath Design 1",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-design-1.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-design-2",
-      "title": "Gold Nath Design 2",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-design-2.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-design-3",
-      "title": "Gold Nath Design 3",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-design-3.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-design-4",
-      "title": "Gold Nath Design 4",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-design-4.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-design-5",
-      "title": "Gold Nath Design 5",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-design-5.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-design-6",
-      "title": "Gold Nath Design 6",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-design-6.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-enamel-single",
-      "title": "Gold Nath Enamel Single",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-enamel-single.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-floral-beaded",
-      "title": "Gold Nath Floral Beaded",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-floral-beaded.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-lightweight",
-      "title": "Gold Nath Lightweight",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-lightweight.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-meenakari-18k",
-      "title": "Gold Nath Meenakari 18k",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-meenakari-18k.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-nath-paisley-single",
-      "title": "Gold Nath Paisley Single",
-      "category": "nosepins",
-      "tags": [
-        "nosepins",
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-nath-paisley-single.webp",
-      "description": "Traditional gold bridal nath nose ring with delicate filigree detailing."
-    },
-    {
-      "id": "real-patta-necklace-fan",
-      "title": "22K Gold Patta Necklace Fan",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "bridal",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-patta-necklace-fan.webp",
-      "description": "Handcrafted 22K gold necklace crafted for weddings and family celebrations."
-    },
-    {
-      "id": "real-patta-necklace-sunburst",
-      "title": "22K Gold Patta Necklace Sunburst",
-      "category": "necklaces",
-      "tags": [
-        "necklaces",
-        "bridal",
-        "traditional",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-patta-necklace-sunburst.webp",
-      "description": "Handcrafted 22K gold necklace crafted for weddings and family celebrations."
-    },
-    {
-      "id": "real-pendant-hanuman",
-      "title": "Gold Pendant Hanuman",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-pendant-hanuman.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
-    },
-    {
-      "id": "real-pendants-engraved-lockets",
-      "title": "Gold Pendants Engraved Lockets",
-      "category": "pendants",
-      "tags": [
-        "pendants",
-        "lightweight",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-pendants-engraved-lockets.webp",
-      "description": "Handcrafted gold pendant design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378727/shri-swami-jewellers/gallery/real/real-locket-leaf-1-premium.webp",
+      "description": "Engraved Leaf & Bird 22K Gold Locket with Drops shaped in luminous 22K gold with crisp engraving, ideal for daily wear chains and thoughtful gifting.",
+      "realImage": "/images/gallery/real/real-locket-leaf-1.webp"
     },
     {
       "id": "real-pleated-sunburst-necklace",
@@ -1349,456 +1532,433 @@
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-pleated-sunburst-necklace.webp",
-      "description": "Handcrafted 22K gold necklace crafted for weddings and family celebrations."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378780/shri-swami-jewellers/gallery/real/real-pleated-sunburst-necklace.webp",
+      "description": "22K Gold Pleated Sunburst Necklace featuring intricate heritage goldwork balanced for graceful bridal and festive drape.",
+      "realImage": "/images/gallery/real/real-pleated-sunburst-necklace.webp"
     },
     {
       "id": "real-ring-beaded-pinwheel",
-      "title": "22K Gold Ring Beaded Pinwheel",
+      "title": "Beaded Pinwheel 22K Gold Statement Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-beaded-pinwheel.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378782/shri-swami-jewellers/gallery/real/real-ring-beaded-pinwheel.webp",
+      "description": "Beaded Pinwheel 22K Gold Statement Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-beaded-pinwheel.webp"
     },
     {
       "id": "real-ring-disc-sunray",
-      "title": "22K Gold Ring Disc Sunray",
+      "title": "Sunray Disc Motif 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-disc-sunray.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378785/shri-swami-jewellers/gallery/real/real-ring-disc-sunray.webp",
+      "description": "Sunray Disc Motif 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-disc-sunray.webp"
     },
     {
       "id": "real-ring-double-scallop",
-      "title": "22K Gold Ring Double Scallop",
+      "title": "Double Scallop Filigree 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-double-scallop.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378786/shri-swami-jewellers/gallery/real/real-ring-double-scallop.webp",
+      "description": "Double Scallop Filigree 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-double-scallop.webp"
     },
     {
       "id": "real-ring-enamel-wheel",
-      "title": "22K Gold Ring Enamel Wheel",
+      "title": "Enamel Wheel Accent 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-enamel-wheel.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378789/shri-swami-jewellers/gallery/real/real-ring-enamel-wheel.webp",
+      "description": "Enamel Wheel Accent 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-enamel-wheel.webp"
     },
     {
       "id": "real-ring-five-petal",
-      "title": "22K Gold Ring Five Petal",
+      "title": "Five-Petal Blossom 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-five-petal.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378792/shri-swami-jewellers/gallery/real/real-ring-five-petal.webp",
+      "description": "Five-Petal Blossom 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-five-petal.webp"
     },
     {
       "id": "real-ring-fluted-petal",
-      "title": "22K Gold Ring Fluted Petal",
+      "title": "Fluted Petal Floral 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-fluted-petal.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378795/shri-swami-jewellers/gallery/real/real-ring-fluted-petal.webp",
+      "description": "Fluted Petal Floral 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-fluted-petal.webp"
     },
     {
       "id": "real-ring-glove-1",
-      "title": "22K Gold Ring Glove 1",
+      "title": "Textured Dome Filigree 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-glove-1.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378797/shri-swami-jewellers/gallery/real/real-ring-glove-1.webp",
+      "description": "Textured Dome Filigree 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-glove-1.webp"
     },
     {
       "id": "real-ring-glove-2",
-      "title": "22K Gold Ring Glove 2",
+      "title": "Carved Floral Crown 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-glove-2.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378800/shri-swami-jewellers/gallery/real/real-ring-glove-2.webp",
+      "description": "Carved Floral Crown 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-glove-2.webp"
     },
     {
       "id": "real-ring-glove-3",
-      "title": "22K Gold Ring Glove 3",
+      "title": "Latticework Traditional 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-glove-3.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378803/shri-swami-jewellers/gallery/real/real-ring-glove-3.webp",
+      "description": "Latticework Traditional 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-glove-3.webp"
     },
     {
       "id": "real-ring-glove-4",
-      "title": "22K Gold Ring Glove 4",
+      "title": "Granulated Edge Heritage 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-glove-4.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378805/shri-swami-jewellers/gallery/real/real-ring-glove-4.webp",
+      "description": "Granulated Edge Heritage 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-glove-4.webp"
     },
     {
       "id": "real-ring-granulated-dome",
-      "title": "22K Gold Ring Granulated Dome",
+      "title": "Granulated Dome 22K Gold Cocktail Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-granulated-dome.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378807/shri-swami-jewellers/gallery/real/real-ring-granulated-dome.webp",
+      "description": "Granulated Dome 22K Gold Cocktail Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-granulated-dome.webp"
     },
     {
       "id": "real-ring-heart-petal",
-      "title": "22K Gold Ring Heart Petal",
+      "title": "Heart-Petal Motif 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-heart-petal.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378808/shri-swami-jewellers/gallery/real/real-ring-heart-petal.webp",
+      "description": "Heart-Petal Motif 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-heart-petal.webp"
     },
     {
       "id": "real-ring-layered-lotus",
-      "title": "22K Gold Ring Layered Lotus",
+      "title": "Layered Lotus Bloom 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-layered-lotus.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378810/shri-swami-jewellers/gallery/real/real-ring-layered-lotus.webp",
+      "description": "Layered Lotus Bloom 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-layered-lotus.webp"
     },
     {
       "id": "real-ring-meenakari-flower",
-      "title": "22K Gold Ring Meenakari Flower",
+      "title": "Meenakari Floral 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-meenakari-flower.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378812/shri-swami-jewellers/gallery/real/real-ring-meenakari-flower.webp",
+      "description": "Meenakari Floral 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-meenakari-flower.webp"
     },
     {
       "id": "real-ring-meenakari-lotus",
-      "title": "22K Gold Ring Meenakari Lotus",
+      "title": "Meenakari Lotus Accent 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-meenakari-lotus.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378815/shri-swami-jewellers/gallery/real/real-ring-meenakari-lotus.webp",
+      "description": "Meenakari Lotus Accent 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-meenakari-lotus.webp"
     },
     {
       "id": "real-ring-openwork-filigree",
-      "title": "22K Gold Ring Openwork Filigree",
+      "title": "Openwork Filigree 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-openwork-filigree.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378818/shri-swami-jewellers/gallery/real/real-ring-openwork-filigree.webp",
+      "description": "Openwork Filigree 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-openwork-filigree.webp"
     },
     {
       "id": "real-ring-ornate-floral",
-      "title": "22K Gold Ring Ornate Floral",
+      "title": "Ornate Floral Medallion 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-ornate-floral.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378819/shri-swami-jewellers/gallery/real/real-ring-ornate-floral.webp",
+      "description": "Ornate Floral Medallion 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-ornate-floral.webp"
     },
     {
       "id": "real-ring-perforated-scallop",
-      "title": "22K Gold Ring Perforated Scallop",
+      "title": "Perforated Scallop 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-perforated-scallop.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378822/shri-swami-jewellers/gallery/real/real-ring-perforated-scallop.webp",
+      "description": "Perforated Scallop 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-perforated-scallop.webp"
     },
     {
       "id": "real-ring-red-lattice",
-      "title": "22K Gold Ring Red Lattice",
+      "title": "Red Enamel Lattice 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-red-lattice.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378825/shri-swami-jewellers/gallery/real/real-ring-red-lattice.webp",
+      "description": "Red Enamel Lattice 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-red-lattice.webp"
     },
     {
       "id": "real-ring-ribbed-starburst",
-      "title": "22K Gold Ring Ribbed Starburst",
+      "title": "Ribbed Starburst 22K Gold Cocktail Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-ribbed-starburst.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378828/shri-swami-jewellers/gallery/real/real-ring-ribbed-starburst.webp",
+      "description": "Ribbed Starburst 22K Gold Cocktail Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-ribbed-starburst.webp"
     },
     {
       "id": "real-ring-stone-dome",
-      "title": "22K Gold Ring Stone Dome",
+      "title": "Stone-Accented Dome 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-stone-dome.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378830/shri-swami-jewellers/gallery/real/real-ring-stone-dome.webp",
+      "description": "Stone-Accented Dome 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-stone-dome.webp"
     },
     {
       "id": "real-ring-sunburst-enamel",
-      "title": "22K Gold Ring Sunburst Enamel",
+      "title": "Sunburst Meenakari 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-sunburst-enamel.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378833/shri-swami-jewellers/gallery/real/real-ring-sunburst-enamel.webp",
+      "description": "Sunburst Meenakari 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-sunburst-enamel.webp"
     },
     {
       "id": "real-ring-sunburst-red",
-      "title": "22K Gold Ring Sunburst Red",
+      "title": "Crimson Sunburst Enamel 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-sunburst-red.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378835/shri-swami-jewellers/gallery/real/real-ring-sunburst-red.webp",
+      "description": "Crimson Sunburst Enamel 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-sunburst-red.webp"
     },
     {
       "id": "real-ring-swirl-filigree",
-      "title": "22K Gold Ring Swirl Filigree",
+      "title": "Swirl Filigree Heirloom 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-swirl-filigree.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378837/shri-swami-jewellers/gallery/real/real-ring-swirl-filigree.webp",
+      "description": "Swirl Filigree Heirloom 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-swirl-filigree.webp"
     },
     {
       "id": "real-ring-tray-1",
-      "title": "22K Gold Ring Tray 1",
+      "title": "Classic Floral Embossed 22K Gold Ring Collection",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-tray-1.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378839/shri-swami-jewellers/gallery/real/real-ring-tray-1.webp",
+      "description": "Classic Floral Embossed 22K Gold Ring Collection crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-tray-1.webp"
     },
     {
       "id": "real-ring-tray-2",
-      "title": "22K Gold Ring Tray 2",
+      "title": "Heritage Round Filigree 22K Gold Ring Collection",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-tray-2.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378840/shri-swami-jewellers/gallery/real/real-ring-tray-2.webp",
+      "description": "Heritage Round Filigree 22K Gold Ring Collection crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-tray-2.webp"
     },
     {
       "id": "real-ring-tray-3",
-      "title": "22K Gold Ring Tray 3",
+      "title": "Festive Cutwork 22K Gold Ring Selection",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-tray-3.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378841/shri-swami-jewellers/gallery/real/real-ring-tray-3.webp",
+      "description": "Festive Cutwork 22K Gold Ring Selection crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-tray-3.webp"
     },
     {
       "id": "real-ring-tray-4",
-      "title": "22K Gold Ring Tray 4",
+      "title": "Traditional Gold Dome Ring Selection",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-tray-4.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378842/shri-swami-jewellers/gallery/real/real-ring-tray-4.webp",
+      "description": "Traditional Gold Dome Ring Selection crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-tray-4.webp"
     },
     {
       "id": "real-ring-two-tone-beaded",
-      "title": "22K Gold Ring Two Tone Beaded",
+      "title": "Two-Tone Beaded Border 22K Gold Ring",
       "category": "rings",
       "tags": [
         "rings",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-ring-two-tone-beaded.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378845/shri-swami-jewellers/gallery/real/real-ring-two-tone-beaded.webp",
+      "description": "Two-Tone Beaded Border 22K Gold Ring crafted in 22K BIS-hallmarked gold with refined traditional motifs and smooth inner-band comfort.",
+      "realImage": "/images/gallery/real/real-ring-two-tone-beaded.webp"
     },
     {
       "id": "real-set-pendant-earrings",
-      "title": "22K Gold Set Pendant Earrings",
-      "category": "rings",
+      "title": "22K Gold Pendant & Matching Earrings Set",
+      "category": "pendants",
       "tags": [
-        "rings",
+        "pendants",
+        "earrings",
+        "bridal",
         "traditional",
         "women"
       ],
-      "image": "/images/gallery/real/real-set-pendant-earrings.webp",
-      "description": "Traditional handcrafted 22K gold ring design from Shri Swami Jewellers."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378848/shri-swami-jewellers/gallery/real/real-set-pendant-earrings.webp",
+      "description": "Coordinated 22K gold pendant paired with matching drop earrings, ideal for bridal trousseau gifting and festive family occasions.",
+      "realImage": "/images/gallery/real/real-set-pendant-earrings.webp"
     },
     {
       "id": "real-studs-faceted-ball",
-      "title": "22K Gold Studs Faceted Ball",
+      "title": "Faceted Gold Ball Daily-Wear Stud Earrings",
       "category": "earrings",
       "tags": [
         "earrings",
         "bridal",
-        "women"
+        "women",
+        "lightweight",
+        "girls"
       ],
-      "image": "/images/gallery/real/real-studs-faceted-ball.webp",
-      "description": "Handcrafted traditional 22K gold earrings with fine filigree and bead detailing."
-    },
-    {
-      "id": "real-tikka-chakra-5",
-      "title": "Gold Tikka Chakra 5",
-      "category": "bridal-accessories",
-      "tags": [
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-tikka-chakra-5.webp",
-      "description": "Traditional gold maang tikka crafted for bridal and festive occasions."
-    },
-    {
-      "id": "real-tikka-fan-2",
-      "title": "Gold Tikka Fan 2",
-      "category": "bridal-accessories",
-      "tags": [
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-tikka-fan-2.webp",
-      "description": "Traditional gold maang tikka crafted for bridal and festive occasions."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378850/shri-swami-jewellers/gallery/real/real-studs-faceted-ball.webp",
+      "description": "Compact faceted 22K gold ball stud earrings designed for featherlight everyday comfort, gifting, and minimal styling.",
+      "realImage": "/images/gallery/real/real-studs-faceted-ball.webp"
     },
     {
       "id": "real-tikka-floral-tassel",
-      "title": "Gold Tikka Floral Tassel",
+      "title": "Floral Tassel 22K Gold Maang Tikka",
       "category": "bridal-accessories",
       "tags": [
         "bridal-accessories",
         "bridal",
         "women"
       ],
-      "image": "/images/gallery/real/real-tikka-floral-tassel.webp",
-      "description": "Traditional gold maang tikka crafted for bridal and festive occasions."
-    },
-    {
-      "id": "real-tikka-heart-1",
-      "title": "Gold Tikka Heart 1",
-      "category": "bridal-accessories",
-      "tags": [
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-tikka-heart-1.webp",
-      "description": "Traditional gold maang tikka crafted for bridal and festive occasions."
-    },
-    {
-      "id": "real-tikka-heart-3",
-      "title": "Gold Tikka Heart 3",
-      "category": "bridal-accessories",
-      "tags": [
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-tikka-heart-3.webp",
-      "description": "Traditional gold maang tikka crafted for bridal and festive occasions."
-    },
-    {
-      "id": "real-tikka-paisley-4",
-      "title": "Gold Tikka Paisley 4",
-      "category": "bridal-accessories",
-      "tags": [
-        "bridal-accessories",
-        "bridal",
-        "women"
-      ],
-      "image": "/images/gallery/real/real-tikka-paisley-4.webp",
-      "description": "Traditional gold maang tikka crafted for bridal and festive occasions."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378853/shri-swami-jewellers/gallery/real/real-tikka-floral-tassel.webp",
+      "description": "Traditional gold maang tikka crafted for bridal and festive occasions.",
+      "realImage": "/images/gallery/real/real-tikka-floral-tassel.webp"
     },
     {
       "id": "real-vati-double-1",
-      "title": "Gold Vati Double 1",
+      "title": "Classic Double-Vati Gold Mangalsutra",
       "category": "mangalsutra",
       "tags": [
         "mangalsutra",
@@ -1806,12 +1966,13 @@
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real/real-vati-double-1.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378856/shri-swami-jewellers/gallery/real/real-vati-double-1.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "realImage": "/images/gallery/real/real-vati-double-1.webp"
     },
     {
       "id": "real-vati-double-2",
-      "title": "Gold Vati Double 2",
+      "title": "Fluted Double-Vati Gold Mangalsutra",
       "category": "mangalsutra",
       "tags": [
         "mangalsutra",
@@ -1819,12 +1980,13 @@
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real/real-vati-double-2.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378857/shri-swami-jewellers/gallery/real/real-vati-double-2.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "realImage": "/images/gallery/real/real-vati-double-2.webp"
     },
     {
       "id": "real-vati-double-ghungroo",
-      "title": "Gold Vati Double Ghungroo",
+      "title": "Double-Vati Ghungroo Drop Gold Mangalsutra",
       "category": "mangalsutra",
       "tags": [
         "mangalsutra",
@@ -1832,12 +1994,13 @@
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real/real-vati-double-ghungroo.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378858/shri-swami-jewellers/gallery/real/real-vati-double-ghungroo.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "realImage": "/images/gallery/real/real-vati-double-ghungroo.webp"
     },
     {
       "id": "real-vati-single-1",
-      "title": "Gold Vati Single 1",
+      "title": "Lightweight Single-Vati Gold Mangalsutra",
       "category": "mangalsutra",
       "tags": [
         "mangalsutra",
@@ -1845,8 +2008,9 @@
         "lightweight",
         "women"
       ],
-      "image": "/images/gallery/real/real-vati-single-1.webp",
-      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance."
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378859/shri-swami-jewellers/gallery/real/real-vati-single-1.webp",
+      "description": "Traditional gold mangalsutra pendant crafted for everyday elegance.",
+      "realImage": "/images/gallery/real/real-vati-single-1.webp"
     },
     {
       "id": "gal-before-after",
@@ -1856,7 +2020,7 @@
         "repair",
         "custom"
       ],
-      "image": "/images/services/repair-before-after-combined.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378859/shri-swami-jewellers/services/repair-before-after-combined.webp",
       "description": "Careful restoration of a broken and tarnished heirloom gold ornament back to its original lustre and strength."
     }
   ],

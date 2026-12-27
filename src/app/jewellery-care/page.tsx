@@ -26,7 +26,7 @@ export default function JewelleryCarePage() {
       {/* Editorial Luxury Hero */}
       <EditorialHero image={careData.hero.necklaceImage} eyebrow={careData.hero.sectionSubtitle} title={careData.hero.title} description={careData.hero.description} />
 
-      <div className="mx-auto max-w-5xl divide-y divide-[#e4d4bf] px-6">
+      <div className="mx-auto max-w-[1440px] divide-y divide-[#e4d4bf] px-3 sm:px-8 xl:px-14">
         {careData.sections.map((section, i) => (
           <section key={section.title} className="grid gap-6 py-10 md:grid-cols-[2fr_3fr] md:gap-12">
             <div>

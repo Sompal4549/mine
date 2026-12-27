@@ -59,8 +59,8 @@ export default function TrustCentrePage() {
   return (
     <div className="w-full bg-[#FAF4E8] text-[#241B19] space-y-8 pb-12">
       {/* Editorial Hero */}
-      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 bg-[#fcf1df] border-b border-[#e9dcc8]">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 bg-[#fcf1df] border-b border-[#e9dcc8]">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
           <div className="max-w-3xl space-y-3 text-left">
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
               {trustData.hero.sectionSubtitle} &middot; 1966
@@ -105,8 +105,8 @@ export default function TrustCentrePage() {
       </TrustTopics>
 
       {/* Bottom CTA */}
-      <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto bg-gradient-to-r from-[#4A101B] via-[#650D1B] to-[#4A101B] border-2 border-[#C18A32]/50 rounded-3xl p-6 sm:p-8 text-center shadow-lg">
+      <section className="px-3 sm:px-8 xl:px-14">
+        <div className="max-w-[1440px] mx-auto bg-gradient-to-r from-[#4A101B] via-[#650D1B] to-[#4A101B] border-2 border-[#C18A32]/50 rounded-3xl p-6 sm:p-8 text-center shadow-lg">
           <SectionHeading
             title="Still Have a Question?"
             description="If anything here is unclear — about a policy, a piece you own, or a purchase you are considering — talk to us directly. We would rather over-explain than leave you guessing."

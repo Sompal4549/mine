@@ -129,7 +129,7 @@ export default function ContactView() {
         <a href="#visit" className="py-3 font-semibold text-[#590f1e] underline">Plan a visit</a>
       </EditorialHero>
       <section className="bg-white px-5 py-12">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 items-start gap-10 lg:grid-cols-12">
           <div id="visit" className="scroll-mt-28 lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#805321]">Delhi NCR &amp; Bihar</p>
             <h2 className="my-4 font-serif text-4xl font-semibold text-[#590f1e]">Plan your visit</h2>
@@ -351,7 +351,7 @@ export default function ContactView() {
       {/* 3. FIND US SECTION (VISIT OUR STORE SHOWCASE & LIVE INTERACTIVE MAP) */}
       {/* 4. BOTTOM 4 TRUST BADGES (FULL WIDTH) */}
       <section className="w-full bg-[#f4f4f5] border-t border-b border-[#e7e5e4] py-5 select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#C18A32]/30 text-center">
             {contactData.trustBadges.map((badge, idx) => {
               const icons = [

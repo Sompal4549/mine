@@ -443,8 +443,8 @@ export default function LiveMetalRatesView() {
   return (
     <div className="w-full text-[#241B19] bg-[#FAF4E8] pb-12">
       {/* 1. EDITORIAL HERITAGE HERO */}
-      <section className="relative w-full bg-[#fcf1df] border-b border-[#e9dcc8] pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative w-full bg-[#fcf1df] border-b border-[#e9dcc8] pt-8 sm:pt-10 pb-7 sm:pb-9">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl space-y-3 text-left">
               <p className="text-sm font-semibold uppercase tracking-[.2em] text-[#855725]">
@@ -514,7 +514,7 @@ export default function LiveMetalRatesView() {
       </section>
 
       {/* 2. MAIN RATES CONTENT */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 space-y-8">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 pt-6 sm:pt-8 space-y-8">
         {error && (
           <div
             className="bg-[#FBE9E7] border border-[#FFCCBC] rounded-2xl p-4 flex items-center gap-3"

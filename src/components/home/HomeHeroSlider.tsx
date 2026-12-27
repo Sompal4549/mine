@@ -69,7 +69,7 @@ export default function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center px-5 pb-6 pt-7 sm:px-8 sm:pt-9 lg:h-full lg:min-h-0 lg:px-[7%] lg:pb-28 lg:pt-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center px-3 pb-6 pt-7 sm:px-8 sm:pt-9 xl:px-14 lg:h-full lg:min-h-0 lg:pb-28 lg:pt-24">
         <div className="w-full max-w-4xl lg:max-w-[54%]" aria-live="polite">
           <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.24em] text-[#f2d29c]">
             <span className="h-px w-9 bg-current" />{current.badge}
@@ -86,7 +86,7 @@ export default function HomeHeroSlider({ slides }: { slides: HeroSlide[] }) {
         </div>
       </div>
 
-      <div className="relative z-20 flex items-center justify-between px-5 pb-6 sm:px-8 lg:absolute lg:bottom-6 lg:left-[7%] lg:right-[7%] lg:px-0 lg:pb-0">
+      <div className="relative z-20 flex items-center justify-between px-3 pb-6 sm:px-8 xl:px-14 lg:absolute lg:bottom-6 lg:left-0 lg:right-0 lg:mx-auto lg:w-full lg:max-w-[1440px] lg:pb-0">
         <div className="flex items-center gap-2" aria-label="Choose a hero slide">
           {slides.map((slide, index) => <button key={slide.id} type="button" aria-label={`Show ${slide.badge}`} aria-current={index === active} onClick={() => setActive(index)} className={`h-1.5 transition-all ${index === active ? "w-12 bg-[#f5d69e]" : "w-5 bg-white/45 hover:bg-white/80"}`} />)}
         </div>

@@ -12,7 +12,7 @@
       "label": "Discuss Your Design on WhatsApp",
       "href": "https://wa.me/918595355297?text=Hello%20Shri%20Swami%20Jewellers,%20I%20want%20to%20discuss%20my%20jewellery%20design."
     },
-    "image": "/images/banners/home_hero.webp",
+    "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378866/shri-swami-jewellers/banners/home_hero.webp",
     "imageAlt": "Authentic Indian gold jewellery with personal craftsmanship",
     "slides": [
       {
@@ -21,7 +21,7 @@
         "title": "Your Choice,",
         "highlight": "Our Craftsmanship.",
         "description": "Three generations of honest guidance, traditional craftsmanship and personal attention for every family.",
-        "image": "/images/gallery/real-rani-haar.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp",
         "imageAlt": "22K Gold Heritage Rani Haar with floral filigree and droplet fringe",
         "primaryCta": { "label": "Discover Our Story", "href": "/about" },
         "secondaryCta": { "label": "Meet the Family", "href": "/contact" },
@@ -33,7 +33,7 @@
         "title": "Jewellery for",
         "highlight": "Every Occasion.",
         "description": "Explore bridal sets, traditional heirlooms, daily-wear essentials, regional designs and personalised pieces for women, men, girls and children.",
-        "image": "/images/gallery/real-gold-choker.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378565/shri-swami-jewellers/gallery/real-gold-choker.webp",
         "imageAlt": "22K Gold Bridal Choker with intricate filigree and pyramid drops",
         "fit": "cover",
         "primaryCta": { "label": "Explore Collections", "href": "/collections" },
@@ -46,7 +46,7 @@
         "title": "More Than Jewellery.",
         "highlight": "Complete Service.",
         "description": "Create a new design, restore an old family piece, resize a ring or request a careful jewellery repair from our experienced team.",
-        "image": "/images/home/workshop.webp",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378867/shri-swami-jewellers/home/workshop.webp",
         "imageAlt": "Jewellery artisan working in a traditional workshop",
         "fit": "contain",
         "primaryCta": { "label": "View Our Services", "href": "/services" },
@@ -59,7 +59,7 @@
         "title": "Reliable Hands",
         "highlight": "Behind Every Creation.",
         "description": "From hallmarking centres and certified labs to skilled artisans and regional associates, every relationship supports transparent quality.",
-        "image": "/images/gallery/real-gold-earrings.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378575/shri-swami-jewellers/gallery/real-gold-earrings.webp",
         "imageAlt": "22K Gold Traditional Chandbali Earrings crafted with verified quality",
         "fit": "cover",
         "primaryCta": { "label": "Meet Our Partners", "href": "/partners" },
@@ -72,7 +72,7 @@
         "title": "Support That Comes",
         "highlight": "Closer to You.",
         "description": "For selected minor repairs, request an area-based home assessment with clear inspection, documented handling and prior approval.",
-        "image": "/images/gallery/real-kanthi-meenakari.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378532/shri-swami-jewellers/gallery/real-kanthi-meenakari.webp",
         "imageAlt": "22K Gold Meenakari Kanthi necklace with careful inspection and craftsmanship",
         "fit": "cover",
         "primaryCta": { "label": "Request an Assessment", "href": "/doorstep-service" },
@@ -118,9 +118,9 @@
     "title": "One Grandfather's Craft, Three Generations of Trust.",
     "description": "In 1966, Shri Swamy Nath Sah started a small workshop in Shitalpur, Ekma (Saran, Bihar). He believed jewellery becomes part of a family's memories and relationships. Three generations later, we continue with the same honesty, personal attention and craftsmanship.",
     "badge": "Established 1966",
-    "grandfatherImage": "/images/about/grandfather.jpg",
+    "grandfatherImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378868/shri-swami-jewellers/about/grandfather.webp",
     "grandfatherAlt": "Shri Swamy Nath Sah in his original jewellery workshop in 1966",
-    "villageSketch": "/images/about/village-sketch.jpg",
+    "villageSketch": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378869/shri-swami-jewellers/about/village-sketch.webp",
     "rootsText": "Shitalpur, Ekma, Saran, Bihar",
     "rootsLabel": "Our Ancestral Roots"
   },
@@ -168,7 +168,7 @@
         "id": "custom-jewellery-design",
         "title": "Custom Jewellery Design",
         "description": "Share your idea through a photo, sketch or reference and we will turn it into jewellery.",
-        "image": "/images/services/service-custom-design.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378870/shri-swami-jewellers/services/service-custom-design.webp",
         "icon": "diamond",
         "href": "/services/custom-jewellery-design",
         "ctaText": "Start a Custom Design"
@@ -177,7 +177,7 @@
         "id": "jewellery-repair",
         "title": "Jewellery Repair",
         "description": "From a broken chain or clasp to a delicate ornament, we handle repairs with care.",
-        "image": "/images/services/service-repair.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378871/shri-swami-jewellers/services/service-repair.webp",
         "icon": "tools",
         "href": "/services/jewellery-repair",
         "ctaText": "Request a Repair"
@@ -186,7 +186,7 @@
         "id": "jewellery-customization",
         "title": "Jewellery Customization",
         "description": "Give an old piece a fresh look with resizing, redesigning or remodelling based on your preference.",
-        "image": "/images/services/service-customization.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378871/shri-swami-jewellers/services/service-customization.webp",
         "icon": "sliders",
         "href": "/services/jewellery-customization",
         "ctaText": "Explore Customisation"
@@ -195,7 +195,7 @@
         "id": "jewellery-making",
         "title": "Jewellery Making",
         "description": "Handcrafted traditional jewellery made to last for generations, with the same care since 1966.",
-        "image": "/images/services/service-making.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378872/shri-swami-jewellers/services/service-making.webp",
         "icon": "crown",
         "href": "/services/jewellery-making",
         "ctaText": "Enquire for Handcrafted Jewellery"
@@ -204,7 +204,7 @@
         "id": "old-jewellery-restoration",
         "title": "Old Jewellery Restoration",
         "description": "Restore the original shine and character of an old family piece through careful repair and renewal.",
-        "image": "/images/about/gold-bangles-craft.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378873/shri-swami-jewellers/about/gold-bangles-craft.webp",
         "icon": "hammer",
         "href": "/services/jewellery-repair",
         "ctaText": "Request Restoration"
@@ -213,7 +213,7 @@
         "id": "urgent-doorstep-repair",
         "title": "Urgent Eligible Doorstep Repair",
         "description": "Request an urgent repair assessment at home. Visit timing and eligibility are subject to location, item and technician availability.",
-        "image": "/images/home/urgent-repair.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378874/shri-swami-jewellers/home/urgent-repair.webp",
         "icon": "home",
         "href": "/services/jewellery-repair",
         "ctaText": "Request Urgent Assessment"
@@ -222,7 +222,7 @@
     "traditionalBanner": {
       "title": "Could Not Find the Design You Want?",
       "actionText": "Share Your Requirement With Us",
-      "sketchImage": "/images/home/traditional-sketch.jpg",
+      "sketchImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378874/shri-swami-jewellers/home/traditional-sketch.webp",
       "checklist": [
         "A photograph of the old jewellery",
         "A screenshot of the design",
@@ -249,7 +249,7 @@
           "icon": "calendar"
         }
       ],
-      "image": "/images/home/urgent-repair.jpg",
+      "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378874/shri-swami-jewellers/home/urgent-repair.webp",
       "href": "tel:+918595355297"
     }
   },
@@ -263,7 +263,7 @@
         "name": "Traditional Jewellery",
         "subtitle": "A Part of Family Tradition",
         "description": "Traditional designs made for family celebrations, rituals and memories that stay with you for years.",
-        "image": "/images/gallery/gal-bangles-pair.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378875/shri-swami-jewellers/gallery/gal-bangles-pair.webp",
         "tag": "Traditional Roots",
         "cta": "View Collection",
         "href": "/gallery?cat=traditional-jewellery"
@@ -273,7 +273,7 @@
         "name": "Bridal Jewellery",
         "subtitle": "For Her Most Special Day",
         "description": "Necklaces, jhumkas and bridal accessories for every wedding ritual, designed to make her most important day memorable.",
-        "image": "/images/services/custom-gal-3.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378876/shri-swami-jewellers/services/custom-gal-3.webp",
         "tag": "Bridal Masterpiece",
         "cta": "View Bridal Collection",
         "href": "/gallery?cat=bridal-jewellery"
@@ -283,7 +283,7 @@
         "name": "Rare & Regional Designs",
         "subtitle": "Rare Regional Motifs",
         "description": "Rare Bhojpuri, Maithil, Awadhi and other regional motifs, carefully crafted to keep your roots and heritage alive.",
-        "image": "/images/services/cust-gal-3.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378877/shri-swami-jewellers/services/cust-gal-3.webp",
         "tag": "Ancestral Roots",
         "cta": "Explore Rare Designs",
         "href": "/services/custom-jewellery-design"
@@ -293,7 +293,7 @@
         "name": "Custom Jewellery Creations",
         "subtitle": "Your Idea, Your Design",
         "description": "Share a photo, sketch or idea and we will turn it into a jewellery design made around your preference.",
-        "image": "/images/services/custom-necklace-velvet.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378877/shri-swami-jewellers/services/custom-necklace-velvet.webp",
         "tag": "Personalised",
         "cta": "Start Custom Design",
         "href": "/services/custom-jewellery-design"
@@ -303,7 +303,7 @@
         "name": "Gold Necklaces",
         "subtitle": "A Necklace for Every Outfit",
         "description": "From lightweight daily necklaces to statement bridal pieces, find gold necklace designs for every occasion.",
-        "image": "/images/gallery/gal-necklace-ruby.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378878/shri-swami-jewellers/gallery/gal-necklace-ruby.webp",
         "tag": "Gold Essentials",
         "cta": "View Gold Necklaces",
         "href": "/gallery?cat=gold-necklaces"
@@ -313,7 +313,7 @@
         "name": "Jhumkas & Earrings",
         "subtitle": "Designed to Frame Your Face",
         "description": "From traditional jhumkas to modern earrings, discover designs for every style and occasion.",
-        "image": "/images/gallery/gal-jhumkas.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378879/shri-swami-jewellers/gallery/gal-jhumkas.webp",
         "tag": "Ear Ornaments",
         "cta": "View Jhumkas",
         "href": "/gallery?cat=jhumkas-earrings"
@@ -323,7 +323,7 @@
         "name": "Bangles & Traditional Ornaments",
         "subtitle": "Made to Be Passed Down",
         "description": "Hand-forged kadas, bangles and traditional ornaments made to be strong, beautiful and treasured by the family.",
-        "image": "/images/gallery/gal-bangles-pair.jpg",
+        "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378875/shri-swami-jewellers/gallery/gal-bangles-pair.webp",
         "tag": "Heirloom Bangles",
         "cta": "View Bangles",
         "href": "/gallery?cat=bangles-ornaments"
@@ -387,8 +387,8 @@
   "presence": {
     "sectionSubtitle": "WHERE TO FIND US",
     "title": "Serving Families Across Delhi NCR and Bihar",
-    "womanImage": "/images/home/presence-woman.jpg",
-    "monumentSketch": "/images/home/delhi-sketch.jpg",
+    "womanImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378880/shri-swami-jewellers/home/presence-woman.webp",
+    "monumentSketch": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378880/shri-swami-jewellers/home/delhi-sketch.webp",
     "regions": [
       {
         "name": "Delhi",

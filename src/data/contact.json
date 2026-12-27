@@ -3,7 +3,7 @@
     "sectionSubtitle": "HAMARE SAATH JUDEN",
     "title": "We Are Here to Help",
     "description": "Have a question, request or service need? The Shri Swami Jewellers team is one call or message away.",
-    "necklaceImage": "/images/gallery/real-gold-choker.jpg"
+    "necklaceImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378565/shri-swami-jewellers/gallery/real-gold-choker.webp"
   },
   "getInTouch": {
     "sectionSubtitle": "BAAT KAREIN",
@@ -74,7 +74,7 @@
     "buttonText": "Directions Leayein",
     "mapUrl": "https://maps.google.com/?q=123+Heritage+Market+Delhi",
     "mapEmbedUrl": "https://maps.google.com/maps?q=123+Heritage+Market+Delhi&t=&z=14&ie=UTF8&iwloc=&output=embed",
-    "storeImage": "/images/contact/storefront-building.webp",
+    "storeImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378883/shri-swami-jewellers/contact/storefront-building.webp",
     "regionalBranches": [
       {
         "city": "Delhi NCR (Main Showroom)",

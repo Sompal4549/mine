@@ -116,7 +116,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
         aria-label="Collection assurances"
         className="border-b border-[#e9dcc8] bg-[#fbf5ea]"
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 grid-cols-2 py-2 md:grid-cols-4 md:py-4">
           {[
             { icon: BadgeCheck, label: "100% BIS Hallmarked", href: "/jewellery-guide/gold-hallmark-guide" },
             { icon: Calculator, label: "Price Calculators", href: "/calculators" },
@@ -140,7 +140,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
         id="collections-showcase"
         className="scroll-mt-20 bg-white px-5 py-14 lg:py-20"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           {/* Section Header + Minimal Underlined Filter Tabs */}
           <div className="flex flex-col gap-6 border-b border-[#e9dcc8] pb-6 md:flex-row md:items-end md:justify-between">
             <div>
@@ -317,7 +317,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
 
       {/* 4. ROYAL BURGUNDY BESPOKE & BUDGET BAND (Matches About Timeline Band) */}
       <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
             Your Choice &middot; Our Craftsmanship
           </p>
@@ -373,7 +373,7 @@ export default function CollectionsView({ hero, collections }: CollectionsViewPr
       <section className="grid items-center bg-[#f9f2e7] md:grid-cols-2">
         <div className="relative aspect-[3/2] md:h-full md:aspect-auto">
           <Image
-            src="/images/gallery/real-rani-haar.jpg"
+            src="https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp"
             unoptimized
             fill
             alt="Traditional handcrafted Indian gold jewellery"

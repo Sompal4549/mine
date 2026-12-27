@@ -380,8 +380,8 @@ export default function CalculatorsView() {
   return (
     <div className="w-full text-[#241B19] bg-[#FAF4E8] pb-12">
       {/* 1. EDITORIAL HERITAGE HERO */}
-      <section className="relative w-full bg-[#fcf1df] border-b border-[#e9dcc8] pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative w-full bg-[#fcf1df] border-b border-[#e9dcc8] pt-8 sm:pt-10 pb-7 sm:pb-9 overflow-hidden">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl space-y-3 text-left">
               <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
@@ -453,7 +453,7 @@ export default function CalculatorsView() {
       </section>
 
       {/* 2. CALCULATOR PANELS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 [&_input]:min-h-12 [&_input]:text-base [&_button]:min-h-11">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 pt-6 sm:pt-8 [&_input]:min-h-12 [&_input]:text-base [&_button]:min-h-11">
         {activeTab !== "purity" && (
           <div className="mb-6 rounded-xl border-l-4 border-[#b27d31] bg-[#fff4df] p-4 flex flex-wrap items-center justify-between gap-3 text-base text-[#590f1e]">
             <span role="status">{rateNotice}</span>

@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle, Heart, ShoppingBag, Search } from "lucide-react";
+import { useStore } from "@/components/store/StoreProvider";
 import { BrandLogo } from "@/components/common/Ornaments";
+import galleryData from "@/data/gallery.json";
 import fallbackNavData from "@/data/navigation.json";
 import fallbackSiteData from "@/data/site.json";
 import EnquiryModal from "@/components/common/EnquiryModal";
@@ -81,6 +83,27 @@ function collectionHref(audience: string, category: string) {
   return `/collections/${audience}/${category}`;
 }
 
+function hasCollectionItems(audience: string, category: string): boolean {
+  return galleryData.items.some((item) => {
+    const tags = item.tags ?? [];
+    const audMatch =
+      audience === "men"
+        ? tags.includes("mens")
+        : audience === "girls"
+          ? tags.includes("girls")
+          : audience === "children"
+            ? tags.includes("children") || tags.includes("kids")
+            : tags.includes("women") || !tags.some((t) => ["mens", "girls", "children", "kids"].includes(t));
+    if (!audMatch) return false;
+    return category === "all" || tags.includes(category) || item.category === category;
+  });
+}
+
+const ACTIVE_COLLECTION_AUDIENCES = COLLECTION_AUDIENCES.map((audience) => ({
+  ...audience,
+  categories: audience.categories.filter(([, category]) => category === "all" || hasCollectionItems(audience.id, category)),
+})).filter((audience) => hasCollectionItems(audience.id, "all"));
+
 type HeaderProps = {
   navigation?: typeof fallbackNavData;
   site?: typeof fallbackSiteData;
@@ -90,10 +113,22 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
   const navData = navigation;
   const siteData = site;
   const pathname = usePathname();
+  const router = useRouter();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [headerSearch, setHeaderSearch] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
+  const { cartCount, wishlistCount, setDrawerOpen } = useStore();
+
+  const submitHeaderSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = headerSearch.trim();
+    setSearchOpen(false);
+    setMobileMenuOpen(false);
+    router.push(q ? `/gallery?q=${encodeURIComponent(q)}` : "/gallery");
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -203,7 +238,7 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
                             <Link href="/collections" className="text-xs font-semibold text-[#650D1B] hover:underline">View all collections →</Link>
                           </div>
                           <div className="grid grid-cols-4 gap-5">
-                            {COLLECTION_AUDIENCES.map((audience) => (
+                            {ACTIVE_COLLECTION_AUDIENCES.map((audience) => (
                               <div key={audience.id}>
                                 <Link href={collectionHref(audience.id, "all")} className="block border-b border-[#eadbc5] pb-2 text-[#650D1B] hover:text-[#986530]">
                                   <p className="font-serif text-lg font-semibold">{audience.label}</p>
@@ -264,8 +299,42 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
             })}
           </nav>
 
-          {/* Desktop Enquire Now Button */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Desktop Actions: Search, Wishlist, Cart, Enquire */}
+          <div className="hidden lg:flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search jewellery"
+              aria-expanded={searchOpen}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#e6d5bb] text-[#650D1B] transition-colors hover:bg-[#fbf5ea]"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <Link
+              href="/wishlist"
+              aria-label={`Wishlist (${wishlistCount})`}
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#e6d5bb] text-[#650D1B] transition-colors hover:bg-[#fbf5ea]"
+            >
+              <Heart className="w-4 h-4" />
+              {wishlistCount > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C18A32] px-1 text-[10px] font-bold text-white">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label={`Cart (${cartCount})`}
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#e6d5bb] text-[#650D1B] transition-colors hover:bg-[#fbf5ea]"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {cartCount > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#650D1B] px-1 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
             <button
               onClick={() => setEnquiryModalOpen(true)}
               className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-[13px] font-semibold px-5 py-3 rounded-sm hover:shadow transition-all group"
@@ -275,8 +344,42 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          {/* Mobile Actions */}
+          <div className="flex items-center gap-1 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search jewellery"
+              aria-expanded={searchOpen}
+              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <Link
+              href="/wishlist"
+              aria-label={`Wishlist (${wishlistCount})`}
+              className="relative p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
+            >
+              <Heart className="w-5 h-5" />
+              {wishlistCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C18A32] px-1 text-[9px] font-bold text-white">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label={`Cart (${cartCount})`}
+              className="relative p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
+            >
+              <ShoppingBag className="w-5 h-5" />
+              {cartCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#650D1B] px-1 text-[9px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
             <button
               onClick={() => setEnquiryModalOpen(true)}
               className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-2 rounded-sm"
@@ -292,6 +395,35 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
             </button>
           </div>
         </div>
+        {searchOpen && (
+          <div className="border-t border-[#e5d5bc] bg-[#fffaf0]">
+            <form onSubmit={submitHeaderSearch} className="mx-auto flex max-w-[1440px] items-center gap-2 px-3 py-2.5 sm:px-8 xl:px-14">
+              <Search className="h-4 w-4 shrink-0 text-[#986530]" />
+              <input
+                type="search"
+                autoFocus
+                value={headerSearch}
+                onChange={(e) => setHeaderSearch(e.target.value)}
+                placeholder="Search gold rings, bridal jhumkas, mangalsutra, nath, silver..."
+                className="h-10 flex-1 bg-transparent text-sm text-[#241B19] placeholder:text-[#9a7b6d] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="h-9 rounded-sm bg-[#650D1B] px-4 text-xs font-semibold text-white hover:bg-[#4A101B]"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                className="p-1.5 text-[#7a5b4e] hover:text-[#590f1e]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
+        )}
       </header>
 
       {/* Mobile Drawer */}
@@ -329,7 +461,7 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
                         Collections
                       </Link>
                       <div className="grid grid-cols-2 gap-3 px-3 pt-2">
-                        {COLLECTION_AUDIENCES.map((audience) => (
+                        {ACTIVE_COLLECTION_AUDIENCES.map((audience) => (
                           <div key={audience.id} className="rounded-lg bg-[#fbf6ee] p-2">
                             <Link href={collectionHref(audience.id, "all")} className="font-serif text-lg font-semibold text-[#650D1B]">
                               {audience.label}

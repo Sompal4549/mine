@@ -4,27 +4,28 @@ import { ArrowRight } from "lucide-react";
 
 export default function PremiumCollections() {
   return (
-    <section className="bg-[#fbf6ee] px-4 py-12 text-center lg:py-16">
+    <section className="bg-[#fbf6ee] py-12 text-center lg:py-16">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
       <h2 className="font-serif text-4xl font-semibold text-[#590f1e] lg:text-5xl">Explore by Category</h2>
       <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#765548]">
         From bridal jewellery to daily wear, explore designs by category and find what suits you.
       </p>
-      <div className="mx-auto mt-8 grid max-w-6xl grid-cols-3 gap-x-3 gap-y-8 sm:grid-cols-4 md:grid-cols-6 md:gap-6">
+      <div className="mt-8 grid grid-cols-3 gap-x-3 gap-y-8 sm:grid-cols-4 md:grid-cols-6 md:gap-6">
         {[
-          ["bridal", "Bridal Sets", "/images/gallery/real-gold-choker.jpg"],
-          ["necklaces", "Necklace Sets", "/images/gallery/real-rani-haar.jpg"],
-          ["earrings", "Jhumkas & Earrings", "/images/gallery/real-gold-earrings.jpg"],
-          ["bangles", "Bangles & Kadas", "/images/gallery/real-silver-kada.jpg"],
-          ["rings", "Rings", "/images/gallery/real-gold-ring.jpg"],
-          ["pendants", "Pendants & Lockets", "/images/gallery/real-gold-pendant.jpg"],
-          ["mangalsutra", "Mangalsutra", "/images/gallery/real-mangalsutra-fan.jpg"],
-          ["bridal-accessories", "Maang Tikka & Nath", "/images/gallery/real-tikka-crescent-star.jpg"],
-          ["nosepins", "Nose Pins", "/images/gallery/real-nath-peacock.jpg"],
-          ["chains", "Gold Chains", "/images/gallery/real-rani-haar.jpg"],
-          ["silver", "Silver & Payal", "/images/gallery/real-silver-payal-campaign.jpg"],
-          ["mens", "Men's Jewellery", "/images/collection-heroes/mens-model-hero.png"],
-          ["girls", "Girls' Jewellery", "/images/collection-heroes/girls-model-hero.png"],
-          ["children", "Children's Jewellery", "/images/collection-heroes/children-model-hero.png"],
+          ["bridal", "Bridal Sets", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378565/shri-swami-jewellers/gallery/real-gold-choker.webp"],
+          ["necklaces", "Necklace Sets", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp"],
+          ["earrings", "Jhumkas & Earrings", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378575/shri-swami-jewellers/gallery/real-gold-earrings.webp"],
+          ["bangles", "Bangles & Kadas", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378894/shri-swami-jewellers/gallery/real-silver-kada.webp"],
+          ["rings", "Rings", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378591/shri-swami-jewellers/gallery/real-gold-ring.webp"],
+          ["pendants", "Pendants & Lockets", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378586/shri-swami-jewellers/gallery/real-gold-pendant.webp"],
+          ["mangalsutra", "Mangalsutra", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378595/shri-swami-jewellers/gallery/real-mangalsutra-fan.webp"],
+          ["bridal-accessories", "Maang Tikka & Nath", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378544/shri-swami-jewellers/gallery/real-tikka-crescent-star.webp"],
+          ["nosepins", "Nose Pins", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378542/shri-swami-jewellers/gallery/real-nath-peacock.webp"],
+          ["chains", "Gold Chains", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp"],
+          ["silver", "Silver & Payal", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378547/shri-swami-jewellers/gallery/real-silver-payal-campaign.webp"],
+          ["mens", "Men's Jewellery", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378862/shri-swami-jewellers/collection-heroes/mens-model-hero.webp"],
+          ["girls", "Girls' Jewellery", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378892/shri-swami-jewellers/collection-heroes/girls-model-hero.webp"],
+          ["children", "Children's Jewellery", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378865/shri-swami-jewellers/collection-heroes/children-model-hero.webp"],
         ].map(([id, label, photo]) => (
           <Link key={id} href={`/collections/${id === "mens" ? "men" : id === "kids" || id === "children" ? "children" : id === "girls" ? "girls" : "women"}/${id}`} className="group text-[#590f1e]">
             <div className="relative mb-3 aspect-square overflow-hidden rounded-full ring-1 ring-[#d4b583] ring-offset-4 ring-offset-[#fbf6ee]">
@@ -34,13 +35,14 @@ export default function PremiumCollections() {
           </Link>
         ))}
       </div>
-      <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-1 border-t border-[#e6d5bb] pt-4 text-sm font-semibold text-[#590f1e]">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 border-t border-[#e6d5bb] pt-4 text-sm font-semibold text-[#590f1e]">
         <Link href="/gallery?cat=traditional" className="inline-flex min-h-11 items-center gap-2 hover:underline">
           Traditional &amp; Regional Designs <ArrowRight size={16} aria-hidden />
         </Link>
         <Link href="/collections" className="inline-flex min-h-11 items-center gap-2 hover:underline">
           All Collections <ArrowRight size={16} aria-hidden />
         </Link>
+      </div>
       </div>
     </section>
   );

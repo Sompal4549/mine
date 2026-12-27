@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, MapPin, MessageSquare, Phone, Send, User } from "lucide-react";
 import { validatePhone } from "@/lib/validation";
 
 const SERVICES = [
+  "Try at Home / Live Preview",
   "Chain / Clasp Repair",
   "Earring or Nose Pin Repair",
   "Ring Sizing",
@@ -13,17 +15,32 @@ const SERVICES = [
 ];
 
 export default function DoorstepRequestForm() {
+  const searchParams = useSearchParams();
+  const prefillTitle = searchParams.get("title") || "";
+  const prefillSku = searchParams.get("sku") || "";
+
   const [form, setForm] = useState({
     name: "",
     phone: "",
     city: "Delhi NCR",
     pincode: "",
     locality: "",
-    service: SERVICES[0],
+    service: SERVICES[1],
     urgency: "Flexible",
     preferredTime: "Any time during working hours",
     message: "",
   });
+
+  useEffect(() => {
+    if (!prefillTitle && !prefillSku) return;
+    setForm((prev) => ({
+      ...prev,
+      service: "Try at Home / Live Preview",
+      message:
+        prev.message ||
+        `Interested in Try-at-Home preview for: ${prefillTitle}${prefillSku ? ` (${prefillSku})` : ""}.`,
+    }));
+  }, [prefillTitle, prefillSku]);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -91,9 +108,16 @@ export default function DoorstepRequestForm() {
   return (
     <form onSubmit={submit} className="border border-[#d8b778] bg-white p-5 sm:p-7">
       <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">Book an eligible doorstep assessment</p>
+        <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
+          {prefillSku || prefillTitle ? "Book Try-at-Home / Preview" : "Book an eligible doorstep assessment"}
+        </p>
         <h2 className="mt-2 font-serif text-3xl font-semibold text-[#590f1e]">Tell us where you are and what you need</h2>
         <p className="mt-2 text-sm leading-6 text-[#58443b]">Our team checks the item and service area before confirming a visit.</p>
+        {(prefillTitle || prefillSku) && (
+          <p className="mt-3 rounded border border-[#e0cbb0] bg-[#fffaf0] px-3 py-2 text-xs font-semibold text-[#590f1e]">
+            Selected Design: {prefillTitle}{prefillSku ? ` · ${prefillSku}` : ""}
+          </p>
+        )}
       </div>
 
       {error && <p role="alert" className="mb-4 border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}

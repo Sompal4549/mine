@@ -78,8 +78,8 @@ export default function ServicesPage() {
         </a>
       </EditorialHero>
 
-      <section id="our-services" className="scroll-mt-20 bg-white px-5 py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section id="our-services" className="scroll-mt-20 bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#e9dcc8] pb-6">
             <div>
               <p className={eyebrow}>Complete Solutions</p>
@@ -159,8 +159,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-[#460b18] py-14 text-white lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
             {servicesData.process.sectionSubtitle}
           </p>
@@ -186,7 +186,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
+      <section className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14 py-14 lg:py-20">
         <p className={`text-center ${eyebrow}`}>{servicesData.advantage.sectionSubtitle}</p>
         <h2 className={`mt-3 text-center ${heading}`}>
           The Shri Swami Jewellers Advantage

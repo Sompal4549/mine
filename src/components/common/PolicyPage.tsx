@@ -11,15 +11,15 @@ type Props = {
 
 export default function PolicyPage({ title, intro, items, compare, revision }: Props) {
   return <main className="bg-[#fffaf2] text-[#482f2a] pb-16">
-    <header className="bg-[#4a101b] text-[#fff8ed] px-5 py-12 sm:py-16">
-      <div className="max-w-5xl mx-auto">
+    <header className="bg-[#4a101b] text-[#fff8ed] py-12 sm:py-16">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
         <p className="text-sm tracking-widest uppercase text-[#ecc789]">Shri Swami Jewellers</p>
         <h1 className="font-serif text-4xl sm:text-6xl my-4">{title}</h1>
         <p className="max-w-2xl leading-7">{intro}</p>
         {revision && <p className="mt-5 text-sm text-[#ecc789]">Website copy revised on <time dateTime={revision}>24 December 2026</time></p>}
       </div>
     </header>
-    <div className="max-w-5xl mx-auto px-5 xl:px-0">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
       {compare ? <div className="my-10 overflow-hidden rounded-2xl border border-[#e9d6bb] bg-white">
         <div className="hidden md:grid grid-cols-[1fr_1.4fr_2fr] gap-6 p-6 bg-[#f4e6cf] font-semibold">
           <span>Request</span><span>Eligibility</span><span>Conditions &amp; documents</span>

@@ -62,8 +62,8 @@ export default function GuideArticleView({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
 
       {/* Editorial Hero */}
-      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 bg-[#fcf1df] border-b border-[#e9dcc8]">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 bg-[#fcf1df] border-b border-[#e9dcc8]">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
           <div className="max-w-3xl space-y-3 text-left">
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
               Jewellery Guide &middot; Knowledge Centre
@@ -93,8 +93,8 @@ export default function GuideArticleView({
       </section>
 
       {/* Content */}
-      <section className="mt-8 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="mt-8">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Article body */}
           <article className="lg:col-span-8 min-w-0 space-y-6">
             <details className="border-y border-[#ddc9a9] py-4 lg:hidden">

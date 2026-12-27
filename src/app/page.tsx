@@ -58,7 +58,7 @@ export default function HomePage() {
       <HomeHeroSlider slides={homeData.hero.slides} />
 
       <nav aria-label="Jewellery shopping help" className="border-b border-[#e9dcc8] bg-[#fbf5ea]">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 grid-cols-2 py-2 md:grid-cols-4 md:py-4">
           {[
             { icon: Wrench, label: "Eligible Doorstep Repair", href: "/doorstep-service" },
             { icon: Diamond, label: "Custom Design", href: "/services/custom-jewellery-design" },
@@ -76,8 +76,8 @@ export default function HomePage() {
       <ExploreByNeed />
       <PremiumServices />
 
-      <section className="bg-[#f8f1e6] px-6 py-14 lg:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 lg:gap-16">
+      <section className="bg-[#f8f1e6] py-14 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 items-center gap-10 md:grid-cols-2 lg:gap-16">
           <div className="relative mb-6">
             <Image src={homeData.heritage.villageSketch} width={760} height={505} alt="Shitalpur, Bihar" className="w-full" unoptimized />
             <Image src={homeData.heritage.grandfatherImage} alt={homeData.heritage.grandfatherAlt} width={228} height={166} unoptimized className="absolute -bottom-7 right-4 w-28 -rotate-3 border-4 border-white shadow-lg" />
@@ -91,9 +91,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white px-5 py-14 text-center text-[#590f1e] lg:py-20">
+      <section className="bg-white py-14 text-center text-[#590f1e] lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
         <h2 className="font-serif text-4xl font-semibold lg:text-5xl">{homeData.whyChoose.title}</h2>
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-y-8 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-y-8 md:grid-cols-4">
           {[
             { icon: Diamond, title: "Three Generations", href: "/about" },
             { icon: BadgeCheck, title: "Purity & Hallmarking", href: "/trust-centre" },
@@ -104,6 +105,7 @@ export default function HomePage() {
               <Icon strokeWidth={1.25} size={32} className="text-[#956630]" />{title}
             </Link>
           ))}
+        </div>
         </div>
       </section>
 

@@ -19,8 +19,8 @@ const occasions = [
 
 export default function ExploreByNeed() {
   return (
-    <section className="bg-white px-5 py-14 lg:py-20">
-      <div className="mx-auto max-w-6xl">
+    <section className="bg-white py-14 lg:py-20">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">Find the right starting point</p>
           <h2 className="mt-2 font-serif text-4xl font-semibold text-[#590f1e] lg:text-5xl">Jewellery for Every Person and Occasion</h2>

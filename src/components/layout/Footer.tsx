@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/common/Ornaments";
 import fallbackSite from "@/data/site.json";
@@ -29,7 +29,7 @@ export default function Footer({ footerLinks = fallbackNav.footerLinks, site = f
   ];
   return (
     <footer className="border-t border-[#c49a59] bg-[#320911] text-[#f9eade]">
-      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-14">
+      <div className="mx-auto max-w-[1440px] px-3 py-10 sm:px-8 xl:px-14 lg:py-14">
         <div className="flex flex-col items-start justify-between gap-6 border-b border-[#e7be82]/30 pb-8 md:flex-row md:items-center">
           <BrandLogo inverted />
           <p className="max-w-lg font-serif text-xl leading-snug text-[#f5d69e] md:text-right lg:text-2xl">

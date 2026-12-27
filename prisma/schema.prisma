@@ -82,3 +82,119 @@ model CmsSiteSettings {
   seo       Json
   updatedAt DateTime @updatedAt
 }
+
+// ============================================================
+// Phase 2 E-Commerce Schema (Ready for PostgreSQL DATABASE_URL)
+// ============================================================
+
+model Product {
+  id              String      @id
+  sku             String      @unique
+  title           String
+  category        String
+  purity          String
+  metalType       String      @default("gold")
+  hsnCode         String      @default("7113")
+  grossWeight     Float
+  lessStoneWeight Float       @default(0)
+  netWeight       Float
+  makingType      String      @default("percent")
+  makingValue     Float       @default(14)
+  stoneValue      Float       @default(0)
+  stockQty        Int         @default(1)
+  isActive        Boolean     @default(true)
+  image           String
+  modelImage      String?
+  standImage      String?
+  realImage       String?
+  tags            String[]    @default([])
+  description     String
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  orderItems      OrderItem[]
+
+  @@index([category])
+  @@index([isActive])
+}
+
+model Customer {
+  id        String          @id @default(cuid())
+  name      String
+  email     String?         @unique
+  phone     String          @unique
+  pan       String?
+  gstin     String?
+  address   String?
+  state     String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  orders    Order[]
+  invoices  InvoiceRecord[]
+}
+
+model Order {
+  id                String          @id @default(cuid())
+  orderNumber       String          @unique
+  customerId        String
+  customer          Customer        @relation(fields: [customerId], references: [id])
+  status            String          @default("pending")
+  supplyType        String          @default("intra")
+  subtotal          Int
+  cgst              Int             @default(0)
+  sgst              Int             @default(0)
+  igst              Int             @default(0)
+  discount          Int             @default(0)
+  grandTotal        Int
+  giftWrap          Boolean         @default(false)
+  giftMessage       String?
+  paymentProvider   String?
+  razorpayOrderId   String?         @unique
+  razorpayPaymentId String?         @unique
+  paymentStatus     String          @default("unpaid")
+  notes             String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  items             OrderItem[]
+  invoices          InvoiceRecord[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id])
+  title        String
+  sku          String
+  purity       String
+  size         String?
+  qty          Int      @default(1)
+  netWeight    Float
+  ratePerGram  Float
+  makingAmount Int
+  stoneValue   Int      @default(0)
+  lineSubtotal Int
+}
+
+model InvoiceRecord {
+  id            String   @id @default(cuid())
+  docType       String   // "invoice" | "estimate"
+  docNumber     String   @unique
+  financialYear String
+  sequenceNo    Int
+  orderId       String?
+  order         Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  customerId    String?
+  customer      Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  supplyType    String   @default("intra")
+  grandTotal    Int
+  payload       Json
+  emailedAt     DateTime?
+  createdAt     DateTime @default(now())
+
+  @@unique([docType, financialYear, sequenceNo])
+  @@index([createdAt])
+}

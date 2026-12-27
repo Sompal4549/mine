@@ -30,10 +30,10 @@ function renderSection(section: CmsSection) {
   if (section.type === "hero") {
     const image = text(data.image);
     return (
-      <section className="relative isolate overflow-hidden bg-[#fcf1df] px-6 py-20 md:h-[min(calc(100svh-7rem),760px)] md:min-h-[500px] md:max-h-[calc(100svh-7rem)] lg:px-16 lg:py-28">
+      <section className="relative isolate overflow-hidden bg-[#fcf1df] py-20 md:h-[min(calc(100svh-7rem),760px)] md:min-h-[500px] md:max-h-[calc(100svh-7rem)] lg:py-28">
         {image && <Image src={image} alt={text(data.imageAlt, text(data.title, "Jewellery"))} fill unoptimized className="-z-20 object-cover" />}
         {image && <div className="absolute inset-0 -z-10 bg-[#fcf1df]/80" />}
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">{text(data.eyebrow)}</p>
           <h1 className="mt-3 max-w-3xl font-serif text-5xl font-semibold leading-tight text-[#590f1e] lg:text-7xl">{text(data.title, "Untitled Page")}</h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-[#58443b]">{text(data.description)}</p>
@@ -57,8 +57,8 @@ function renderSection(section: CmsSection) {
 
   if (section.type === "feature-grid") {
     return (
-      <section className="bg-[#fbf5ea] px-6 py-14 lg:px-16 lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-[#fbf5ea] py-14 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <h2 className="font-serif text-4xl font-semibold text-[#590f1e]">{text(data.heading)}</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {items(data.items).map((item, index) => <article key={`${text(item.title)}-${index}`} className="border-t border-[#c49a59] bg-white p-6"><h3 className="font-serif text-2xl font-semibold text-[#590f1e]">{text(item.title)}</h3><p className="mt-3 text-sm leading-7 text-[#58443b]">{text(item.description)}</p></article>)}
@@ -80,7 +80,7 @@ function renderSection(section: CmsSection) {
 
   if (section.type === "gallery") {
     return (
-      <section className="bg-white px-6 py-14 lg:px-16 lg:py-20"><div className="mx-auto max-w-6xl"><h2 className="font-serif text-4xl font-semibold text-[#590f1e]">{text(data.heading)}</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{items(data.items).map((item, index) => { const image = text(item.image); return <article key={`${image}-${index}`} className="overflow-hidden border border-[#e9dcc8] bg-[#fbf5ea]"><div className="relative aspect-square">{image && <Image src={image} alt={text(item.alt, text(item.title, "Jewellery"))} fill unoptimized className="object-cover" />}</div><div className="p-4"><h3 className="font-serif text-xl font-semibold text-[#590f1e]">{text(item.title)}</h3><p className="mt-2 text-xs leading-5 text-[#58443b]">{text(item.description)}</p></div></article>; })}</div></div></section>
+      <section className="bg-white py-14 lg:py-20"><div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14"><h2 className="font-serif text-4xl font-semibold text-[#590f1e]">{text(data.heading)}</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{items(data.items).map((item, index) => { const image = text(item.image); return <article key={`${image}-${index}`} className="overflow-hidden border border-[#e9dcc8] bg-[#fbf5ea]"><div className="relative aspect-square">{image && <Image src={image} alt={text(item.alt, text(item.title, "Jewellery"))} fill unoptimized className="object-cover" />}</div><div className="p-4"><h3 className="font-serif text-xl font-semibold text-[#590f1e]">{text(item.title)}</h3><p className="mt-2 text-xs leading-5 text-[#58443b]">{text(item.description)}</p></div></article>; })}</div></div></section>
     );
   }
 

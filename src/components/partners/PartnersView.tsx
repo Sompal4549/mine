@@ -83,7 +83,7 @@ export default function PartnersView({ partners }: { partners: Partner[] }) {
 
       {/* 2. TRUST ECOSYSTEM STRIP */}
       <nav aria-label="Partner standards" className="border-b border-[#e9dcc8] bg-[#fbf5ea]">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 py-2 md:grid-cols-4 md:py-4">
+        <div className="mx-auto grid max-w-[1440px] px-3 sm:px-8 xl:px-14 grid-cols-2 py-2 md:grid-cols-4 md:py-4">
           {[
             { icon: BadgeCheck, label: "BIS Hallmarked HUID", href: "/jewellery-guide/gold-hallmark-guide" },
             { icon: ShieldCheck, label: "XRF Purity Verified", href: "/trust-centre" },
@@ -103,8 +103,8 @@ export default function PartnersView({ partners }: { partners: Partner[] }) {
       </nav>
 
       {/* 3. FILTERABLE PARTNER DIRECTORY */}
-      <section id="partner-directory" className="scroll-mt-20 bg-white px-5 py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section id="partner-directory" className="scroll-mt-20 bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <div className="border-b border-[#e9dcc8] pb-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
@@ -214,8 +214,8 @@ export default function PartnersView({ partners }: { partners: Partner[] }) {
       </section>
 
       {/* 4. HOW WE VET OUR PARTNERS (ROYAL BURGUNDY BAND) */}
-      <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-[#460b18] py-14 text-white lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">
             Uncompromised Quality Standards
           </p>

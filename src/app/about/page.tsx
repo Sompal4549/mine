@@ -33,14 +33,14 @@ export default function AboutPage() {
         <div className="relative aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
           <Image src={hero.necklaceImage} priority unoptimized fill alt="Gold necklace on burgundy velvet beside a sketch of Shitalpur" className="object-cover object-right" />
         </div>
-        <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 text-center lg:px-[6%] lg:py-16 lg:text-left">
+        <div className="relative mx-auto w-full max-w-[1440px] px-3 pb-10 text-center sm:px-8 xl:px-14 lg:py-16 lg:text-left">
           <p className={eyebrow}>{hero.sectionSubtitle} &middot; 1966</p>
           <h1 className="mx-auto mt-4 max-w-lg text-balance font-serif text-[2.6rem] font-semibold leading-[1.05] text-[#590f1e] lg:mx-0 lg:max-w-[44%] lg:text-[clamp(3rem,4.3vw,4.8rem)]">{hero.title}</h1>
           <a href="#founder" className="mt-6 inline-flex items-center gap-3 border-b border-[#986530] pb-2 text-sm font-semibold text-[#590f1e]">Meet Our Founder <ArrowDown size={16} /></a>
         </div>
       </section>
 
-      <section id="founder" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-6 py-14 md:grid-cols-2 lg:gap-20 lg:py-24">
+      <section id="founder" className="mx-auto grid max-w-[1440px] scroll-mt-24 items-center gap-12 px-3 py-14 sm:px-8 xl:px-14 md:grid-cols-2 lg:gap-20 lg:py-24">
         <figure className="grid grid-cols-[1fr_40%] items-center gap-x-4 gap-y-4">
           <Image src={hero.villageSketch} width={760} height={505} unoptimized alt="Illustration of the family roots in Shitalpur, Bihar" className="col-span-2 w-full" />
           <Image id="founder-portrait" src={founder.image} width={228} height={166} alt={founder.name} unoptimized className="col-start-2 row-start-2 w-full max-w-[175px] justify-self-end border-4 border-white shadow-md" />
@@ -54,8 +54,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#460b18] px-6 py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-[#460b18] py-14 text-white lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14">
           <p className="text-center text-xs font-semibold uppercase tracking-[.2em] text-[#efd09a]">{journey.sectionSubtitle}</p>
           <h2 className="mt-4 text-balance text-center font-serif text-4xl font-medium lg:text-5xl">{journey.title}</h2>
           <ol className="mt-12 grid md:grid-cols-3">
@@ -71,7 +71,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
+      <section className="mx-auto max-w-[1440px] px-3 py-14 sm:px-8 xl:px-14 lg:py-20">
         <h2 className={`text-center ${heading}`}>{whatMakesUsDifferent.sectionSubtitle}</h2>
         <ul className="mt-10 grid gap-7 lg:grid-cols-5">
           {whatMakesUsDifferent.items.map(item => {

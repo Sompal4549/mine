@@ -26,8 +26,8 @@ export default function TestimonialsPage() {
       <EditorialHero image={testimonialsData.hero.necklaceImage} eyebrow={testimonialsData.hero.sectionSubtitle} title={testimonialsData.hero.title} description={testimonialsData.hero.description} />
 
       {/* Testimonials Grid */}
-      <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section>
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonialsData.testimonials.map((item) => (
             <div
               key={item.id}

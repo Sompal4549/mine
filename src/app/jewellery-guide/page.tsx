@@ -25,8 +25,8 @@ export default function JewelleryGuidePage() {
   return (
     <div className="w-full bg-[#FAF4E8] text-[#241B19] space-y-8 pb-12">
       {/* Editorial Hero */}
-      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 px-4 sm:px-8 bg-[#fcf1df] border-b border-[#e9dcc8]">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative w-full pt-8 sm:pt-10 pb-7 sm:pb-9 bg-[#fcf1df] border-b border-[#e9dcc8]">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14">
           <div className="max-w-3xl space-y-3 text-left">
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#855725]">
               {guideData.hub.hero.sectionSubtitle} &middot; Knowledge Centre
@@ -41,7 +41,7 @@ export default function JewelleryGuidePage() {
         </div>
       </section>
 
-      <section aria-label="Buying guides" className="mx-auto grid max-w-7xl gap-7 px-5 py-6 md:grid-cols-3">
+      <section aria-label="Buying guides" className="mx-auto grid max-w-[1440px] gap-7 px-3 sm:px-8 xl:px-14 py-6 md:grid-cols-3">
         {guideData.hub.categories.flatMap(category => category.articles.map(article => (
           <Link key={article.slug} href={article.href} className="group flex flex-col bg-white">
             <div className="relative aspect-[3/2]">
@@ -58,8 +58,8 @@ export default function JewelleryGuidePage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto bg-gradient-to-r from-[#4A101B] via-[#650D1B] to-[#4A101B] border-2 border-[#C18A32]/50 rounded-3xl p-6 sm:p-8 text-center shadow-lg">
+      <section className="px-3 sm:px-8 xl:px-14">
+        <div className="max-w-[1440px] mx-auto bg-gradient-to-r from-[#4A101B] via-[#650D1B] to-[#4A101B] border-2 border-[#C18A32]/50 rounded-3xl p-6 sm:p-8 text-center shadow-lg">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#D8A84E]">
             Learn Before You Buy
           </h2>

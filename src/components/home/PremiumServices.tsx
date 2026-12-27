@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import home from "@/data/home.json";
@@ -28,8 +28,8 @@ const services = [
 
 export default function PremiumServices() {
   return (
-    <section aria-label="Jewellery services" className="bg-white px-5 py-14 lg:py-20">
-      <div className="mx-auto max-w-6xl space-y-14 lg:space-y-20">
+    <section aria-label="Jewellery services" className="bg-white py-14 lg:py-20">
+      <div className="mx-auto max-w-[1440px] space-y-14 px-3 sm:px-8 xl:px-14 lg:space-y-20">
         {services.map(({ title, label, description, image, href, action, icon: Icon, details }, index) => (
           <article key={image} className="grid items-center gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
             <Image src={`/images/home/${image}.webp`} width={758} height={502} unoptimized alt="" className={index ? "w-full md:order-last" : "w-full"} />

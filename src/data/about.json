@@ -3,14 +3,14 @@
     "sectionSubtitle": "OUR HISTORY",
     "title": "One Grandfather's Craft, Three Generations of Trust.",
     "description": "In 1966, Shri Swamy Nath Sah started a small workshop in Shitalpur, Ekma (Saran, Bihar). He believed that jewellery is more than an ornament—it becomes part of a family's memories and relationships. Three generations later, we continue with the same honesty, personal attention and craftsmanship.",
-    "necklaceImage": "/images/gallery/real-rani-haar.jpg",
-    "villageSketch": "/images/home/village-sketch.jpg"
+    "necklaceImage": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378515/shri-swami-jewellers/gallery/real-rani-haar.webp",
+    "villageSketch": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378882/shri-swami-jewellers/home/village-sketch.webp"
   },
   "founder": {
     "sectionSubtitle": "OUR FOUNDER",
     "name": "Shri Swamy Nath Sah",
     "tagline": "A Guardian of Tradition",
-    "image": "/images/about/grandfather.jpg",
+    "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378868/shri-swami-jewellers/about/grandfather.webp",
     "bioParagraphs": [
       "In 1966, our grandfather Shri Swamy Nath Sah opened a small workshop in Shitalpur, Ekma (Saran, Bihar). His dream was to create jewellery that was beautiful, dependable and made to stay with every family for years.",
       "He listened carefully to every customer. The trust built through his honesty and craftsmanship remains the foundation of Shri Swami Jewellers. Three generations later, we continue that legacy."
@@ -74,7 +74,7 @@
   "vision": {
     "sectionSubtitle": "OUR VISION",
     "title": "Preserving Tradition, Creating for Tomorrow",
-    "image": "/images/gallery/real-gold-choker.jpg",
+    "image": "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378565/shri-swami-jewellers/gallery/real-gold-choker.webp",
     "statement": "To keep family heritage alive, combine craftsmanship with modern service, and become the first choice for custom, traditional and trusted jewellery solutions in Delhi, Chhapra and Siwan."
   }
 }
