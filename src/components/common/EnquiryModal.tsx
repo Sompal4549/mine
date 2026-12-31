@@ -24,12 +24,14 @@ export default function EnquiryModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  // Close modal on Escape key for keyboard accessibility
+  // Close modal on Escape key & sync defaultService when opened
   React.useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
     if (isOpen) {
+      setService(defaultService);
+      setError("");
       document.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
     }
@@ -37,7 +39,7 @@ export default function EnquiryModal({
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, defaultService, onClose]);
 
   if (!isOpen) return null;
 
@@ -102,6 +104,7 @@ export default function EnquiryModal({
     setEmail("");
     setPhone("");
     setMessage("");
+    setError("");
     setImagePreview(null);
     setIsSubmitted(false);
     onClose();
@@ -259,10 +262,10 @@ export default function EnquiryModal({
                       <span className="text-xs font-medium text-[#650D1B]">
                         Click to upload photo or sketch
                       </span>
-                      <span className="text-[10px] text-[#65564E]">PNG, JPG up to 5MB</span>
+                      <span className="text-[10px] text-[#65564E]">PNG, JPG or WebP up to 1MB</span>
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/png,image/jpeg,image/webp"
                         onChange={handleImageChange}
                         className="hidden"
                       />

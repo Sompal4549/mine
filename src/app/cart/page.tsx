@@ -17,7 +17,6 @@ import {
   Loader2,
   Gift,
 } from "lucide-react";
-import galleryData from "@/data/gallery.json";
 import { useStore } from "@/components/store/StoreProvider";
 import {
   calculatePriceBreakdown,
@@ -29,10 +28,8 @@ import {
 } from "@/lib/pricing";
 import { INDIAN_STATES } from "@/lib/invoice-types";
 
-const byId = new Map(galleryData.items.map((i) => [i.id, i]));
-
 export default function CartPage() {
-  const { cart, rates, giftWrap, giftMessage, setGiftWrap, setGiftMessage, updateQty, removeFromCart, clearCart } = useStore();
+  const { cart, catalogItems, rates, giftWrap, giftMessage, setGiftWrap, setGiftMessage, updateQty, removeFromCart, clearCart } = useStore();
   const [estOpen, setEstOpen] = useState(false);
   const [estName, setEstName] = useState("");
   const [estEmail, setEstEmail] = useState("");
@@ -50,6 +47,7 @@ export default function CartPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [estOpen]);
 
+  const byId = new Map(catalogItems.map((i) => [i.id, i]));
   const rows = cart
     .map((entry) => {
       const item = byId.get(entry.id);
@@ -279,11 +277,17 @@ export default function CartPage() {
               </div>
               <p className="mt-1 text-[11px] italic text-[#7a5b4e]">{numberToIndianWords(total)}</p>
 
+              <Link
+                href="/checkout"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#650D1B] px-5 text-sm font-semibold text-white hover:bg-[#4b0914]"
+              >
+                Proceed to Checkout <ArrowRight className="h-4 w-4" />
+              </Link>
               <a
                 href={`https://wa.me/918595355297?text=${encodeURIComponent(waMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#650D1B] px-5 text-sm font-semibold text-white hover:bg-[#4b0914]"
+                className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800"
               >
                 <MessageCircle className="h-4 w-4" /> Confirm Order on WhatsApp
               </a>
@@ -298,7 +302,7 @@ export default function CartPage() {
                 <Mail className="h-4 w-4 text-[#986530]" /> Request Official Estimate
               </button>
               <p className="mt-3 text-[11px] leading-5 text-[#7a5b4e]">
-                Note: Online card/UPI checkout (Razorpay) will be activated in Phase 2. Final price is billed on exact hallmarked weight and live gold/silver rate at confirmation.
+                Apply promo codes (like <strong>WELCOME500</strong>, <strong>FESTIVE10</strong>, <strong>HERITAGE1966</strong>) at checkout. Final price is verified on exact hallmarked weight and live IBJA rates.
               </p>
             </aside>
           </div>

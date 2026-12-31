@@ -42,6 +42,17 @@ export default function StickyMobileBar({ pageContext }: StickyMobileBarProps) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Hide on routes that have their own sticky action bars or admin controls
+  if (
+    pathname.startsWith("/product/") ||
+    pathname.startsWith("/admin") ||
+    pathname === "/cart" ||
+    pathname === "/checkout" ||
+    pathname === "/track-order" ||
+    pathname === "/wishlist"
+  ) {
+    return null;
+  }
   if (pathname === "/" && !showScrollTop) return null;
   if (pathname === "/about" && (!showScrollTop || portraitVisible)) return null;
 

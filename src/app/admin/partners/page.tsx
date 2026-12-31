@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AdminPartnersView from "@/components/admin/AdminPartnersView";
 
 export const metadata: Metadata = {
-  title: "Admin — Manage Partners | Shri Swami Jewellers",
+  title: "Manage Partners | Admin",
   robots: {
     index: false,
     follow: false,

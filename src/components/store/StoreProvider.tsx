@@ -15,6 +15,7 @@ import {
   formatINR,
   type LiveMetalRates,
 } from "@/lib/pricing";
+import type { CatalogItem } from "@/lib/ecommerce-store";
 
 export interface CartItem {
   id: string;
@@ -30,6 +31,7 @@ interface StoreContextValue {
   giftMessage: string;
   cartCount: number;
   wishlistCount: number;
+  catalogItems: CatalogItem[];
   drawerOpen: boolean;
   setDrawerOpen: (open: boolean) => void;
   setGiftWrap: (enabled: boolean) => void;
@@ -53,8 +55,6 @@ export function useStore(): StoreContextValue {
   return ctx;
 }
 
-const itemsById = new Map(galleryData.items.map((item) => [item.id, item]));
-
 export default function StoreProvider({ children }: { children: React.ReactNode }) {
   const [rates, setRates] = useState<LiveMetalRates>(FALLBACK_RATES);
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -63,6 +63,7 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
   const [giftMessage, setGiftMessage] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [catalogItems, setCatalogItems] = useState<CatalogItem[]>(galleryData.items as CatalogItem[]);
 
   // Hydrate cart, wishlist & gift preferences from localStorage
   useEffect(() => {
@@ -87,6 +88,21 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
       // ignore storage errors
     }
     setHydrated(true);
+  }, []);
+
+  // Admin product changes become visible on the customer storefront without a rebuild.
+  // The bundled catalog remains an instant fallback when the API is unavailable.
+  useEffect(() => {
+    let active = true;
+    fetch("/api/catalog", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { items?: CatalogItem[] } | null) => {
+        if (active && Array.isArray(data?.items)) setCatalogItems(data.items);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -189,10 +205,8 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
 
   const isWishlisted = useCallback((id: string) => wishlist.includes(id), [wishlist]);
 
-  const cartCount = cart.reduce((acc, c) => acc + c.qty, 0);
-  const wishlistCount = wishlist.length;
-
-  // Compute drawer summary with shared cart GST totals
+  // Compute valid rows first so stale localStorage IDs never inflate Header badges
+  const itemsById = new Map(catalogItems.map((item) => [item.id, item]));
   const cartRows = cart
     .map((entry) => {
       const item = itemsById.get(entry.id);
@@ -202,6 +216,9 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
       return { entry, item, spec, breakdown };
     })
     .filter((r): r is NonNullable<typeof r> => r !== null);
+
+  const cartCount = cartRows.reduce((acc, r) => acc + r.entry.qty, 0);
+  const wishlistCount = wishlist.filter((id) => itemsById.has(id)).length;
 
   const { subtotal, gst, total } = calculateCartTotals(
     cartRows.map((r) => ({ breakdown: r.breakdown, qty: r.entry.qty })),
@@ -220,6 +237,7 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
         rates,
         cart,
         wishlist,
+        catalogItems,
         giftWrap,
         giftMessage,
         cartCount,

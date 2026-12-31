@@ -3,14 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, ShoppingBag, Trash2, ArrowRight } from "lucide-react";
-import galleryData from "@/data/gallery.json";
 import { useStore } from "@/components/store/StoreProvider";
 import { calculatePriceBreakdown, formatINR, getProductPricingSpec } from "@/lib/pricing";
 
-const byId = new Map(galleryData.items.map((i) => [i.id, i]));
-
 export default function WishlistPage() {
-  const { wishlist, rates, toggleWishlist, addToCart } = useStore();
+  const { wishlist, catalogItems, rates, toggleWishlist, addToCart } = useStore();
+  const byId = new Map(catalogItems.map((i) => [i.id, i]));
   const items = wishlist.map((id) => byId.get(id)).filter((i): i is NonNullable<typeof i> => Boolean(i));
 
   return (

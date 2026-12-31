@@ -7,6 +7,9 @@ import ProductDetailClient, { type ShowcaseSlide } from "@/components/store/Prod
 import { FALLBACK_RATES, calculatePriceBreakdown, formatINR, getProductPricingSpec } from "@/lib/pricing";
 import { pageMetadata, SITE_URL, toAbsoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { getMergedCatalog } from "@/lib/ecommerce-store";
+
+export const dynamic = "force-dynamic";
 
 type ProductMedia = {
   modelImage?: string;
@@ -70,13 +73,15 @@ const COMPLEMENTARY_CATEGORIES: Record<string, string[]> = {
   silver: ["pendants", "rings", "earrings", "necklaces"],
 };
 
-export function generateStaticParams() {
-  return galleryData.items.map((item) => ({ id: item.id }));
+export async function generateStaticParams() {
+  const catalog = await getMergedCatalog(false);
+  return catalog.items.map((item) => ({ id: item.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const item = galleryData.items.find((entry) => entry.id === id);
+  const catalog = await getMergedCatalog(false);
+  const item = catalog.items.find((entry) => entry.id === id);
   if (!item) return { title: "Product Not Found" };
 
   const media = item as typeof item & ProductMedia;
@@ -97,7 +102,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const item = galleryData.items.find((entry) => entry.id === id);
+  const catalog = await getMergedCatalog(false);
+  const item = catalog.items.find((entry) => entry.id === id);
   if (!item) notFound();
 
   const media = item as typeof item & ProductMedia;
@@ -130,13 +136,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     "https://wa.me/918595355297?text=" +
     encodeURIComponent(`Hello Shri Swami Jewellers, I would like to discuss/order: ${item.title} (${spec.sku}, ${spec.purity})`);
 
-  const related = galleryData.items
+  const related = catalog.items
     .filter((entry) => entry.id !== item.id && entry.category === item.category)
     .slice(0, 4);
 
   const pairCats = COMPLEMENTARY_CATEGORIES[item.category] ?? ["earrings", "rings", "pendants", "necklaces"];
   const completeTheLook = pairCats
-    .map((cat) => galleryData.items.find((entry) => entry.id !== item.id && entry.category === cat))
+    .map((cat) => catalog.items.find((entry) => entry.id !== item.id && entry.category === cat))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
     .slice(0, 4);
 

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import GalleryView from "@/components/gallery/GalleryView";
 import { pageMetadata } from "@/lib/seo";
+import { getMergedCatalog } from "@/lib/ecommerce-store";
+
+export const dynamic = "force-dynamic";
 
 const AUDIENCE_LABELS: Record<string, string> = {
   women: "Women",
@@ -53,6 +56,6 @@ export default async function AudienceCollectionPage({
   params: Promise<{ audience: string; category: string }>;
 }) {
   const { audience, category } = await params;
-
-  return <GalleryView key={`${audience}-${category}`} audience={audience} category={category} />;
+  const catalog = await getMergedCatalog(false);
+  return <GalleryView key={`${audience}-${category}`} audience={audience} category={category} items={catalog.items} />;
 }

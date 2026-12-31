@@ -8,15 +8,11 @@
  * back to JSON files and logs a warning so deployments never silently lose data.
  */
 
-import { PrismaClient } from "@prisma/client";
+import { prisma as sharedPrisma } from "@/lib/prisma";
 
 const DATABASE_URL = process.env.DATABASE_URL;
 const USE_PRISMA = Boolean(DATABASE_URL);
-
-let prisma: PrismaClient | null = null;
-if (USE_PRISMA) {
-  prisma = new PrismaClient();
-}
+const prisma = USE_PRISMA ? sharedPrisma : null;
 
 // JSON fallback (local dev only)
 import fs from "fs/promises";
@@ -319,4 +315,34 @@ export async function getEnquirySubmissions(): Promise<StoredEnquiry[]> {
  */
 export function persistenceMode(): "prisma" | "json" {
   return USE_PRISMA ? "prisma" : "json";
+}
+
+export async function updateSubmissionStatus(
+  kind: "contact" | "enquiry",
+  id: string,
+  status: string
+): Promise<boolean> {
+  const allowed = new Set(["new", "contacted", "quoted", "closed"]);
+  const nextStatus = allowed.has(status) ? status : "new";
+
+  if (USE_PRISMA && prisma) {
+    try {
+      if (kind === "contact") {
+        await prisma.contactSubmission.update({ where: { id }, data: { status: nextStatus } });
+      } else {
+        await prisma.enquirySubmission.update({ where: { id }, data: { status: nextStatus } });
+      }
+      return true;
+    } catch (err) {
+      console.error("[submissions] Prisma status update failed:", err);
+    }
+  }
+
+  const file = kind === "contact" ? CONTACTS_FILE : ENQUIRIES_FILE;
+  const rows = await readJson<{ id: string; status: string }>(file);
+  const idx = rows.findIndex((r) => r.id === id);
+  if (idx === -1) return false;
+  rows[idx] = { ...rows[idx], status: nextStatus };
+  await writeJson(file, rows);
+  return true;
 }

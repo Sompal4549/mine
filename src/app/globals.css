@@ -14,6 +14,9 @@
     background-color: #fafaf9;
     color: #241B19;
     font-family: "Plus Jakarta Sans", "Inter", "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Keep dates, quantities and prices readable even when a display font is used. */
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: "lnum" 1, "pnum" 1;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -21,10 +24,21 @@
 
   h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
     font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    /* Cormorant otherwise defaults to less legible old-style figures. */
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: "lnum" 1, "pnum" 1;
   }
 
   .font-body {
     font-family: "Plus Jakarta Sans", "Inter", "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Use this for prominent amounts/counts that should align and stay crisp. */
+  .font-numeric,
+  .tabular-nums {
+    font-family: "Inter", "Plus Jakarta Sans", "Lato", system-ui, sans-serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
   }
 
   /* Accessible focus rings for keyboard navigation */

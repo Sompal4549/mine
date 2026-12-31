@@ -11,6 +11,7 @@ import VideoModal from "@/components/common/VideoModal";
 import SectionHeading from "@/components/common/SectionHeading";
 import { useStore } from "@/components/store/StoreProvider";
 import { calculatePriceBreakdown, formatINR, getProductPricingSpec } from "@/lib/pricing";
+import type { CatalogItem } from "@/lib/ecommerce-store";
 
 interface GalleryVideo {
   id: string;
@@ -117,6 +118,7 @@ export default function GalleryView({
   initialPrice = "all",
   initialOccasion = "all",
   initialSort = "featured",
+  items,
 }: {
   category?: string;
   audience?: string;
@@ -125,6 +127,7 @@ export default function GalleryView({
   initialPrice?: string;
   initialOccasion?: string;
   initialSort?: string;
+  items?: CatalogItem[];
 }) {
   const initial = categoryAliases.get(category) ?? category;
   const activeAudience = ["women", "men", "girls", "children"].includes(audience) ? audience : "";
@@ -168,7 +171,7 @@ export default function GalleryView({
 
   const enrichedItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const list = galleryData.items
+    const list = (items ?? (galleryData.items as CatalogItem[]))
       .filter((item) => {
         const tags = item.tags ?? [];
         const isAudienceMatch =
@@ -219,7 +222,7 @@ export default function GalleryView({
     else if (sortBy === "price-desc") list.sort((a, b) => b.price.total - a.price.total);
     else if (sortBy === "name-asc") list.sort((a, b) => a.item.title.localeCompare(b.item.title));
     return list;
-  }, [activeAudience, activeCategory, searchQuery, purityFilter, priceBand, occasionFilter, sortBy, rates]);
+  }, [activeAudience, activeCategory, searchQuery, purityFilter, priceBand, occasionFilter, sortBy, rates, items]);
 
   const displayedItems = enrichedItems.slice(0, visibleCount);
   const remainingCount = Math.max(0, enrichedItems.length - displayedItems.length);

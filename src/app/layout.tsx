@@ -8,6 +8,7 @@ import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import StickyMobileBar from "@/components/common/StickyMobileBar";
 import StoreProvider from "@/components/store/StoreProvider";
+import AuthProvider from "@/components/auth/AuthProvider";
 import {
   SITE_NAME,
   SITE_URL,
@@ -142,13 +143,15 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <AnnouncementBar />
-        <StoreProvider>
-          <Header navigation={cmsSettings.header} />
-          <main className="flex-1 w-full">{children}</main>
-          <Footer footerLinks={cmsSettings.footer} />
-          <FloatingWhatsApp />
-          <StickyMobileBar />
-        </StoreProvider>
+        <AuthProvider>
+          <StoreProvider>
+            <Header navigation={cmsSettings.header} />
+            <main className="flex-1 w-full">{children}</main>
+            <Footer footerLinks={cmsSettings.footer} />
+            <FloatingWhatsApp />
+            <StickyMobileBar />
+          </StoreProvider>
+        </AuthProvider>
         <Analytics />
         <SpeedInsights />
       </body>

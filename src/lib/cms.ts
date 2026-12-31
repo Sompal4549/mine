@@ -60,7 +60,11 @@ export const CMS_SECTION_TYPES: CmsSectionType[] = [
 export const RESERVED_ROUTES = new Set([
   "about",
   "admin",
+  "api",
+  "auth",
   "calculators",
+  "cart",
+  "checkout",
   "collections",
   "contact",
   "doorstep-service",
@@ -71,11 +75,14 @@ export const RESERVED_ROUTES = new Set([
   "live-metal-rates",
   "partners",
   "privacy",
+  "product",
   "refund-policy",
   "services",
   "terms",
   "testimonials",
+  "track-order",
   "trust-centre",
+  "wishlist",
 ]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {

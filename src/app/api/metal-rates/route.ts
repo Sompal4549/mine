@@ -21,7 +21,10 @@ interface IBJAGoldObservation {
 
 async function fetchIBJAGoldRates(): Promise<{ observations: IBJAGoldObservation[]; generated_at: string } | null> {
   try {
-    const res = await fetch(`${SNAPDATA_URL}/api/v1/gold/in/latest.json`, { cache: "no-store" })
+    const res = await fetch(`${SNAPDATA_URL}/api/v1/gold/in/latest.json`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    })
     if (!res.ok) return null
     const data = await res.json()
     return { observations: data.observations, generated_at: data.generated_at }
@@ -33,7 +36,10 @@ async function fetchIBJAGoldRates(): Promise<{ observations: IBJAGoldObservation
 // Fetch IBJA silver rates separately (returned in INR per kg)
 async function fetchIBJASilverRates(): Promise<{ observations: IBJAGoldObservation[]; generated_at: string } | null> {
   try {
-    const res = await fetch(`${SNAPDATA_URL}/api/v1/silver/in/latest.json`, { cache: "no-store" })
+    const res = await fetch(`${SNAPDATA_URL}/api/v1/silver/in/latest.json`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    })
     if (!res.ok) return null
     const data = await res.json()
     return { observations: data.observations, generated_at: data.generated_at }
@@ -68,7 +74,10 @@ function getIBJAGoldRateForPurity(observations: IBJAGoldObservation[], purity: "
 
 async function fetchMetalPrice(symbol: string): Promise<{ price: number | null; timestamp: string | null }> {
   try {
-    const res = await fetch(`${GOLD_API_BASE_URL}/price/${symbol}/INR`, { cache: "no-store" })
+    const res = await fetch(`${GOLD_API_BASE_URL}/price/${symbol}/INR`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    })
     if (!res.ok) return { price: null, timestamp: null }
     const data = await res.json()
     return { price: data.price ?? null, timestamp: data.timestamp ?? new Date().toISOString() }
@@ -115,12 +124,13 @@ function calculatePurityRates(pricePerGram24k: number | null) {
 
 export async function GET() {
   try {
-    // Fetch real IBJA gold rates first
-    const ibjaData = await fetchIBJAGoldRates()
-
-    // Fetch international spot rates concurrently
+    // Fetch IBJA gold, IBJA silver, and international spot rates in parallel
     const metals = ["XAU", "XAG", "XPT", "XPD"] as const
-    const results = await Promise.all(metals.map(sym => fetchMetalPrice(sym)))
+    const [ibjaData, silverData, ...results] = await Promise.all([
+      fetchIBJAGoldRates(),
+      fetchIBJASilverRates(),
+      ...metals.map(sym => fetchMetalPrice(sym)),
+    ])
 
     const internationalRates = results.map((result, idx) => {
       const symbol = metals[idx]
@@ -220,7 +230,6 @@ export async function GET() {
 
     // Silver 999 from IBJA wholesale benchmark (real data from snapdata.dev)
     // snapdata.dev returns silver in INR per kg; normalize to per gram
-    const silverData = await fetchIBJASilverRates()
     const silverObs = silverData?.observations?.find(o => o.instrument === "XAG")
     const silverValuePerGram = silverObs?.value != null
       ? normalizeSilverValueFromKg(silverObs.value)

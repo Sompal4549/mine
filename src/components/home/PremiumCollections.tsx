@@ -26,14 +26,25 @@ export default function PremiumCollections() {
           ["mens", "Men's Jewellery", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378862/shri-swami-jewellers/collection-heroes/mens-model-hero.webp"],
           ["girls", "Girls' Jewellery", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378892/shri-swami-jewellers/collection-heroes/girls-model-hero.webp"],
           ["children", "Children's Jewellery", "https://res.cloudinary.com/fjs7srkz/image/upload/v1798378865/shri-swami-jewellers/collection-heroes/children-model-hero.webp"],
-        ].map(([id, label, photo]) => (
-          <Link key={id} href={`/collections/${id === "mens" ? "men" : id === "kids" || id === "children" ? "children" : id === "girls" ? "girls" : "women"}/${id}`} className="group text-[#590f1e]">
+        ].map(([id, label, photo]) => {
+          const isAudienceTile = id === "mens" || id === "girls" || id === "children";
+          const href =
+            id === "mens"
+              ? "/collections/men/all"
+              : id === "girls"
+                ? "/collections/girls/all"
+                : id === "children"
+                  ? "/collections/children/all"
+                  : `/collections/women/${id}`;
+          return (
+          <Link key={id} href={href} className="group text-[#590f1e]" data-audience={isAudienceTile ? id : undefined}>
             <div className="relative mb-3 aspect-square overflow-hidden rounded-full ring-1 ring-[#d4b583] ring-offset-4 ring-offset-[#fbf6ee]">
               <Image src={photo} alt="" fill unoptimized sizes="(max-width:768px) 32vw, 180px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
             </div>
             <span className="font-serif text-lg font-semibold md:text-xl">{label}</span>
           </Link>
-        ))}
+          );
+        })}
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 border-t border-[#e6d5bb] pt-4 text-sm font-semibold text-[#590f1e]">
         <Link href="/gallery?cat=traditional" className="inline-flex min-h-11 items-center gap-2 hover:underline">

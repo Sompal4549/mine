@@ -3,15 +3,39 @@ import galleryData from "@/data/gallery.json";
 import { SITE_URL } from "@/lib/seo";
 import { listCmsPages } from "@/lib/cms";
 
+function hasCollectionItems(audience: string, category: string): boolean {
+  return galleryData.items.some((item) => {
+    const tags = item.tags ?? [];
+    const audMatch =
+      audience === "men"
+        ? tags.includes("mens")
+        : audience === "girls"
+          ? tags.includes("girls")
+          : audience === "children"
+            ? tags.includes("children") || tags.includes("kids")
+            : tags.includes("women") || !tags.some((t) => ["mens", "girls", "children", "kids"].includes(t));
+    if (!audMatch) return false;
+    return category === "all" || tags.includes(category) || item.category === category;
+  });
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const audiences = ["women", "men", "girls", "children"];
   const collectionRoutes = audiences.flatMap((audience) =>
-    ["all", ...galleryData.categories.map((category) => category.id).filter((id) => id !== "all")].map(
-      (category) => `/collections/${audience}/${category}`,
-    ),
+    ["all", ...galleryData.categories.map((category) => category.id).filter((id) => id !== "all")]
+      .filter((category) => hasCollectionItems(audience, category))
+      .map((category) => `/collections/${audience}/${category}`),
   );
+  const productRoutes = galleryData.items.map((item) => `/product/${item.id}`);
 
-  const cmsPages = await listCmsPages();
+  let cmsSlugs: string[] = [];
+  try {
+    const cmsPages = await listCmsPages();
+    cmsSlugs = cmsPages.filter((page) => page.status === "published").map((page) => `/${page.slug}`);
+  } catch {
+    cmsSlugs = [];
+  }
+
   const routes = [
     "",
     "/about",
@@ -39,13 +63,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/privacy",
     "/refund-policy",
     ...collectionRoutes,
-    ...cmsPages.filter((page) => page.status === "published").map((page) => `/${page.slug}`),
+    ...productRoutes,
+    ...cmsSlugs,
   ];
 
   return routes.map((route) => ({
     url: `${SITE_URL}${route}`,
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : route.startsWith("/services") ? 0.9 : 0.8,
+    changeFrequency: route === "" || route === "/live-metal-rates" ? "daily" : "weekly",
+    priority: route === "" ? 1.0 : route.startsWith("/product/") || route.startsWith("/services") ? 0.9 : 0.8,
   }));
 }
 

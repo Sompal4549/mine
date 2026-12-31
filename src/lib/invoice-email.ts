@@ -17,9 +17,14 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function stripHeaderBreaks(value: string): string {
+  return String(value ?? "").replace(/[\r\n]+/g, " ").trim();
+}
+
 function createTransporter() {
   const host = serverEnv("SMTP_HOST", "NEXT_PUBLIC_SMTP_HOST")?.trim();
-  const port = parseInt((serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT") || "587").trim(), 10);
+  const rawPort = parseInt((serverEnv("SMTP_PORT", "NEXT_PUBLIC_SMTP_PORT") || "587").trim(), 10);
+  const port = Number.isFinite(rawPort) && rawPort > 0 && rawPort <= 65535 ? rawPort : 587;
   const secure = serverEnv("SMTP_SECURE", "NEXT_PUBLIC_SMTP_SECURE")?.trim() === "true";
   const user = serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER")?.trim();
   // Strip spaces from Gmail App Passwords (Google displays them as "xxxx xxxx xxxx xxxx")
@@ -278,18 +283,22 @@ export function buildAdminEstimateNotificationHtml(payload: InvoicePayload): str
 
 export async function sendInvoiceOrEstimateEmail(payload: InvoicePayload, ccAdmin = true) {
   const transporter = createTransporter();
-  const fromName = serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers";
-  const fromEmail = serverEnv("SMTP_FROM_EMAIL", "NEXT_PUBLIC_SMTP_FROM_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
-  const adminEmail = serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL");
+  const fromName = stripHeaderBreaks(serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers");
+  const fromEmail = stripHeaderBreaks(
+    serverEnv("SMTP_FROM_EMAIL", "NEXT_PUBLIC_SMTP_FROM_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER") || ""
+  );
+  const adminEmail = stripHeaderBreaks(serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL") || "");
+  const customerEmail = stripHeaderBreaks(payload.customerEmail);
   const docLabel = payload.docType === "estimate" ? "Price Estimate" : "Tax Invoice";
   const html = buildInvoiceEmailHtml(payload);
   const attachments = buildLogoAttachments();
+  const shouldCcAdmin = Boolean(ccAdmin && adminEmail && adminEmail.toLowerCase() !== fromEmail.toLowerCase());
 
   const info = await transporter.sendMail({
     from: `"${fromName}" <${fromEmail}>`,
-    to: payload.customerEmail,
-    ...(ccAdmin && adminEmail ? { cc: adminEmail } : {}),
-    subject: `${docLabel} ${payload.docNumber} — Shri Swami Jewellers`,
+    to: customerEmail,
+    ...(shouldCcAdmin ? { cc: adminEmail } : {}),
+    subject: stripHeaderBreaks(`${docLabel} ${payload.docNumber} — Shri Swami Jewellers`),
     html,
     attachments,
   });
@@ -304,19 +313,23 @@ export async function sendInvoiceOrEstimateEmail(payload: InvoicePayload, ccAdmi
  * matches SMTP_USER, where self-CC threads are otherwise collapsed into Sent).
  */
 export async function sendAdminEstimateNotification(payload: InvoicePayload) {
-  const adminEmail = serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
+  const adminEmail = stripHeaderBreaks(
+    serverEnv("ADMIN_EMAIL", "NEXT_PUBLIC_ADMIN_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER") || ""
+  );
   if (!adminEmail) return { skipped: true as const };
 
   const transporter = createTransporter();
-  const fromName = serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers";
-  const fromEmail = serverEnv("SMTP_FROM_EMAIL", "NEXT_PUBLIC_SMTP_FROM_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER");
+  const fromName = stripHeaderBreaks(serverEnv("SMTP_FROM_NAME", "NEXT_PUBLIC_SMTP_FROM_NAME") || "Shri Swami Jewellers");
+  const fromEmail = stripHeaderBreaks(
+    serverEnv("SMTP_FROM_EMAIL", "NEXT_PUBLIC_SMTP_FROM_EMAIL") || serverEnv("SMTP_USER", "NEXT_PUBLIC_SMTP_USER") || ""
+  );
   const totals = calcInvoiceTotals(payload);
 
   const info = await transporter.sendMail({
     from: `"${fromName} Alerts" <${fromEmail}>`,
     to: adminEmail,
-    replyTo: payload.customerEmail,
-    subject: `[New Estimate] ${payload.docNumber} — ${payload.customerName} (${formatINR(totals.grandTotal)})`,
+    replyTo: stripHeaderBreaks(payload.customerEmail),
+    subject: stripHeaderBreaks(`[New Estimate] ${payload.docNumber} — ${payload.customerName} (${formatINR(totals.grandTotal)})`),
     html: buildAdminEstimateNotificationHtml(payload),
     attachments: buildLogoAttachments(),
   });

@@ -19,6 +19,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import ProductActions from "@/components/store/ProductActions";
+import ProductReviews from "@/components/store/ProductReviews";
 import { useStore } from "@/components/store/StoreProvider";
 import { calculatePriceBreakdown, formatINR, type ProductPricingSpec } from "@/lib/pricing";
 
@@ -261,6 +262,9 @@ export default function ProductDetailClient({
           </div>
         </section>
       </div>
+
+      {/* Customer Reviews & Ratings */}
+      <ProductReviews productId={item.id} productTitle={item.title} />
 
       {/* Fullscreen Zoom Lightbox */}
       {zoomOpen && (

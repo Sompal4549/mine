@@ -354,6 +354,10 @@ export default function AdminInvoicesView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <Link href="/admin" className="rounded border border-[#e0cbb0] px-3 py-1.5 text-xs font-semibold text-[#590f1e] hover:bg-[#fbf5ea]">Dashboard</Link>
+            <Link href="/admin/orders" className="rounded border border-[#e0cbb0] px-3 py-1.5 text-xs font-semibold text-[#590f1e] hover:bg-[#fbf5ea]">Orders</Link>
+            <Link href="/admin/products" className="rounded border border-[#e0cbb0] px-3 py-1.5 text-xs font-semibold text-[#590f1e] hover:bg-[#fbf5ea]">Products</Link>
+            <Link href="/admin/inbox" className="rounded border border-[#e0cbb0] px-3 py-1.5 text-xs font-semibold text-[#590f1e] hover:bg-[#fbf5ea]">Inbox</Link>
             <Link href="/admin/cms" className="rounded border border-[#e0cbb0] px-3 py-1.5 text-xs font-semibold text-[#590f1e] hover:bg-[#fbf5ea]">CMS</Link>
             <Link href="/admin/partners" className="rounded border border-[#e0cbb0] px-3 py-1.5 text-xs font-semibold text-[#590f1e] hover:bg-[#fbf5ea]">Partners</Link>
             <button

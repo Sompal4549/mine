@@ -1,7 +1,8 @@
+import { randomInt } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import galleryData from "@/data/gallery.json";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
-import { sanitizeName, sanitizeEmail, sanitizePhone, validateEmail } from "@/lib/validation";
+import { sanitizeName, sanitizeEmail, sanitizePhone, sanitizeString, validateEmail } from "@/lib/validation";
 import {
   FALLBACK_RATES,
   getProductPricingSpec,
@@ -10,6 +11,8 @@ import {
 } from "@/lib/pricing";
 import { STORE_BRANCHES, INDIAN_STATES, type InvoiceLineItem, type InvoicePayload } from "@/lib/invoice-types";
 import { sendInvoiceOrEstimateEmail, sendAdminEstimateNotification } from "@/lib/invoice-email";
+import { calcInvoiceTotals } from "@/lib/invoice-types";
+import { recordInvoice } from "@/lib/ecommerce-store";
 
 const RATE_LIMIT = { limit: 6, windowMs: 60_000 };
 const MAX_ITEMS = 30;
@@ -23,7 +26,10 @@ interface EstimateItemInput {
 
 async function getLiveOrFallbackRates(requestOrigin: string) {
   try {
-    const res = await fetch(`${requestOrigin}/api/metal-rates`, { cache: "no-store" });
+    const res = await fetch(`${requestOrigin}/api/metal-rates`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
     if (res.ok) return parseMetalRatesResponse(await res.json());
   } catch {
     // fall back to indicative rates
@@ -117,7 +123,9 @@ export async function POST(request: NextRequest) {
     const branchStateLabel = `${branch.state} (${branch.stateCode})`;
     const customerState = body.state && INDIAN_STATES.includes(body.state) ? body.state : branchStateLabel;
     const supplyType = customerState === branchStateLabel ? "intra" : "inter";
-    const estNo = `SSJ/EST/${String(today.getFullYear()).slice(-2)}-${Math.floor(1000 + Math.random() * 8999)}`;
+    const mmdd = `${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`;
+    const estNo = `SSJ/EST/${String(today.getFullYear()).slice(-2)}-${mmdd}-${randomInt(1000, 9999)}`;
+    const cleanGiftMsg = sanitizeString(String(body.giftMessage || ""), 200);
 
     const payload: InvoicePayload = {
       docType: "estimate",
@@ -155,9 +163,7 @@ export async function POST(request: NextRequest) {
       }${
         body.giftWrap
           ? ` Gift packaging requested (complimentary maroon & gold box)${
-              typeof body.giftMessage === "string" && body.giftMessage.trim()
-                ? ` — Gift card message: "${body.giftMessage.trim().slice(0, 200)}"`
-                : "."
+              cleanGiftMsg ? ` — Gift card message: "${cleanGiftMsg}"` : "."
             }`
           : ""
       }`,
@@ -168,6 +174,20 @@ export async function POST(request: NextRequest) {
     // Send customer estimate (without self-CC) + dedicated Admin Alert email so
     // Gmail/Outlook deliver a separate inbox alert with customer details & Reply-To.
     await sendInvoiceOrEstimateEmail(payload, false);
+    const invTotals = calcInvoiceTotals(payload);
+    await recordInvoice({
+      id: `inv_${Date.now()}_${randomInt(100, 999)}`,
+      docType: "estimate",
+      docNumber: estNo,
+      customerName: cleanName,
+      customerEmail: cleanEmail,
+      customerPhone: cleanPhone || "—",
+      supplyType,
+      grandTotal: invTotals.grandTotal,
+      source: "customer_web",
+      payload,
+      createdAt: new Date().toISOString(),
+    }).catch((recErr) => console.error("[estimate] Failed to log estimate history:", recErr));
     let adminNotified = false;
     try {
       const adminRes = await sendAdminEstimateNotification(payload);
@@ -177,7 +197,10 @@ export async function POST(request: NextRequest) {
     }
     return NextResponse.json({ success: true, estimateNumber: estNo, adminNotified });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Could not send estimate email.";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error("[estimate] Failed to process estimate request:", err);
+    return NextResponse.json(
+      { error: "Could not send estimate email right now. Please try again shortly or reach us on WhatsApp." },
+      { status: 500 }
+    );
   }
 }

@@ -2,6 +2,9 @@ import React from "react";
 import GalleryView from "@/components/gallery/GalleryView";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { getMergedCatalog } from "@/lib/ecommerce-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Jewellery Gallery",
@@ -32,6 +35,7 @@ export default async function GalleryPage({ searchParams }: {
   const pick = (v?: string | string[], fallback = "") => (typeof v === "string" ? v : fallback);
   const category = pick(sp.cat, "all");
   const activeAudience = pick(sp.audience);
+  const catalog = await getMergedCatalog(false);
   return (
     <GalleryView
       key={`${activeAudience}-${category}`}
@@ -42,6 +46,7 @@ export default async function GalleryPage({ searchParams }: {
       initialPrice={pick(sp.price, "all")}
       initialOccasion={pick(sp.occasion, "all")}
       initialSort={pick(sp.sort, "featured")}
+      items={catalog.items}
     />
   );
 }
