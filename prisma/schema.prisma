@@ -47,16 +47,16 @@ model CmsPage {
   id              String            @id @default(cuid())
   slug            String            @unique
   title           String
-  status          String            @default("draft")
+  status          String   @default("draft")
   seoTitle        String?
   seoDescription  String?
-  seoKeywords     String[]          @default([])
+  seoKeywords     String[]   @default([])
   ogImage         String?
   canonicalUrl    String?
-  noIndex         Boolean           @default(false)
+  noIndex         Boolean   @default(false)
   content         Json
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
   publishedAt     DateTime?
   revisions       CmsPageRevision[]
 
@@ -84,7 +84,7 @@ model CmsSiteSettings {
 }
 
 // ============================================================
-// Phase 2 E-Commerce Schema (Ready for PostgreSQL DATABASE_URL)
+// Phase 2 E-Commerce Schema (PostgreSQL persistence)
 // ============================================================
 
 model Product {
@@ -93,24 +93,24 @@ model Product {
   title           String
   category        String
   purity          String
-  metalType       String      @default("gold")
-  hsnCode         String      @default("7113")
+  metalType       String   @default("gold")
+  hsnCode         String   @default("7113")
   grossWeight     Float
-  lessStoneWeight Float       @default(0)
+  lessStoneWeight Float   @default(0)
   netWeight       Float
-  makingType      String      @default("percent")
-  makingValue     Float       @default(14)
-  stoneValue      Float       @default(0)
-  stockQty        Int         @default(1)
-  isActive        Boolean     @default(true)
+  makingType      String   @default("percent")
+  makingValue     Float   @default(14)
+  stoneValue      Float   @default(0)
+  stockQty        Int      @default(1)
+  isActive        Boolean  @default(true)
   image           String
   modelImage      String?
   standImage      String?
   realImage       String?
-  tags            String[]    @default([])
+  tags            String[] @default([])
   description     String
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
   orderItems      OrderItem[]
 
   @@index([category])
@@ -152,6 +152,22 @@ model Order {
   razorpayPaymentId String?         @unique
   paymentStatus     String          @default("unpaid")
   notes             String?
+  accessToken       String?         @unique
+  idempotencyKey    String?         @unique
+  shippingAddress   String?
+  city              String?
+  pincode           String?
+  customerState     String?
+  metalTotal        Int             @default(0)
+  makingTotal       Int             @default(0)
+  stoneTotal        Int             @default(0)
+  subtotalBeforeDiscount Int      @default(0)
+  couponCode        String?
+  courierName       String?
+  trackingNumber    String?
+  isLiveRates       Boolean         @default(false)
+  assignedPartner   Json?
+  timeline          Json?
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
   items             OrderItem[]
@@ -159,6 +175,7 @@ model Order {
 
   @@index([status])
   @@index([createdAt])
+  @@index([customerId])
 }
 
 model OrderItem {
@@ -170,13 +187,19 @@ model OrderItem {
   title        String
   sku          String
   purity       String
+  hsnCode      String   @default("7113")
   size         String?
   qty          Int      @default(1)
+  grossWeight  Float
+  lessStoneWeight Float @default(0)
   netWeight    Float
   ratePerGram  Float
+  makingChargeType String @default("percent")
+  makingChargeValue Float @default(14)
   makingAmount Int
   stoneValue   Int      @default(0)
   lineSubtotal Int
+  image        String?
 }
 
 model InvoiceRecord {
@@ -197,4 +220,99 @@ model InvoiceRecord {
 
   @@unique([docType, financialYear, sequenceNo])
   @@index([createdAt])
+}
+
+model Coupon {
+  code         String   @id
+  title        String
+  type         String   // flat | percent_making | percent_subtotal
+  value        Int
+  minSubtotal  Int      @default(0)
+  maxDiscount  Int      @default(0)
+  active       Boolean  @default(true)
+  expiresAt    DateTime?
+  usageLimit   Int?
+  usedCount    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Review {
+  id            String   @id @default(cuid())
+  productId     String
+  authorName    String
+  rating        Int
+  title         String
+  comment       String
+  status        String   @default("pending")
+  verifiedOrder Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@index([productId])
+  @@index([status])
+}
+
+model Lead {
+  id            String   @id @default(cuid())
+  name          String
+  givenName     String?
+  familyName    String?
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  googleSub     String?
+  phone         String?
+  address       String?
+  city          String?
+  state         String?
+  postalCode    String?
+  country       String?
+  locale        String?
+  avatarUrl     String?
+  provider      String
+  source        String
+  location      String?
+  signInCount   Int      @default(1)
+  lastSignedInAt DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ProcessedWebhookEvent {
+  eventId      String   @id
+  provider     String   @default("razorpay")
+  processedAt  DateTime @default(now())
+}
+
+model FcmToken {
+  token       String   @id
+  role        String   // customer | admin
+  userEmail   String?
+  city        String?
+  platform    String   // android | ios | web
+  updatedAt   DateTime @updatedAt
+
+  @@index([role])
+}
+
+model NotificationRecord {
+  id         String   @id @default(cuid())
+  title      String
+  body       String
+  kind       String   // order | offer | rate_alert | broadcast
+  targetRole String   // all | customer | admin
+  targetEmail String?
+  deepLink   String?
+  createdAt  DateTime @default(now())
+
+  @@index([targetEmail])
+}
+
+model RateAlert {
+  id         String   @id @default(cuid())
+  email      String
+  phone      String?
+  purity     String
+  targetPrice Int
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
 }

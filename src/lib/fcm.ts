@@ -1,7 +1,9 @@
 import { createSign } from "crypto";
 import fs from "fs/promises";
 import path from "path";
+import { prisma as sharedPrisma } from "@/lib/prisma";
 
+const USE_PRISMA = Boolean(process.env.DATABASE_URL);
 const LOCAL_DIR = path.join(process.cwd(), ".local-data");
 const TOKENS_FILE = path.join(LOCAL_DIR, "fcm-tokens.json");
 const NOTIFS_FILE = path.join(LOCAL_DIR, "notifications.json");
@@ -107,11 +109,35 @@ export async function getFirebaseAccessToken(): Promise<string | null> {
   return data.access_token;
 }
 
+/* ----------------------------- FCM Tokens ----------------------------- */
+
 export async function registerFcmToken(input: Omit<FcmTokenRecord, "updatedAt">): Promise<void> {
-  const rows = await readJson<FcmTokenRecord[]>(TOKENS_FILE, []);
   const now = new Date().toISOString();
-  const idx = rows.findIndex((r) => r.token === input.token);
+  if (USE_PRISMA) {
+    await (sharedPrisma as any).fcmToken.upsert({
+      where: { token: input.token },
+      update: {
+        role: input.role,
+        userEmail: input.userEmail ?? null,
+        city: input.city ?? null,
+        platform: input.platform,
+        updatedAt: now,
+      },
+      create: {
+        token: input.token,
+        role: input.role,
+        userEmail: input.userEmail ?? null,
+        city: input.city ?? null,
+        platform: input.platform,
+        updatedAt: now,
+      },
+    });
+    return;
+  }
+
+  const rows = await readJson<FcmTokenRecord[]>(TOKENS_FILE, []);
   const rec: FcmTokenRecord = { ...input, updatedAt: now };
+  const idx = rows.findIndex((r) => r.token === input.token);
   if (idx >= 0) {
     rows[idx] = rec;
   } else {
@@ -124,13 +150,41 @@ export async function pruneFcmTokens(tokens: string[]): Promise<void> {
   if (tokens.length === 0) return;
   const dead = new Set(tokens.map((t) => t.trim()).filter(Boolean));
   if (dead.size === 0) return;
+
+  if (USE_PRISMA) {
+    await (sharedPrisma as any).fcmToken.deleteMany({
+      where: { token: { in: Array.from(dead) } },
+    });
+    return;
+  }
+
   const rows = await readJson<FcmTokenRecord[]>(TOKENS_FILE, []);
   const next = rows.filter((r) => !dead.has(r.token));
   if (next.length === rows.length) return;
   await writeJson(TOKENS_FILE, next);
 }
 
+/* ---------------------------- Notifications --------------------------- */
+
 export async function listNotifications(email?: string): Promise<StoredNotification[]> {
+  if (USE_PRISMA) {
+    const rows = await (sharedPrisma as any).notificationRecord.findMany({
+      where: email ? { targetEmail: email } : {},
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    });
+    return rows.map((r: any) => ({
+      id: r.id,
+      title: r.title,
+      body: r.body,
+      kind: r.kind,
+      targetRole: r.targetRole,
+      ...(r.targetEmail ? { targetEmail: r.targetEmail } : {}),
+      ...(r.deepLink ? { deepLink: r.deepLink } : {}),
+      createdAt: r.createdAt.toISOString(),
+    }));
+  }
+
   const rows = await readJson<StoredNotification[]>(NOTIFS_FILE, []);
   return rows
     .filter((n) => !n.targetEmail || (email && n.targetEmail.toLowerCase() === email.toLowerCase()))
@@ -156,9 +210,24 @@ export async function saveAndPushNotification(params: {
     createdAt: new Date().toISOString(),
   };
 
-  const existing = await readJson<StoredNotification[]>(NOTIFS_FILE, []);
-  existing.unshift(record);
-  await writeJson(NOTIFS_FILE, existing.slice(0, 200));
+  if (USE_PRISMA) {
+    await (sharedPrisma as any).notificationRecord.create({
+      data: {
+        id: record.id,
+        title: record.title,
+        body: record.body,
+        kind: record.kind,
+        targetRole: record.targetRole,
+        targetEmail: record.targetEmail ?? null,
+        deepLink: record.deepLink ?? null,
+        createdAt: new Date(record.createdAt),
+      },
+    });
+  } else {
+    const existing = await readJson<StoredNotification[]>(NOTIFS_FILE, []);
+    existing.unshift(record);
+    await writeJson(NOTIFS_FILE, existing.slice(0, 200));
+  }
 
   if (!isFirebaseConfigured()) {
     return { id: record.id, pushed: 0, firebaseConfigured: false };
@@ -171,7 +240,21 @@ export async function saveAndPushNotification(params: {
       return { id: record.id, pushed: 0, firebaseConfigured: false };
     }
 
-    const tokens = await readJson<FcmTokenRecord[]>(TOKENS_FILE, []);
+    let tokens: FcmTokenRecord[];
+    if (USE_PRISMA) {
+      const dbTokens = await (sharedPrisma as any).fcmToken.findMany({});
+      tokens = dbTokens.map((t: any) => ({
+        token: t.token,
+        role: t.role,
+        userEmail: t.userEmail ?? undefined,
+        city: t.city ?? undefined,
+        platform: t.platform,
+        updatedAt: t.updatedAt.toISOString(),
+      }));
+    } else {
+      tokens = await readJson<FcmTokenRecord[]>(TOKENS_FILE, []);
+    }
+
     const targets = tokens.filter((t) => {
       if (params.targetEmail && t.userEmail?.toLowerCase() !== params.targetEmail.toLowerCase()) {
         return false;
@@ -239,11 +322,49 @@ export async function saveAndPushNotification(params: {
   }
 }
 
+/* ----------------------------- Rate Alerts ---------------------------- */
+
 export async function listRateAlerts(): Promise<RateAlertRecord[]> {
+  if (USE_PRISMA) {
+    const rows = await (sharedPrisma as any).rateAlert.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map((r: any) => ({
+      id: r.id,
+      email: r.email,
+      ...(r.phone ? { phone: r.phone } : {}),
+      purity: r.purity,
+      targetPrice: r.targetPrice,
+      active: r.active,
+      createdAt: r.createdAt.toISOString(),
+    }));
+  }
   return readJson<RateAlertRecord[]>(ALERTS_FILE, []);
 }
 
 export async function addRateAlert(input: Omit<RateAlertRecord, "id" | "active" | "createdAt">): Promise<RateAlertRecord> {
+  if (USE_PRISMA) {
+    const created = await (sharedPrisma as any).rateAlert.create({
+      data: {
+        email: input.email.toLowerCase().trim(),
+        phone: input.phone ?? null,
+        purity: input.purity,
+        targetPrice: Math.round(input.targetPrice),
+        active: true,
+        createdAt: new Date(),
+      },
+    });
+    return {
+      id: created.id,
+      email: created.email,
+      ...(created.phone ? { phone: created.phone } : {}),
+      purity: created.purity,
+      targetPrice: created.targetPrice,
+      active: created.active,
+      createdAt: created.createdAt.toISOString(),
+    };
+  }
+
   const rows = await readJson<RateAlertRecord[]>(ALERTS_FILE, []);
   const rec: RateAlertRecord = {
     id: `alert_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
