@@ -18,6 +18,7 @@ import type { InvoicePayload } from "@/lib/invoice-types";
 import { prisma as sharedPrisma } from "@/lib/prisma";
 
 const USE_PRISMA = Boolean(process.env.DATABASE_URL);
+const USE_PRISMA_PROD = USE_PRISMA && process.env.NODE_ENV === "production";
 const LOCAL_DIR = path.join(process.cwd(), ".local-data");
 
 const ORDERS_FILE = path.join(LOCAL_DIR, "orders.json");
@@ -1624,22 +1625,22 @@ async function prismaUpsertLead(input: {
 /* ------------------------------ Orders ------------------------------ */
 
 export async function listOrders(): Promise<StoredOrder[]> {
-  if (USE_PRISMA) return prismaListOrders();
+  if (USE_PRISMA_PROD) return prismaListOrders();
   return jsonListOrders();
 }
 
 export async function getOrderByNumber(orderNumber: string): Promise<StoredOrder | null> {
-  if (USE_PRISMA) return prismaGetOrderByNumber(orderNumber);
+  if (USE_PRISMA_PROD) return prismaGetOrderByNumber(orderNumber);
   return jsonGetOrderByNumber(orderNumber);
 }
 
 export async function getOrderByIdempotencyKey(key: string): Promise<StoredOrder | null> {
-  if (USE_PRISMA) return prismaGetOrderByIdempotencyKey(key);
+  if (USE_PRISMA_PROD) return prismaGetOrderByIdempotencyKey(key);
   return jsonGetOrderByIdempotencyKey(key);
 }
 
 export async function createOrder(order: StoredOrder): Promise<StoredOrder> {
-  if (USE_PRISMA) return prismaCreateOrder(order);
+  if (USE_PRISMA_PROD) return prismaCreateOrder(order);
   return jsonCreateOrder(order);
 }
 
@@ -1649,9 +1650,12 @@ export async function createOrderWithStock(params: {
   couponCode?: string;
 }): Promise<PlacementOutcome> {
   const { order, stockLines, couponCode } = params;
-  if (USE_PRISMA) return prismaCreateOrderWithStock({ order, stockLines, couponCode });
+  const production = process.env.NODE_ENV === "production";
+  if (USE_PRISMA && production) {
+    return prismaCreateOrderWithStock({ order, stockLines, couponCode });
+  }
 
-  // JSON path (local dev).
+  // JSON path (local dev / non-production / Prisma unavailable fallback).
   if (order.idempotencyKey) {
     const existing = await jsonGetOrderByIdempotencyKey(order.idempotencyKey);
     if (existing) return { placed: true, order: existing, duplicate: true };
@@ -1716,48 +1720,48 @@ export async function updateOrder(
   >,
   timelineNote?: string
 ): Promise<StoredOrder | null> {
-  if (USE_PRISMA) return prismaUpdateOrder(orderNumber, patch, timelineNote);
+  if (USE_PRISMA_PROD) return prismaUpdateOrder(orderNumber, patch, timelineNote);
   return jsonUpdateOrder(orderNumber, patch as Partial<StoredOrder>, timelineNote);
 }
 
 export async function cancelOrderAndRestoreStock(orderNumber: string): Promise<StoredOrder | null> {
-  if (USE_PRISMA) return prismaCancelOrderAndRestoreStock(orderNumber);
+  if (USE_PRISMA_PROD) return prismaCancelOrderAndRestoreStock(orderNumber);
   return jsonCancelOrderAndRestoreStock(orderNumber);
 }
 
 /* ------------------------- Invoice History -------------------------- */
 
 export async function listInvoiceRecords(): Promise<StoredInvoiceRecord[]> {
-  if (USE_PRISMA) return prismaListInvoiceRecords();
+  if (USE_PRISMA_PROD) return prismaListInvoiceRecords();
   return jsonListInvoiceRecords();
 }
 
 export async function recordInvoice(entry: StoredInvoiceRecord): Promise<StoredInvoiceRecord> {
-  if (USE_PRISMA) return prismaRecordInvoice(entry);
+  if (USE_PRISMA_PROD) return prismaRecordInvoice(entry);
   return jsonRecordInvoice(entry);
 }
 
 /* ----------------------------- Coupons ------------------------------ */
 
 export async function listCoupons(): Promise<CouponRecord[]> {
-  if (USE_PRISMA) return prismaListCoupons();
+  if (USE_PRISMA_PROD) return prismaListCoupons();
   return jsonListCoupons();
 }
 
 export async function saveCoupons(coupons: CouponRecord[]): Promise<CouponRecord[]> {
-  if (USE_PRISMA) return prismaSaveCoupons(coupons);
+  if (USE_PRISMA_PROD) return prismaSaveCoupons(coupons);
   return jsonSaveCoupons(coupons);
 }
 
 export async function incrementCouponUsage(rawCode: string): Promise<void> {
-  if (USE_PRISMA) return prismaIncrementCouponUsage(rawCode);
+  if (USE_PRISMA_PROD) return prismaIncrementCouponUsage(rawCode);
   return jsonIncrementCouponUsage(rawCode);
 }
 
 /* ----------------------------- Reviews ------------------------------ */
 
 export async function listAllReviews(): Promise<StoredReview[]> {
-  if (USE_PRISMA) return prismaListAllReviews();
+  if (USE_PRISMA_PROD) return prismaListAllReviews();
   return jsonListAllReviews();
 }
 
@@ -1767,7 +1771,7 @@ export async function listApprovedReviews(productId?: string): Promise<StoredRev
 }
 
 export async function addReview(review: StoredReview): Promise<StoredReview> {
-  if (USE_PRISMA) return prismaAddReview(review);
+  if (USE_PRISMA_PROD) return prismaAddReview(review);
   return jsonAddReview(review);
 }
 
@@ -1775,12 +1779,12 @@ export async function moderateReview(
   id: string,
   status: "approved" | "rejected" | "pending"
 ): Promise<StoredReview | null> {
-  if (USE_PRISMA) return prismaModerateReview(id, status);
+  if (USE_PRISMA_PROD) return prismaModerateReview(id, status);
   return jsonModerateReview(id, status);
 }
 
 export async function deleteReview(id: string): Promise<boolean> {
-  if (USE_PRISMA) return prismaDeleteReview(id);
+  if (USE_PRISMA_PROD) return prismaDeleteReview(id);
   return jsonDeleteReview(id);
 }
 
@@ -1791,7 +1795,7 @@ export async function getMergedCatalog(includeInactive = false): Promise<{
   items: CatalogItem[];
   updatedAt: string;
 }> {
-  if (USE_PRISMA) return prismaGetMergedCatalog(includeInactive);
+  if (USE_PRISMA_PROD) return prismaGetMergedCatalog(includeInactive);
   return jsonGetMergedCatalog(includeInactive);
 }
 
@@ -1799,31 +1803,31 @@ export async function upsertCatalogProduct(
   item: CatalogItem,
   isNew: boolean
 ): Promise<CatalogItem> {
-  if (USE_PRISMA) return prismaUpsertCatalogProduct(item);
+  if (USE_PRISMA_PROD) return prismaUpsertCatalogProduct(item);
   return jsonUpsertCatalogProduct(item, isNew);
 }
 
 export async function deleteCatalogProduct(id: string): Promise<boolean> {
-  if (USE_PRISMA) return prismaDeleteCatalogProduct(id);
+  if (USE_PRISMA_PROD) return prismaDeleteCatalogProduct(id);
   return jsonDeleteCatalogProduct(id);
 }
 
 /* ----------------------------- Stock -------------------------------- */
 
 export async function decrementStockForOrder(items: Array<{ productId: string; qty: number }>): Promise<void> {
-  if (USE_PRISMA) return prismaDecrementStockForOrder(items);
+  if (USE_PRISMA_PROD) return prismaDecrementStockForOrder(items);
   return jsonDecrementStockForOrder(items);
 }
 
 export async function restoreStockForOrder(items: Array<{ productId: string; qty: number }>): Promise<void> {
-  if (USE_PRISMA) return prismaRestoreStockForOrder(items);
+  if (USE_PRISMA_PROD) return prismaRestoreStockForOrder(items);
   return jsonRestoreStockForOrder(items);
 }
 
 /* ---------------------------- Webhook events ------------------------ */
 
 export async function registerWebhookEvent(key: string): Promise<boolean> {
-  if (USE_PRISMA) return prismaRegisterWebhookEvent(key);
+  if (USE_PRISMA_PROD) return prismaRegisterWebhookEvent(key);
   return jsonRegisterWebhookEvent(key);
 }
 
@@ -1834,7 +1838,7 @@ export function ecommercePersistenceMode(): "prisma" | "json" {
 /* ------------------------------ Leads ------------------------------- */
 
 export async function listLeads(): Promise<StoredLead[]> {
-  if (USE_PRISMA) return prismaListLeads();
+  if (USE_PRISMA_PROD) return prismaListLeads();
   return jsonListLeads();
 }
 
@@ -1857,6 +1861,6 @@ export async function upsertLead(input: {
   source: StoredLead["source"];
   location?: string;
 }): Promise<StoredLead> {
-  if (USE_PRISMA) return prismaUpsertLead(input);
+  if (USE_PRISMA_PROD) return prismaUpsertLead(input);
   return jsonUpsertLead(input);
 }

@@ -4,6 +4,7 @@ import path from "path";
 import { prisma as sharedPrisma } from "@/lib/prisma";
 
 const USE_PRISMA = Boolean(process.env.DATABASE_URL);
+const USE_PRISMA_PROD = USE_PRISMA && process.env.NODE_ENV === "production";
 const LOCAL_DIR = path.join(process.cwd(), ".local-data");
 const TOKENS_FILE = path.join(LOCAL_DIR, "fcm-tokens.json");
 const NOTIFS_FILE = path.join(LOCAL_DIR, "notifications.json");
@@ -113,7 +114,7 @@ export async function getFirebaseAccessToken(): Promise<string | null> {
 
 export async function registerFcmToken(input: Omit<FcmTokenRecord, "updatedAt">): Promise<void> {
   const now = new Date().toISOString();
-  if (USE_PRISMA) {
+  if (USE_PRISMA_PROD) {
     await (sharedPrisma as any).fcmToken.upsert({
       where: { token: input.token },
       update: {
@@ -151,7 +152,7 @@ export async function pruneFcmTokens(tokens: string[]): Promise<void> {
   const dead = new Set(tokens.map((t) => t.trim()).filter(Boolean));
   if (dead.size === 0) return;
 
-  if (USE_PRISMA) {
+  if (USE_PRISMA_PROD) {
     await (sharedPrisma as any).fcmToken.deleteMany({
       where: { token: { in: Array.from(dead) } },
     });
@@ -167,7 +168,7 @@ export async function pruneFcmTokens(tokens: string[]): Promise<void> {
 /* ---------------------------- Notifications --------------------------- */
 
 export async function listNotifications(email?: string): Promise<StoredNotification[]> {
-  if (USE_PRISMA) {
+  if (USE_PRISMA_PROD) {
     const rows = await (sharedPrisma as any).notificationRecord.findMany({
       where: email ? { targetEmail: email } : {},
       orderBy: { createdAt: "desc" },
@@ -210,7 +211,7 @@ export async function saveAndPushNotification(params: {
     createdAt: new Date().toISOString(),
   };
 
-  if (USE_PRISMA) {
+  if (USE_PRISMA_PROD) {
     await (sharedPrisma as any).notificationRecord.create({
       data: {
         id: record.id,
@@ -241,7 +242,7 @@ export async function saveAndPushNotification(params: {
     }
 
     let tokens: FcmTokenRecord[];
-    if (USE_PRISMA) {
+    if (USE_PRISMA_PROD) {
       const dbTokens = await (sharedPrisma as any).fcmToken.findMany({});
       tokens = dbTokens.map((t: any) => ({
         token: t.token,
@@ -325,7 +326,7 @@ export async function saveAndPushNotification(params: {
 /* ----------------------------- Rate Alerts ---------------------------- */
 
 export async function listRateAlerts(): Promise<RateAlertRecord[]> {
-  if (USE_PRISMA) {
+  if (USE_PRISMA_PROD) {
     const rows = await (sharedPrisma as any).rateAlert.findMany({
       orderBy: { createdAt: "desc" },
     });
@@ -343,7 +344,7 @@ export async function listRateAlerts(): Promise<RateAlertRecord[]> {
 }
 
 export async function addRateAlert(input: Omit<RateAlertRecord, "id" | "active" | "createdAt">): Promise<RateAlertRecord> {
-  if (USE_PRISMA) {
+  if (USE_PRISMA_PROD) {
     const created = await (sharedPrisma as any).rateAlert.create({
       data: {
         email: input.email.toLowerCase().trim(),
