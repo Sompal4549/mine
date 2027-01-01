@@ -1,7 +1,14 @@
 import { randomBytes, randomInt } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
-import { sanitizeEmail, sanitizeName, sanitizePhone, sanitizeString, validateEmail, validatePhone } from "@/lib/validation";
+import {
+  sanitizeEmail,
+  sanitizeName,
+  sanitizePhone,
+  sanitizeString,
+  validateEmail,
+  validatePhone,
+} from "@/lib/validation";
 import {
   FALLBACK_RATES,
   calculatePriceBreakdown,
@@ -11,21 +18,24 @@ import {
 import { INDIAN_STATES, STORE_BRANCHES } from "@/lib/invoice-types";
 import { applyDiscountWithGst, evaluateCoupon } from "@/lib/coupons";
 import {
-  createOrder,
-  decrementStockForOrder,
+  createOrderWithStock,
   getMergedCatalog,
-  incrementCouponUsage,
   listCoupons,
   type PaymentMethod,
   type StoredOrder,
   type StoredOrderItem,
+  updateOrder,
 } from "@/lib/ecommerce-store";
 import { sendOrderEmails } from "@/lib/order-email";
+import { findNearestPartner, sendPartnerOrderEmail } from "@/lib/partner-routing";
+import { saveAndPushNotification } from "@/lib/fcm";
 import { isRazorpayConfigured } from "@/lib/razorpay";
 
 const MAX_ITEMS = 30;
 const MAX_QTY = 20;
 const ALLOWED_METHODS: PaymentMethod[] = ["razorpay", "bank_transfer", "cod", "whatsapp"];
+const IDEMPOTENCY_KEY_MAX = 64;
+const IDEMPOTENCY_KEY_RE = /^[A-Za-z0-9_-]+$/;
 
 interface OrderItemInput {
   productId?: string;
@@ -44,6 +54,14 @@ async function getLiveOrFallbackRates(origin: string) {
     // use indicative fallback rates
   }
   return FALLBACK_RATES;
+}
+
+function sanitizeIdempotencyKey(value: unknown): string | undefined {
+  if (!value || typeof value !== "string") return undefined;
+  const key = value.trim();
+  if (!key.length || key.length > IDEMPOTENCY_KEY_MAX) return undefined;
+  if (!IDEMPOTENCY_KEY_RE.test(key)) return undefined;
+  return key;
 }
 
 export async function POST(request: NextRequest) {
@@ -72,7 +90,12 @@ export async function POST(request: NextRequest) {
       giftMessage?: string;
       paymentMethod?: string;
       notes?: string;
+      idempotencyKey?: string;
     };
+
+    const idempotencyKey =
+      sanitizeIdempotencyKey(request.headers.get("Idempotency-Key")) ||
+      sanitizeIdempotencyKey(body.idempotencyKey);
 
     const reqItems = Array.isArray(body.items) ? body.items.slice(0, MAX_ITEMS) : [];
     if (reqItems.length === 0) {
@@ -98,7 +121,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Valid phone number is required." }, { status: 400 });
     }
     if (!shippingAddress || !city || pincode.length !== 6) {
-      return NextResponse.json({ error: "Valid shipping address, city, and 6-digit PIN code are required." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Valid shipping address, city, and 6-digit PIN code are required." },
+        { status: 400 }
+      );
     }
 
     const method = (ALLOWED_METHODS.includes(body.paymentMethod as PaymentMethod)
@@ -110,6 +136,7 @@ export async function POST(request: NextRequest) {
     const liveRates = await getLiveOrFallbackRates(new URL(request.url).origin);
 
     const orderItems: StoredOrderItem[] = [];
+    const stockLines: Array<{ productId: string; qty: number }> = [];
     let metalTotal = 0;
     let makingTotal = 0;
     let stoneTotal = 0;
@@ -155,6 +182,7 @@ export async function POST(request: NextRequest) {
         lineSubtotal: bd.subtotal,
         image: product.image,
       });
+      stockLines.push({ productId: product.id, qty });
     }
 
     if (orderItems.length === 0) {
@@ -171,10 +199,14 @@ export async function POST(request: NextRequest) {
     if (body.couponCode?.trim()) {
       const coupons = await listCoupons();
       const evalRes = evaluateCoupon(coupons, body.couponCode, subtotalBeforeDiscount, makingTotal);
-      if (evalRes.valid) {
-        appliedCoupon = evalRes.code;
-        discount = evalRes.discount;
+      if (!evalRes.valid) {
+        return NextResponse.json(
+          { error: evalRes.reason || "Coupon could not be applied.", couponRejected: true },
+          { status: 400 }
+        );
       }
+      appliedCoupon = evalRes.code;
+      discount = evalRes.discount;
     }
 
     const gst = applyDiscountWithGst(subtotalBeforeDiscount, discount, supplyType);
@@ -194,6 +226,7 @@ export async function POST(request: NextRequest) {
     const order: StoredOrder = {
       id: `ord_${Date.now()}_${randomInt(1000, 9999)}`,
       accessToken: randomBytes(24).toString("hex"),
+      idempotencyKey,
       orderNumber,
       customerName,
       customerEmail,
@@ -235,26 +268,89 @@ export async function POST(request: NextRequest) {
       updatedAt: iso,
     };
 
-    await createOrder(order);
-    await decrementStockForOrder(orderItems.map((i) => ({ productId: i.productId, qty: i.qty })));
-    if (appliedCoupon) {
-      await incrementCouponUsage(appliedCoupon);
+    const nearestPartner = await findNearestPartner({ city, state: customerState, pincode }).catch(() => null);
+    if (nearestPartner) {
+      order.assignedPartner = {
+        partnerId: nearestPartner.partnerId,
+        partnerName: nearestPartner.partnerName,
+        partnerCity: nearestPartner.partnerCity,
+        matchReason: nearestPartner.matchReason,
+        emailSent: false,
+      };
     }
 
-    const emailResult = await sendOrderEmails(order);
+    const outcome = await createOrderWithStock({
+      order,
+      stockLines,
+      couponCode: appliedCoupon,
+    });
+
+    if (!outcome.placed) {
+      return NextResponse.json(
+        {
+          error: `"${outcome.stockExhausted.title}" currently has only ${outcome.stockExhausted.available} available in stock.`,
+          stockExhausted: true,
+        },
+        { status: 409 }
+      );
+    }
+
+    const savedOrder = outcome.order;
+    const isDuplicate = outcome.duplicate === true;
+
+    if (isDuplicate) {
+      return NextResponse.json({
+        success: true,
+        orderNumber: savedOrder.orderNumber,
+        grandTotal: savedOrder.grandTotal,
+        discount: savedOrder.discount,
+        couponCode: savedOrder.couponCode ?? null,
+        paymentMethod: savedOrder.paymentMethod,
+        accessToken: savedOrder.accessToken,
+        duplicate: true,
+      });
+    }
+
+    // Non-blocking, resilient notifications — a slow/failing SMTP never drops the saved order.
+    const emailResult = await sendOrderEmails(savedOrder).catch(() => ({ customerSent: false, adminSent: false }));
+    let partnerNotified = false;
+    let partnerEmailSent = false;
+    if (nearestPartner && savedOrder.assignedPartner) {
+      const pr = await sendPartnerOrderEmail(savedOrder, nearestPartner).catch(() => ({ sent: false }));
+      partnerNotified = pr.sent;
+      partnerEmailSent = pr.sent;
+      savedOrder.assignedPartner.emailSent = pr.sent;
+      await updateOrder(savedOrder.orderNumber, {
+        assignedPartner: savedOrder.assignedPartner,
+      }).catch(() => undefined);
+    }
+
+    await saveAndPushNotification({
+      title: `New Order: ${savedOrder.orderNumber}`,
+      body: `${customerName} (${city}) placed an order worth ₹${savedOrder.grandTotal.toLocaleString("en-IN")}.`,
+      kind: "order",
+      targetRole: "admin",
+      deepLink: "/admin/orders",
+    }).catch(() => undefined);
 
     return NextResponse.json({
       success: true,
-      orderNumber: order.orderNumber,
-      grandTotal: order.grandTotal,
-      discount: order.discount,
-      couponCode: order.couponCode ?? null,
-      paymentMethod: order.paymentMethod,
+      orderNumber: savedOrder.orderNumber,
+      grandTotal: savedOrder.grandTotal,
+      discount: savedOrder.discount,
+      couponCode: savedOrder.couponCode ?? null,
+      paymentMethod: savedOrder.paymentMethod,
       razorpayConfigured: isRazorpayConfigured(),
       emailSent: emailResult.customerSent,
       adminNotified: emailResult.adminSent,
-      // Never return the full order object: it contains billing data and internal notes.
-      accessToken: order.accessToken,
+      partnerNotified,
+      emailDelivery: {
+        customer: Boolean(emailResult.customerSent),
+        admin: Boolean(emailResult.adminSent),
+        partner: partnerEmailSent,
+      },
+      assignedPartner: savedOrder.assignedPartner ?? null,
+      accessToken: savedOrder.accessToken,
     });
   } catch (err) {
     console.error("[orders] Failed:", err);

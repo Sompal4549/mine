@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { listOrders, updateOrder } from "@/lib/ecommerce-store";
+import { checkRateLimit, clientIp } from "@/lib/rate-limit";
+import { listOrders, registerWebhookEvent, updateOrder } from "@/lib/ecommerce-store";
 import { getRazorpayConfig, verifyRazorpayWebhookSignature } from "@/lib/razorpay";
 
 export async function POST(request: NextRequest) {
+  const rate = await checkRateLimit(`razorpay-webhook:${clientIp(request.headers)}`, 120, 60_000);
+  if (!rate.success) {
+    return NextResponse.json(
+      { error: `Too many requests. Please wait ${rate.retryAfterSeconds} seconds.` },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+    );
+  }
+
   const cfg = getRazorpayConfig();
   if (!cfg?.webhookSecret) {
     return NextResponse.json({ error: "Webhook secret not configured." }, { status: 503 });
@@ -24,11 +33,21 @@ export async function POST(request: NextRequest) {
       };
     };
 
+    const eventType = event.event;
     const payment = event.payload?.payment?.entity;
     const rzOrderId = payment?.order_id;
     const rzPaymentId = payment?.id;
     if (!rzOrderId) {
       return NextResponse.json({ ok: true, ignored: true });
+    }
+
+    // Idempotency key: Razorpay event id, fallback to a deterministic composite.
+    const eventKey =
+      (request.headers.get("x-razorpay-event-id") || "").trim() ||
+      `${eventType}:${rzOrderId}:${rzPaymentId || "n/a"}`;
+    const isNew = await registerWebhookEvent(eventKey);
+    if (!isNew) {
+      return NextResponse.json({ ok: true, duplicate: true });
     }
 
     const orders = await listOrders();
@@ -37,7 +56,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, ignored: true });
     }
 
-    if (event.event === "payment.captured") {
+    // State transition guard: never downgrade a paid order back to failed/pending.
+    if (
+      match.paymentStatus === "paid" &&
+      (eventType === "payment.failed" || eventType === "payment.pending")
+    ) {
+      return NextResponse.json({ ok: true, ignored: true });
+    }
+
+    if (eventType === "payment.captured") {
       await updateOrder(
         match.orderNumber,
         {
@@ -47,7 +74,7 @@ export async function POST(request: NextRequest) {
         },
         `Webhook confirmed payment captured (${rzPaymentId || "n/a"}).`
       );
-    } else if (event.event === "payment.failed" && match.paymentStatus !== "paid") {
+    } else if (eventType === "payment.failed") {
       await updateOrder(
         match.orderNumber,
         { paymentStatus: "failed" },

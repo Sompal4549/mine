@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle, Heart, ShoppingBag, Search } from "lucide-react";
+import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle, Heart, ShoppingBag, Search, User } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { BrandLogo } from "@/components/common/Ornaments";
 import galleryData from "@/data/gallery.json";
@@ -335,6 +335,14 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
                 </span>
               )}
             </button>
+            <Link
+              href="/auth/mobile-signin"
+              aria-label="Sign in to your account"
+              className="inline-flex items-center gap-2 border border-[#e6d5bb] rounded-sm px-4 py-2.5 text-[#241B19] text-[13px] font-medium hover:bg-[#f4f4f5] hover:text-[#650D1B] transition-colors"
+            >
+              <User className="w-3.5 h-3.5" />
+              Sign In
+            </Link>
             <button
               onClick={() => setEnquiryModalOpen(true)}
               className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-[13px] font-semibold px-5 py-3 rounded-sm hover:shadow transition-all group"
@@ -380,6 +388,13 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
                 </span>
               )}
             </button>
+            <Link
+              href="/auth/mobile-signin"
+              aria-label="Sign in to your account"
+              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
+            >
+              <User className="w-5 h-5" />
+            </Link>
             <button
               onClick={() => setEnquiryModalOpen(true)}
               className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-2 rounded-sm"

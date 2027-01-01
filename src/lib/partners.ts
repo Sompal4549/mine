@@ -14,9 +14,11 @@ export interface Partner {
   category: PartnerCategory;
   city: string;
   description: string;
+  email?: string;
   phone?: string;
   website?: string;
   logo?: string;
+  servicePincodes?: string[];
   featured: boolean;
   active: boolean;
   createdAt: string;

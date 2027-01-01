@@ -81,6 +81,7 @@ export const RESERVED_ROUTES = new Set([
   "terms",
   "testimonials",
   "track-order",
+  "try-on",
   "trust-centre",
   "wishlist",
 ]);

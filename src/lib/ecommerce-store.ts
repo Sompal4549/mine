@@ -25,6 +25,7 @@ const COUPONS_FILE = path.join(LOCAL_DIR, "coupons.json");
 const REVIEWS_FILE = path.join(LOCAL_DIR, "reviews.json");
 const CATALOG_OVERRIDES_FILE = path.join(LOCAL_DIR, "catalog-overrides.json");
 const LEADS_FILE = path.join(LOCAL_DIR, "leads.json");
+const WEBHOOK_EVENTS_FILE = path.join(LOCAL_DIR, "webhook-events.json");
 
 export type OrderStatus =
   | "pending"
@@ -37,6 +38,13 @@ export type OrderStatus =
 
 export type PaymentStatus = "unpaid" | "pending" | "paid" | "failed" | "refunded";
 export type PaymentMethod = "razorpay" | "bank_transfer" | "cod" | "whatsapp";
+
+/**
+ * Stock applied to catalog items that do not explicitly set stockQty.
+ * These are made-to-order items: available by default, but tracked so
+ * admins can distinguish "explicitly set stock" from "default availability".
+ */
+export const DEFAULT_MADE_TO_ORDER_STOCK = 3;
 
 export interface OrderTimelineEvent {
   status: string;
@@ -98,9 +106,20 @@ export interface StoredOrder {
   status: OrderStatus;
   courierName?: string;
   trackingNumber?: string;
+  assignedPartner?: {
+    partnerId: string;
+    partnerName: string;
+    partnerCity: string;
+    matchReason: string;
+    emailSent: boolean;
+  };
   notes?: string;
   /** Browser secret used to authorize payment actions for this order. */
   accessToken?: string;
+  /** Idempotency key used to place this order (prevents duplicate orders on retry). */
+  idempotencyKey?: string;
+  /** Set to true once stock has been restored for a cancellation (prevents double-restore). */
+  stockRestored?: boolean;
   isLiveRates: boolean;
   timeline: OrderTimelineEvent[];
   createdAt: string;
@@ -227,6 +246,11 @@ export async function getOrderByNumber(orderNumber: string): Promise<StoredOrder
   return orders.find((o) => o.orderNumber.toUpperCase() === target) ?? null;
 }
 
+export async function getOrderByIdempotencyKey(key: string): Promise<StoredOrder | null> {
+  const orders = await listOrders();
+  return orders.find((o) => o.idempotencyKey === key) ?? null;
+}
+
 export async function createOrder(order: StoredOrder): Promise<StoredOrder> {
   const saved = await serializeWrite(ORDERS_FILE, async () => {
     const orders = await readJsonFile<StoredOrder[]>(ORDERS_FILE, []);
@@ -237,26 +261,33 @@ export async function createOrder(order: StoredOrder): Promise<StoredOrder> {
 
   if (USE_PRISMA) {
     try {
-      const customer = await sharedPrisma.customer.upsert({
-        where: { phone: order.customerPhone },
-        update: {
-          name: order.customerName,
-          email: order.customerEmail || undefined,
-          pan: order.customerPan || undefined,
-          gstin: order.customerGstin || undefined,
-          address: `${order.shippingAddress}, ${order.city} - ${order.pincode}`,
-          state: order.customerState,
-        },
-        create: {
-          name: order.customerName,
-          email: order.customerEmail || null,
-          phone: order.customerPhone,
-          pan: order.customerPan || null,
-          gstin: order.customerGstin || null,
-          address: `${order.shippingAddress}, ${order.city} - ${order.pincode}`,
-          state: order.customerState,
-        },
+      const customerConditions: Array<{ email?: string } | { phone: string }> = [
+        { phone: order.customerPhone },
+      ];
+      if (order.customerEmail) {
+        customerConditions.push({ email: order.customerEmail });
+      }
+      const existingCustomer = await sharedPrisma.customer.findFirst({
+        where: { OR: customerConditions },
       });
+      const customerData = {
+        name: order.customerName,
+        email: order.customerEmail || null,
+        phone: order.customerPhone,
+        pan: order.customerPan || null,
+        gstin: order.customerGstin || null,
+        address: `${order.shippingAddress}, ${order.city} - ${order.pincode}`,
+        state: order.customerState,
+      };
+      let customer;
+      if (existingCustomer) {
+        customer = await sharedPrisma.customer.update({
+          where: { id: existingCustomer.id },
+          data: customerData,
+        });
+      } else {
+        customer = await sharedPrisma.customer.create({ data: customerData });
+      }
 
       for (const item of order.items) {
         await sharedPrisma.product.upsert({
@@ -320,11 +351,197 @@ export async function createOrder(order: StoredOrder): Promise<StoredOrder> {
         },
       });
     } catch (err) {
-      console.error("[ecommerce-store] Prisma order sync skipped (JSON saved):", err);
+      console.error(
+        `[ecommerce-store] PRISMA MIRROR FAILED (order ${order.orderNumber}; JSON saved): ${err instanceof Error ? err.message : String(err)}`
+      );
     }
   }
 
   return saved;
+}
+
+export type PlacementOutcome =
+  | { placed: true; order: StoredOrder; duplicate: boolean }
+  | {
+      placed: false;
+      stockExhausted: { productId: string; title: string; available: number };
+    };
+
+/**
+ * Atomically checks stock, creates the order, decrements stock, and (optionally)
+ * increments coupon usage inside a single critical section so concurrent requests
+ * for the last unit of an item cannot both succeed.
+ *
+ * Idempotency: if order.idempotencyKey is set and an order with that key already
+ * exists, returns the existing order with duplicate=true and performs no mutation.
+ */
+export async function createOrderWithStock(params: {
+  order: StoredOrder;
+  stockLines: Array<{ productId: string; qty: number }>;
+  couponCode?: string;
+}): Promise<PlacementOutcome> {
+  const { order, stockLines, couponCode } = params;
+
+  // Fast idempotency short-circuit before any mutation.
+  if (order.idempotencyKey) {
+    const existing = await getOrderByIdempotencyKey(order.idempotencyKey);
+    if (existing) {
+      return { placed: true, order: existing, duplicate: true };
+    }
+  }
+
+  const result = await serializeWrite(ORDERS_FILE, async () => {
+    // Definitive idempotency check inside the critical section.
+    if (order.idempotencyKey) {
+      const existing = await getOrderByIdempotencyKey(order.idempotencyKey);
+      if (existing) {
+        return { placed: true, order: existing, duplicate: true } as PlacementOutcome;
+      }
+    }
+
+    // Authoritative stock check against the live catalog (read-only within the lock).
+    const catalog = await getMergedCatalog(false);
+    const byId = new Map(catalog.items.map((i) => [i.id, i]));
+    for (const line of stockLines) {
+      const product = byId.get(line.productId);
+      if (!product) continue;
+      if (typeof product.stockQty === "number" && product.stockQty < line.qty) {
+        return {
+          placed: false,
+          stockExhausted: {
+            productId: line.productId,
+            title: product.title,
+            available: product.stockQty,
+          },
+        } as PlacementOutcome;
+      }
+    }
+
+    // Persist order.
+    const orders = await readJsonFile<StoredOrder[]>(ORDERS_FILE, []);
+    orders.unshift(order);
+    await writeJsonAtomic(ORDERS_FILE, orders);
+
+    // Decrement stock (same critical section).
+    const ov = await readJsonFile<CatalogOverridesFile>(CATALOG_OVERRIDES_FILE, {
+      ...EMPTY_OVERRIDES,
+      overrides: {},
+      added: [],
+      deletedIds: [],
+    });
+    for (const line of stockLines) {
+      const isBase = galleryData.items.some((b) => b.id === line.productId);
+      if (isBase) {
+        const cur = ov.overrides[line.productId]?.stockQty ?? DEFAULT_MADE_TO_ORDER_STOCK;
+        ov.overrides[line.productId] = {
+          ...(ov.overrides[line.productId] || {}),
+          stockQty: Math.max(0, cur - line.qty),
+        };
+      } else {
+        const idx = ov.added.findIndex((a) => a.id === line.productId);
+        if (idx >= 0) {
+          ov.added[idx] = {
+            ...ov.added[idx],
+            stockQty: Math.max(0, (ov.added[idx].stockQty ?? DEFAULT_MADE_TO_ORDER_STOCK) - line.qty),
+          };
+        }
+      }
+    }
+    ov.updatedAt = new Date().toISOString();
+    await writeJsonAtomic(CATALOG_OVERRIDES_FILE, ov);
+
+    // Increment coupon usage (same critical section).
+    if (couponCode) {
+      const code = normalizeCouponCode(couponCode);
+      if (code) {
+        const existing = (await readJsonFile<CouponRecord[] | null>(COUPONS_FILE, null)) ?? [
+          ...DEFAULT_COUPONS,
+        ];
+        const idx = existing.findIndex((c) => c.code.toUpperCase() === code);
+        if (idx !== -1) {
+          existing[idx] = { ...existing[idx], usedCount: (existing[idx].usedCount || 0) + 1 };
+          await writeJsonAtomic(COUPONS_FILE, existing);
+        }
+      }
+    }
+
+    if (USE_PRISMA) {
+      try {
+        await sharedPrisma.$transaction(async (tx) => {
+          const customerConditions: Array<{ email?: string } | { phone: string }> = [
+            { phone: order.customerPhone },
+          ];
+          if (order.customerEmail) {
+            customerConditions.push({ email: order.customerEmail });
+          }
+          const existingCustomer = await tx.customer.findFirst({
+            where: { OR: customerConditions },
+          });
+          const customerData = {
+            name: order.customerName,
+            email: order.customerEmail || null,
+            phone: order.customerPhone,
+            pan: order.customerPan || null,
+            gstin: order.customerGstin || null,
+            address: `${order.shippingAddress}, ${order.city} - ${order.pincode}`,
+            state: order.customerState,
+          };
+          let customer;
+          if (existingCustomer) {
+            customer = await tx.customer.update({
+              where: { id: existingCustomer.id },
+              data: customerData,
+            });
+          } else {
+            customer = await tx.customer.create({ data: customerData });
+          }
+          await tx.order.create({
+            data: {
+              id: order.id,
+              orderNumber: order.orderNumber,
+              customerId: customer.id,
+              status: order.status,
+              supplyType: order.supplyType,
+              subtotal: order.taxableSubtotal,
+              cgst: order.cgst,
+              sgst: order.sgst,
+              igst: order.igst,
+              discount: order.discount,
+              grandTotal: order.grandTotal,
+              giftWrap: order.giftWrap,
+              giftMessage: order.giftMessage ?? null,
+              paymentProvider: order.paymentMethod,
+              razorpayOrderId: order.razorpayOrderId ?? null,
+              razorpayPaymentId: order.razorpayPaymentId ?? null,
+              paymentStatus: order.paymentStatus,
+              notes: order.notes ?? null,
+              items: {
+                create: order.items.map((it) => ({
+                  productId: it.productId,
+                  title: it.title,
+                  sku: it.sku,
+                  purity: it.purity,
+                  size: it.size ?? null,
+                  qty: it.qty,
+                  netWeight: it.netWeight,
+                  ratePerGram: it.ratePerGram,
+                  makingAmount: it.makingAmount,
+                  stoneValue: it.stoneValue,
+                  lineSubtotal: it.lineSubtotal,
+                })),
+              },
+            },
+          });
+        });
+      } catch (err) {
+        console.error("[ecommerce-store] Prisma order sync skipped (JSON saved):", err);
+      }
+    }
+
+    return { placed: true, order, duplicate: false } as PlacementOutcome;
+  });
+
+  return result;
 }
 
 export async function updateOrder(
@@ -339,6 +556,7 @@ export async function updateOrder(
       | "courierName"
       | "trackingNumber"
       | "notes"
+      | "assignedPartner"
     >
   >,
   timelineNote?: string
@@ -377,7 +595,9 @@ export async function updateOrder(
         },
       });
     } catch (err) {
-      console.error("[ecommerce-store] Prisma order update skipped:", err);
+      console.error(
+        `[ecommerce-store] PRISMA MIRROR FAILED (order ${updated.orderNumber}; JSON saved): ${err instanceof Error ? err.message : String(err)}`
+      );
     }
   }
 
@@ -497,7 +717,7 @@ export async function getMergedCatalog(includeInactive = false): Promise<{
     .map((it) => {
       const patch = ov.overrides?.[it.id];
       return {
-        stockQty: 3,
+        stockQty: DEFAULT_MADE_TO_ORDER_STOCK,
         isActive: true,
         ...it,
         ...(patch || {}),
@@ -508,7 +728,7 @@ export async function getMergedCatalog(includeInactive = false): Promise<{
   const addedItems: CatalogItem[] = (ov.added || [])
     .filter((it) => !deleted.has(it.id))
     .map((it) => ({
-      stockQty: 3,
+      stockQty: DEFAULT_MADE_TO_ORDER_STOCK,
       isActive: true,
       ...it,
     }));
@@ -597,7 +817,7 @@ export async function decrementStockForOrder(items: Array<{ productId: string; q
     for (const line of items) {
       const isBase = galleryData.items.some((b) => b.id === line.productId);
       if (isBase) {
-        const cur = ov.overrides[line.productId]?.stockQty ?? 3;
+        const cur = ov.overrides[line.productId]?.stockQty ?? DEFAULT_MADE_TO_ORDER_STOCK;
         ov.overrides[line.productId] = {
           ...(ov.overrides[line.productId] || {}),
           stockQty: Math.max(0, cur - line.qty),
@@ -607,13 +827,99 @@ export async function decrementStockForOrder(items: Array<{ productId: string; q
         if (idx >= 0) {
           ov.added[idx] = {
             ...ov.added[idx],
-            stockQty: Math.max(0, (ov.added[idx].stockQty ?? 3) - line.qty),
+            stockQty: Math.max(0, (ov.added[idx].stockQty ?? DEFAULT_MADE_TO_ORDER_STOCK) - line.qty),
           };
         }
       }
     }
     ov.updatedAt = new Date().toISOString();
     await writeJsonAtomic(CATALOG_OVERRIDES_FILE, ov);
+  });
+}
+
+/**
+ * Restores stockQty for the given order lines (inverse of decrementStockForOrder).
+ * Used when an order is cancelled. Callers must guarantee this runs at most once
+ * per order (see cancelOrderAndRestoreStock).
+ */
+export async function restoreStockForOrder(items: Array<{ productId: string; qty: number }>): Promise<void> {
+  await serializeWrite(CATALOG_OVERRIDES_FILE, async () => {
+    const ov = await readJsonFile<CatalogOverridesFile>(CATALOG_OVERRIDES_FILE, {
+      ...EMPTY_OVERRIDES,
+      overrides: {},
+      added: [],
+      deletedIds: [],
+    });
+    for (const line of items) {
+      const isBase = galleryData.items.some((b) => b.id === line.productId);
+      if (isBase) {
+        const cur = ov.overrides[line.productId]?.stockQty ?? DEFAULT_MADE_TO_ORDER_STOCK;
+        ov.overrides[line.productId] = {
+          ...(ov.overrides[line.productId] || {}),
+          stockQty: cur + line.qty,
+        };
+      } else {
+        const idx = ov.added.findIndex((a) => a.id === line.productId);
+        if (idx >= 0) {
+          ov.added[idx] = {
+            ...ov.added[idx],
+            stockQty: (ov.added[idx].stockQty ?? DEFAULT_MADE_TO_ORDER_STOCK) + line.qty,
+          };
+        }
+      }
+    }
+    ov.updatedAt = new Date().toISOString();
+    await writeJsonAtomic(CATALOG_OVERRIDES_FILE, ov);
+  });
+}
+
+/**
+ * Atomically transitions an order to "cancelled" and restores stock exactly once.
+ * Never double-restores if the order is already cancelled.
+ */
+export async function cancelOrderAndRestoreStock(orderNumber: string): Promise<StoredOrder | null> {
+  const target = orderNumber.trim().toUpperCase();
+  return serializeWrite(ORDERS_FILE, async () => {
+    const orders = await readJsonFile<StoredOrder[]>(ORDERS_FILE, []);
+    const idx = orders.findIndex((o) => o.orderNumber.toUpperCase() === target);
+    if (idx === -1) return null;
+
+    const current = orders[idx];
+    if (current.status === "cancelled") return current;
+
+    if (current.items && current.items.length) {
+      await restoreStockForOrder(current.items);
+    }
+
+    const now = new Date().toISOString();
+    const updated: StoredOrder = {
+      ...current,
+      status: "cancelled",
+      stockRestored: true,
+      updatedAt: now,
+      timeline: [
+        ...current.timeline,
+        { status: "cancelled", note: "Order cancelled; stock restored.", at: now },
+      ],
+    };
+    orders[idx] = updated;
+    await writeJsonAtomic(ORDERS_FILE, orders);
+    return updated;
+  });
+}
+
+/**
+ * Registers a webhook event key idempotently. Returns true if the key was
+ * newly registered (first delivery), false if it was already processed
+ * (duplicate delivery). Atomic within a single critical section.
+ */
+export async function registerWebhookEvent(key: string): Promise<boolean> {
+  return serializeWrite(WEBHOOK_EVENTS_FILE, async () => {
+    const rows = await readJsonFile<string[]>(WEBHOOK_EVENTS_FILE, []);
+    if (rows.includes(key)) return false;
+    rows.push(key);
+    await writeJsonAtomic(WEBHOOK_EVENTS_FILE, rows.slice(0, 5000));
+    return true;
   });
 }
 
@@ -708,24 +1014,39 @@ export async function upsertLead(input: {
 
   if (USE_PRISMA) {
     try {
-      await sharedPrisma.customer.upsert({
-        where: { email },
-        update: {
-          name: saved.name,
-          ...(saved.phone ? { phone: saved.phone } : {}),
-          ...(saved.address ? { address: saved.address } : {}),
-          ...(saved.state ? { state: saved.state } : {}),
-        },
-        create: {
-          name: saved.name,
-          email,
-          phone: saved.phone || `lead-${saved.id}`,
-          address: saved.address || null,
-          state: saved.state || null,
-        },
+      const leadPhone = saved.phone || `lead-${saved.id}`;
+      const conditions: Array<{ email?: string } | { phone: string }> = [
+        { phone: leadPhone },
+      ];
+      if (email) conditions.push({ email });
+      const existing = await sharedPrisma.customer.findFirst({
+        where: { OR: conditions },
       });
+      if (existing) {
+        await sharedPrisma.customer.update({
+          where: { id: existing.id },
+          data: {
+            name: saved.name,
+            ...(saved.phone ? { phone: saved.phone } : {}),
+            ...(saved.address ? { address: saved.address } : {}),
+            ...(saved.state ? { state: saved.state } : {}),
+          },
+        });
+      } else {
+        await sharedPrisma.customer.create({
+          data: {
+            name: saved.name,
+            email,
+            phone: leadPhone,
+            address: saved.address || null,
+            state: saved.state || null,
+          },
+        });
+      }
     } catch (err) {
-      console.error("[ecommerce-store] Prisma lead sync skipped:", err);
+      console.error(
+        `[ecommerce-store] PRISMA MIRROR FAILED (lead ${email}; JSON saved): ${err instanceof Error ? err.message : String(err)}`
+      );
     }
   }
 

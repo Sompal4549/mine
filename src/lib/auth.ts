@@ -7,6 +7,23 @@ const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || "";
 
 export const isGoogleAuthConfigured = Boolean(googleClientId && googleClientSecret);
 
+/** Whether to request sensitive Google People API scopes (phone numbers & addresses). */
+export const requestGooglePeopleScopes = process.env.GOOGLE_REQUEST_PEOPLE_SCOPES === "true";
+
+const nextAuthSecret = process.env.NEXTAUTH_SECRET?.trim();
+if (!nextAuthSecret && process.env.NODE_ENV === "production") {
+  // Fail closed in production: never fall back to ADMIN_API_TOKEN or a
+  // hardcoded dev secret. NextAuth will refuse to start without a secret,
+  // which is the intended secure behavior.
+  console.error(
+    "[auth] NEXTAUTH_SECRET is not set in production. Admin/customer sessions are disabled until NEXTAUTH_SECRET is configured."
+  );
+} else if (!nextAuthSecret) {
+  console.warn(
+    "[auth] NEXTAUTH_SECRET is not set. Using an ephemeral dev-only secret. NEVER deploy this to production."
+  );
+}
+
 interface GoogleProfileExtra {
   sub?: string;
   given_name?: string;
@@ -70,7 +87,11 @@ async function fetchGooglePeopleDetails(accessToken: string): Promise<{
 }
 
 export const authOptions: NextAuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET || process.env.ADMIN_API_TOKEN || "dev-only-insecure-secret-change-in-prod",
+  secret:
+    nextAuthSecret ||
+    (process.env.NODE_ENV === "production"
+      ? undefined
+      : "ssj-dev-ephemeral-do-not-use-in-production"),
   session: {
     strategy: "jwt",
   },
@@ -85,10 +106,14 @@ export const authOptions: NextAuthOptions = {
                 "openid",
                 "email",
                 "profile",
-                "https://www.googleapis.com/auth/user.phonenumbers.read",
-                "https://www.googleapis.com/auth/user.addresses.read",
+                ...(requestGooglePeopleScopes
+                  ? [
+                      "https://www.googleapis.com/auth/user.phonenumbers.read",
+                      "https://www.googleapis.com/auth/user.addresses.read",
+                    ]
+                  : []),
               ].join(" "),
-              prompt: "consent",
+              ...(requestGooglePeopleScopes ? { prompt: "consent" } : {}),
             },
           },
         }),
@@ -101,7 +126,7 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, account, profile }) {
       if (user?.email) {
         const gp = (profile || {}) as GoogleProfileExtra;
-        const extra = account?.access_token
+        const extra = requestGooglePeopleScopes && account?.access_token
           ? await fetchGooglePeopleDetails(account.access_token)
           : {};
         const locationParts = [extra.city, extra.state, extra.country].filter(Boolean);

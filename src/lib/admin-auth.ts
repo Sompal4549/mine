@@ -7,11 +7,38 @@
  *   disabled entirely (returns false).
  * - Supports `Authorization: Bearer <token>`, `X-Admin-Token` header, and
  *   signed `admin_session` HttpOnly cookie.
+ *
+ * Multi-token RBAC (backward compatible):
+ * - ADMIN_API_TOKEN maps to role `super_admin` (unrestricted).
+ * - Optional ADMIN_STAFF_TOKENS JSON env var maps extra tokens to
+ *   store_manager | sales | accountant | inventory roles.
+ * - `getAdminSession(request)` returns { authorized, role, label } or null.
+ * - `authorizeMinRole(request, minRole)` enforces a minimum role.
  */
 
 import { createHmac, timingSafeEqual } from "crypto";
 
 export const ADMIN_COOKIE_NAME = "ssj_admin_session";
+
+export type AdminRole = "super_admin" | "store_manager" | "sales" | "accountant" | "inventory";
+
+export interface AdminSession {
+  authorized: true;
+  role: AdminRole;
+  label?: string;
+}
+
+const ROLE_RANK: Record<AdminRole, number> = {
+  super_admin: 4,
+  store_manager: 3,
+  accountant: 2,
+  sales: 1,
+  inventory: 1,
+};
+
+function roleRank(role: AdminRole): number {
+  return ROLE_RANK[role] ?? 0;
+}
 
 function constantTimeEquals(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
@@ -28,6 +55,38 @@ export function verifyAdminToken(candidate: string): boolean {
   return constantTimeEquals(candidate.trim(), token);
 }
 
+interface StaffToken {
+  token: string;
+  role: AdminRole;
+  label?: string;
+}
+
+function parseStaffTokens(): StaffToken[] {
+  try {
+    const raw = process.env.ADMIN_STAFF_TOKENS;
+    if (!raw || !raw.trim()) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((t) => t && typeof t.token === "string" && typeof t.role === "string")
+      .map((t) => ({
+        token: t.token,
+        role: (t.role as AdminRole),
+        label: typeof t.label === "string" ? t.label : undefined,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function extractBearerToken(request: Request): string | null {
+  const authHeader = request.headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) return authHeader.slice(7).trim();
+  const custom = request.headers.get("x-admin-token");
+  if (custom) return custom.trim();
+  return null;
+}
+
 function parseCookieHeader(cookieHeader: string | null, name: string): string | null {
   if (!cookieHeader) return null;
   const parts = cookieHeader.split(";");
@@ -40,27 +99,54 @@ function parseCookieHeader(cookieHeader: string | null, name: string): string | 
   return null;
 }
 
-export function isAdminAuthorized(request: Request): boolean {
+/**
+ * Resolve the admin session for a request.
+ * Returns null when no valid admin credential is presented.
+ */
+export function getAdminSession(request: Request): AdminSession | null {
   const token = process.env.ADMIN_API_TOKEN;
-  if (!token) return false;
+  const candidate = extractBearerToken(request);
 
-  const authHeader = request.headers.get("authorization");
-  if (authHeader?.startsWith("Bearer ") && constantTimeEquals(authHeader.slice(7), token)) {
-    return true;
+  if (token && candidate && constantTimeEquals(candidate, token)) {
+    return { authorized: true, role: "super_admin" };
   }
 
-  const customHeader = request.headers.get("x-admin-token");
-  if (customHeader && constantTimeEquals(customHeader, token)) {
-    return true;
-  }
-
-  const sessionCookie = parseCookieHeader(request.headers.get("cookie"), ADMIN_COOKIE_NAME);
-  if (sessionCookie) {
-    const expected = createAdminSessionSignature(token);
-    if (constantTimeEquals(sessionCookie, expected)) {
-      return true;
+  const staffTokens = parseStaffTokens();
+  for (const staff of staffTokens) {
+    if (candidate && constantTimeEquals(candidate, staff.token)) {
+      return { authorized: true, role: staff.role, label: staff.label };
     }
   }
 
-  return false;
+  // Signed admin_session cookie (bound to ADMIN_API_TOKEN => super_admin).
+  if (token) {
+    const sessionCookie = parseCookieHeader(request.headers.get("cookie"), ADMIN_COOKIE_NAME);
+    if (sessionCookie) {
+      const expected = createAdminSessionSignature(token);
+      if (constantTimeEquals(sessionCookie, expected)) {
+        return { authorized: true, role: "super_admin" };
+      }
+    }
+  }
+
+  return null;
+}
+
+export function isAdminAuthorized(request: Request): boolean {
+  return Boolean(getAdminSession(request));
+}
+
+export function hasMinRole(session: AdminSession, minRole: AdminRole): boolean {
+  return roleRank(session.role) >= roleRank(minRole);
+}
+
+/**
+ * Authorize a request at a minimum role. Returns the session when authorized,
+ * null otherwise. super_admin satisfies any minimum role.
+ */
+export function authorizeMinRole(request: Request, minRole: AdminRole): AdminSession | null {
+  const session = getAdminSession(request);
+  if (!session) return null;
+  if (!hasMinRole(session, minRole)) return null;
+  return session;
 }

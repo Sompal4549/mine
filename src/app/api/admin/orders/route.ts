@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthorized } from "@/lib/admin-auth";
+import { isAdminAuthorized, authorizeMinRole } from "@/lib/admin-auth";
 import {
+  cancelOrderAndRestoreStock,
+  getOrderByNumber,
   listOrders,
   updateOrder,
   type OrderStatus,
   type PaymentStatus,
+  type StoredOrder,
 } from "@/lib/ecommerce-store";
 import { sanitizeString } from "@/lib/validation";
+import { saveAndPushNotification } from "@/lib/fcm";
 
 const VALID_STATUSES: OrderStatus[] = [
   "pending",
@@ -44,8 +48,13 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isAdminAuthorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = authorizeMinRole(request, "store_manager");
+  if (!session) {
+    const authorized = isAdminAuthorized(request);
+    return NextResponse.json(
+      { error: authorized ? "Forbidden: store manager role required." : "Unauthorized" },
+      { status: authorized ? 403 : 401 }
+    );
   }
 
   try {
@@ -63,6 +72,12 @@ export async function PATCH(request: Request) {
     if (!orderNumber) {
       return NextResponse.json({ error: "orderNumber is required." }, { status: 400 });
     }
+
+    const current = await getOrderByNumber(orderNumber);
+    if (!current) {
+      return NextResponse.json({ error: "Order not found." }, { status: 404 });
+    }
+    const currentStatus = current.status;
 
     const patch: Parameters<typeof updateOrder>[1] = {};
     const notes: string[] = [];
@@ -92,9 +107,28 @@ export async function PATCH(request: Request) {
         ? notes.join(" · ")
         : undefined;
 
-    const updated = await updateOrder(orderNumber, patch, timelineNote);
+    const isCancellation =
+      patch.status === "cancelled" && currentStatus !== "cancelled";
+
+    let updated: StoredOrder | null = null;
+
+    if (isCancellation) {
+      updated = await cancelOrderAndRestoreStock(orderNumber);
+    } else {
+      updated = await updateOrder(orderNumber, patch, timelineNote);
+    }
     if (!updated) {
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
+    }
+    if (patch.status) {
+      await saveAndPushNotification({
+        title: `Order ${updated.orderNumber}: ${updated.status.toUpperCase()}`,
+        body: timelineNote || `Your order status is now ${updated.status}.`,
+        kind: "order",
+        targetRole: "customer",
+        targetEmail: updated.customerEmail,
+        deepLink: `/track-order?order=${encodeURIComponent(updated.orderNumber)}`,
+      }).catch(() => undefined);
     }
     return NextResponse.json({ success: true, order: updated });
   } catch {

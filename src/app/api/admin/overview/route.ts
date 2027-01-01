@@ -42,6 +42,10 @@ export async function GET(request: Request) {
       (process.env.SMTP_PASS || process.env.NEXT_PUBLIC_SMTP_PASS)
   );
 
+  const persistence = ecommercePersistenceMode();
+  const databaseUrlSet = Boolean(process.env.DATABASE_URL);
+  const production = process.env.NODE_ENV === "production";
+
   return NextResponse.json({
     kpis: {
       totalOrders: orders.length,
@@ -59,14 +63,20 @@ export async function GET(request: Request) {
       totalEnquiries: enquiries.length,
     },
     readiness: {
-      persistence: ecommercePersistenceMode(),
-      databaseUrlSet: Boolean(process.env.DATABASE_URL),
+      persistence,
+      databaseUrlSet,
       smtpConfigured,
       razorpayConfigured: isRazorpayConfigured(),
       redisConfigured: Boolean(process.env.REDIS_URL && process.env.REDIS_TOKEN),
       cloudinaryConfigured: Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY),
     },
+    // Honest read/write source reporting so the dashboard never misleads the admin.
+    ordersReadSource: "json",
+    ordersWriteMode: persistence,
+    databaseReadMode: production && databaseUrlSet ? "prisma-intended" : "json",
+    production,
     recentOrders: orders.slice(0, 6),
     recentInvoices: invoices.slice(0, 5),
   });
 }
+
