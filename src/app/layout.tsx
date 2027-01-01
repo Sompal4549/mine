@@ -142,9 +142,9 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <AnnouncementBar />
         <AuthProvider>
           <StoreProvider>
+            <AnnouncementBar />
             <Header navigation={cmsSettings.header} />
             <main className="flex-1 w-full">{children}</main>
             <Footer footerLinks={cmsSettings.footer} />

@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle, Heart, ShoppingBag, Search, User } from "lucide-react";
-import { useStore } from "@/components/store/StoreProvider";
+import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle, Search } from "lucide-react";
 import { BrandLogo } from "@/components/common/Ornaments";
 import galleryData from "@/data/gallery.json";
 import fallbackNavData from "@/data/navigation.json";
@@ -120,7 +119,6 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
   const [searchOpen, setSearchOpen] = useState(false);
   const [headerSearch, setHeaderSearch] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
-  const { cartCount, wishlistCount, setDrawerOpen } = useStore();
 
   const submitHeaderSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -310,39 +308,6 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
             >
               <Search className="w-4 h-4" />
             </button>
-            <Link
-              href="/wishlist"
-              aria-label={`Wishlist (${wishlistCount})`}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#e6d5bb] text-[#650D1B] transition-colors hover:bg-[#fbf5ea]"
-            >
-              <Heart className="w-4 h-4" />
-              {wishlistCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C18A32] px-1 text-[10px] font-bold text-white">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label={`Cart (${cartCount})`}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#e6d5bb] text-[#650D1B] transition-colors hover:bg-[#fbf5ea]"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              {cartCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#650D1B] px-1 text-[10px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-            <Link
-              href="/auth/mobile-signin"
-              aria-label="Sign in to your account"
-              className="inline-flex items-center gap-2 border border-[#e6d5bb] rounded-sm px-4 py-2.5 text-[#241B19] text-[13px] font-medium hover:bg-[#f4f4f5] hover:text-[#650D1B] transition-colors"
-            >
-              <User className="w-3.5 h-3.5" />
-              Sign In
-            </Link>
             <button
               onClick={() => setEnquiryModalOpen(true)}
               className="inline-flex items-center gap-2 bg-[#650D1B] hover:bg-[#4A101B] text-[#ffffff] text-[13px] font-semibold px-5 py-3 rounded-sm hover:shadow transition-all group"
@@ -363,38 +328,6 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
             >
               <Search className="w-5 h-5" />
             </button>
-            <Link
-              href="/wishlist"
-              aria-label={`Wishlist (${wishlistCount})`}
-              className="relative p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
-            >
-              <Heart className="w-5 h-5" />
-              {wishlistCount > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C18A32] px-1 text-[9px] font-bold text-white">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label={`Cart (${cartCount})`}
-              className="relative p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              {cartCount > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#650D1B] px-1 text-[9px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-            <Link
-              href="/auth/mobile-signin"
-              aria-label="Sign in to your account"
-              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
-            >
-              <User className="w-5 h-5" />
-            </Link>
             <button
               onClick={() => setEnquiryModalOpen(true)}
               className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-2 rounded-sm"
