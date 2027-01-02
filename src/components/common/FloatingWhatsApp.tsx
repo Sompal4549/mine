@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, Phone, ArrowUp } from "lucide-react";
 import siteData from "@/data/site.json";
 
@@ -31,6 +32,7 @@ function YoutubeIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 export default function FloatingActions() {
+  const pathname = usePathname();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -45,30 +47,42 @@ export default function FloatingActions() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Hide on routes that have their own sticky action bars or admin controls
+  if (
+    pathname.startsWith("/product/") ||
+    pathname.startsWith("/admin") ||
+    pathname === "/cart" ||
+    pathname === "/checkout" ||
+    pathname === "/track-order" ||
+    pathname === "/wishlist"
+  ) {
+    return null;
+  }
+
   return (
     <>
       {/* ========================================================= */}
       {/* LEFT FLOATING ACTIONS: WhatsApp & Direct Call Buttons       */}
       {/* ========================================================= */}
-      <div className="fixed bottom-6 left-5 sm:left-6 z-50 hidden lg:flex flex-col items-start gap-3 select-none">
+      <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3.5 sm:bottom-6 sm:left-6 z-50 flex flex-col items-start gap-2.5 sm:gap-3 select-none">
         {/* 1. Floating WhatsApp Button */}
         <a
           href={siteData.socials.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Shri Swami Jewellers on WhatsApp"
-          className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#2ecc71] text-white shadow-[0_8px_25px_rgba(37,211,102,0.45)] hover:shadow-[0_12px_32px_rgba(37,211,102,0.7)] animate-pulse-green transform hover:scale-110 active:scale-95 transition-all duration-300"
+          className="group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#2ecc71] text-white shadow-[0_8px_25px_rgba(37,211,102,0.45)] hover:shadow-[0_12px_32px_rgba(37,211,102,0.7)] animate-pulse-green transform hover:scale-110 active:scale-95 transition-all duration-300"
         >
           {/* Notification Ping Badge */}
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+          <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex h-3 w-3 sm:h-3.5 sm:w-3.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#D8A84E] border-2 border-white shadow-xs" />
+            <span className="relative inline-flex rounded-full h-3 w-3 sm:h-3.5 sm:w-3.5 bg-[#D8A84E] border-2 border-white shadow-xs" />
           </span>
 
-          <MessageCircle className="w-7 h-7 text-white fill-current transition-transform duration-300 group-hover:rotate-12" />
+          <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7 text-white fill-current transition-transform duration-300 group-hover:rotate-12" />
 
           {/* Left Hover Tooltip */}
-          <span className="absolute left-16 sm:left-18 bg-[#128C7E] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 border border-white/25 flex items-center gap-1.5">
+          <span className="hidden lg:flex absolute left-16 sm:left-18 bg-[#128C7E] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 border border-white/25 items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
             Chat on WhatsApp
           </span>
@@ -78,17 +92,28 @@ export default function FloatingActions() {
         <a
           href={`tel:${siteData.phone}`}
           aria-label="Call Shri Swami Jewellers"
-          className="phone-icon-wiggle group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#B37B24] via-[#F3CE7B] to-[#D8A84E] text-[#4A101B] shadow-[0_8px_25px_rgba(216,168,78,0.45)] hover:shadow-[0_12px_32px_rgba(216,168,78,0.7)] animate-pulse-gold transform hover:scale-110 active:scale-95 transition-all duration-300"
+          className="phone-icon-wiggle group relative flex items-center justify-center w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#B37B24] via-[#F3CE7B] to-[#D8A84E] text-[#4A101B] shadow-[0_8px_25px_rgba(216,168,78,0.45)] hover:shadow-[0_12px_32px_rgba(216,168,78,0.7)] animate-pulse-gold transform hover:scale-110 active:scale-95 transition-all duration-300"
         >
           <Phone className="phone-wiggle-target w-5 h-5 sm:w-6 sm:h-6 text-[#4A101B] fill-[#4A101B] transition-transform duration-300" />
 
           {/* Left Hover Tooltip */}
-          <span className="absolute left-15 sm:left-17 bg-[#4A101B] text-[#ffffff] text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 border border-[#D8A84E]/50 flex items-center gap-1.5">
+          <span className="hidden lg:flex absolute left-15 sm:left-17 bg-[#4A101B] text-[#ffffff] text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 border border-[#D8A84E]/50 items-center gap-1.5">
             <Phone className="w-3 h-3 text-[#D8A84E]" />
             Call: {siteData.displayPhone}
           </span>
         </a>
       </div>
+
+      {/* Mobile Scroll To Top */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-[#C18A32]/60 bg-[#ffffff] text-[#650D1B] shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#fafaf9] hover:shadow-lg lg:hidden"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+      )}
 
       {/* ========================================================= */}
       {/* RIGHT FLOATING ACTIONS: Social Icons & Scroll-To-Top       */}

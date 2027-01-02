@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -6,7 +8,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
-import StickyMobileBar from "@/components/common/StickyMobileBar";
 import StoreProvider from "@/components/store/StoreProvider";
 import AuthProvider from "@/components/auth/AuthProvider";
 import {
@@ -126,6 +127,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cmsSettings = await getSiteSettings();
+  const session = await getServerSession(authOptions);
 
   return (
     <html lang="en" className="scroll-smooth">
@@ -137,19 +139,18 @@ export default async function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 flex flex-col bg-[#fafaf9] text-[#241B19] antialiased selection:bg-[#C18A32] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-[#fafaf9] text-[#241B19] antialiased selection:bg-[#C18A32] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <AuthProvider>
+        <AuthProvider session={session}>
           <StoreProvider>
             <AnnouncementBar />
             <Header navigation={cmsSettings.header} />
             <main className="flex-1 w-full">{children}</main>
             <Footer footerLinks={cmsSettings.footer} />
             <FloatingWhatsApp />
-            <StickyMobileBar />
           </StoreProvider>
         </AuthProvider>
         <Analytics />

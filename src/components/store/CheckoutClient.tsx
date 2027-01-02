@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -39,6 +39,10 @@ interface ConfirmedOrder {
   razorpayConfigured: boolean;
   emailSent: boolean;
   customerPhone: string;
+  assignedPartner?: {
+    partnerName: string;
+    partnerCity: string;
+  } | null;
 }
 
 declare global {
@@ -91,6 +95,14 @@ export default function CheckoutClient() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<ConfirmedOrder | null>(null);
+  const idempotencyKeyRef = useRef<string | null>(null);
+
+  const getIdempotencyKey = () => {
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = `ssj_web_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    }
+    return idempotencyKeyRef.current;
+  };
 
   const byId = new Map(catalogItems.map((i) => [i.id, i]));
   const rows = cart
@@ -153,7 +165,10 @@ export default function CheckoutClient() {
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": getIdempotencyKey(),
+        },
         body: JSON.stringify({
           items: rows.map((r) => ({ productId: r.item.id, qty: r.entry.qty, size: r.entry.size || undefined })),
           name,
@@ -173,7 +188,14 @@ export default function CheckoutClient() {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Order could not be placed.");
+      if (!res.ok) {
+        if (data.couponRejected) {
+          setAppliedCoupon(null);
+          setCouponMsg({ ok: false, text: data.error || "Coupon is no longer valid." });
+          idempotencyKeyRef.current = null;
+        }
+        throw new Error(data.error || "Order could not be placed.");
+      }
 
       // Create and complete the Razorpay payment only after the server has created
       // the order. The access token prevents another browser from paying/updating it.
@@ -236,7 +258,9 @@ export default function CheckoutClient() {
         razorpayConfigured: Boolean(data.razorpayConfigured),
         emailSent: Boolean(data.emailSent),
         customerPhone: phone,
+        assignedPartner: data.assignedPartner ?? null,
       });
+      idempotencyKeyRef.current = null;
       clearCart();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to place order.");
@@ -275,6 +299,11 @@ export default function CheckoutClient() {
                   ? "Pending Confirmation — online Razorpay keys are not active yet. We will share verified UPI / Bank details after weight confirmation."
                   : `Pending (${confirmed.paymentMethod.replace("_", " ").toUpperCase()})`}
               </p>
+              {confirmed.assignedPartner && (
+                <p className="mt-1">
+                  <strong>Assigned Partner:</strong> {confirmed.assignedPartner.partnerName} ({confirmed.assignedPartner.partnerCity})
+                </p>
+              )}
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link

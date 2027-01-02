@@ -1667,7 +1667,7 @@ export async function createOrderWithStock(params: {
       if (existing) return { placed: true, order: existing, duplicate: true } as PlacementOutcome;
     }
 
-    const catalog = await (USE_PRISMA ? prismaGetMergedCatalog(false) : jsonGetMergedCatalog(false));
+    const catalog = await jsonGetMergedCatalog(false);
     const byId = new Map(catalog.items.map((i) => [i.id, i]));
     for (const line of stockLines) {
       const product = byId.get(line.productId);

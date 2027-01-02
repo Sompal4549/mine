@@ -18,6 +18,7 @@ import {
 import servicesData from "@/data/services.json";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 const advantageIcons: Record<string, typeof Award> = {
   award: Award,
@@ -54,8 +55,17 @@ const serviceIcons: Record<string, React.ReactNode> = {
 };
 
 export default function ServicesPage() {
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services" },
+  ]);
+
   return (
     <div className="w-full bg-white text-[#544038]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
       <EditorialHero
         image={servicesData.hero.necklaceImage}
         eyebrow={servicesData.hero.sectionSubtitle}
@@ -183,6 +193,42 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-3 sm:px-8 xl:px-14 pb-8">
+        <div className="rounded-2xl border border-[#dfc8a0] bg-[#fffaf0] p-7 lg:p-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className={eyebrow}>Siwan, Bihar · Local Service</p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#590f1e] lg:text-4xl">
+                Utensils Sales &amp; Cleaning Service (Siwan Only)
+              </h2>
+              <p className="mt-3 text-[15px] leading-7 text-[#58443b]">
+                For our customers in <strong>Siwan, Bihar</strong>, we also offer stainless steel, brass, copper,
+                kansa &amp; pooja utensil sales along with safe, deep cleaning and polishing for blackened or
+                festive-used utensils and silverware.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <Link
+                href="/siwan-utensils"
+                className="inline-flex min-h-12 items-center gap-2 bg-[#590f1e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#780e26]"
+              >
+                Explore Siwan Utensils <ArrowRight size={16} />
+              </Link>
+              <a
+                href={`https://wa.me/918595355297?text=${encodeURIComponent(
+                  "Hello Shri Swami Jewellers (Siwan), I want to enquire about utensils / cleaning service in Siwan."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 border-b border-[#986530] px-1 text-sm font-semibold text-[#590f1e] hover:text-[#855725]"
+              >
+                <MessageCircle size={16} /> WhatsApp Us
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

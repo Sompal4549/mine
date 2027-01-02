@@ -180,7 +180,7 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
           isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3.5"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-8 xl:px-14 flex items-center justify-between gap-2">
           {/* Brand Logo */}
           <BrandLogo />
 
@@ -318,28 +318,29 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
           </div>
 
           {/* Mobile Actions */}
-          <div className="flex items-center gap-1 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1 lg:hidden">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-label="Search jewellery"
               aria-expanded={searchOpen}
-              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#650D1B] hover:bg-[#f4f4f5]"
             >
-              <Search className="w-5 h-5" />
+              <Search className="h-[19px] w-[19px]" />
             </button>
             <button
               onClick={() => setEnquiryModalOpen(true)}
-              className="bg-[#650D1B] text-[#ffffff] text-[12px] font-semibold px-3 py-2 rounded-sm"
+              className="inline-flex h-8 items-center whitespace-nowrap rounded-sm bg-[#650D1B] px-2.5 text-[11px] font-semibold text-[#ffffff] hover:bg-[#4A101B]"
             >
               Enquire
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Menu" aria-expanded={mobileMenuOpen}
-              className="p-2 text-[#650D1B] rounded-lg hover:bg-[#f4f4f5] transition-colors"
+              aria-label="Toggle Menu"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#650D1B] transition-colors hover:bg-[#f4f4f5]"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
@@ -353,7 +354,7 @@ export default function Header({ navigation = fallbackNavData, site = fallbackSi
                 value={headerSearch}
                 onChange={(e) => setHeaderSearch(e.target.value)}
                 placeholder="Search gold rings, bridal jhumkas, mangalsutra, nath, silver..."
-                className="h-10 flex-1 bg-transparent text-sm text-[#241B19] placeholder:text-[#9a7b6d] focus:outline-none"
+                className="h-10 min-w-0 flex-1 bg-transparent text-sm text-[#241B19] placeholder:text-[#9a7b6d] focus:outline-none"
               />
               <button
                 type="submit"

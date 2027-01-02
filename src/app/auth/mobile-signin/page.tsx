@@ -2,6 +2,8 @@ import { getServerSession } from "next-auth";
 import { authOptions, isGoogleAuthConfigured } from "@/lib/auth";
 import MobileSignInClient from "@/components/auth/MobileSignInClient";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Sign In — Shri Swami Jewellers",
   robots: { index: false, follow: false },

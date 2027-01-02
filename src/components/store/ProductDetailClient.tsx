@@ -205,12 +205,6 @@ export default function ProductDetailClient({
             )}
             <div className="flex flex-wrap gap-2 border-t border-[#f2e8d7] pt-3">
               <Link
-                href={`/try-on?product=${encodeURIComponent(item.id)}`}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded border border-[#C18A32] bg-[#fff8ec] px-3 py-2 text-xs font-semibold text-[#590f1e] hover:bg-[#f6ebd4]"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-[#b57828]" /> Try on Your Photo (Virtual Try-On)
-              </Link>
-              <Link
                 href={tryAtHomeHref}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded border border-[#e0cbb0] bg-[#fbf5ea] px-3 py-2 text-xs font-semibold text-[#590f1e] hover:bg-[#f4e6d0]"
               >

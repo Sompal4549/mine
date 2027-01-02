@@ -46,7 +46,7 @@ export function buildOrderConfirmationHtml(order: StoredOrder, isAdminAlert: boo
     )
     .join("");
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://shriswamijewellers.com").replace(/\/$/, "");
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://mine-eight-opal.vercel.app").replace(/\/$/, "");
   const trackUrl = `${siteUrl}/track-order?order=${encodeURIComponent(order.orderNumber)}`;
 
   return `<!DOCTYPE html>

@@ -44,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services/jewellery-repair",
     "/services/jewellery-customization",
     "/services/jewellery-making",
+    "/siwan-utensils",
     "/gallery",
     "/contact",
     "/collections",
@@ -67,10 +68,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cmsSlugs,
   ];
 
+  const lastModified = new Date();
   return routes.map((route) => ({
     url: `${SITE_URL}${route}`,
+    lastModified,
     changeFrequency: route === "" || route === "/live-metal-rates" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : route.startsWith("/product/") || route.startsWith("/services") ? 0.9 : 0.8,
+    priority:
+      route === ""
+        ? 1.0
+        : route.startsWith("/product/") || route.startsWith("/services")
+          ? 0.9
+          : 0.8,
   }));
 }
 

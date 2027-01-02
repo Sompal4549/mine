@@ -44,6 +44,20 @@ export const organizationJsonLd = {
       ),
       openingHoursSpecification: [OPENING_HOURS],
     },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/gallery?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
   ],
 };
 

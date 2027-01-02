@@ -21,8 +21,6 @@ export default function Footer({ footerLinks = fallbackNav.footerLinks, site = f
     {
       title: "Guides & Tools",
       links: [
-        { label: "Virtual Try-On", href: "/try-on" },
-        { label: "Sign In (Google)", href: "/auth/mobile-signin" },
         { label: "Track Your Order", href: "/track-order" },
         { label: "Live Metal Rates", href: "/live-metal-rates" },
         { label: "Price Calculators", href: "/calculators" },

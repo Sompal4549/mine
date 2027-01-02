@@ -6,7 +6,7 @@ export const SITE_URL = (
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://shriswamijewellers.com")
+      : "https://mine-eight-opal.vercel.app")
 ).replace(/\/$/, "");
 export const SITE_NAME = "Shri Swami Jewellers";
 

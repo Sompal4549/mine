@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { signIn, signOut } from "next-auth/react";
 import { CheckCircle2, ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
 
@@ -12,15 +13,19 @@ interface Props {
 }
 
 export default function MobileSignInClient({ googleConfigured, returnApp, initialUser }: Props) {
+  const router = useRouter();
   const appRedirectUrl = initialUser
     ? `shriswamijewellers://auth?name=${encodeURIComponent(initialUser.name)}&email=${encodeURIComponent(initialUser.email)}&avatar=${encodeURIComponent(initialUser.image)}`
     : "";
 
   useEffect(() => {
+    if (initialUser) {
+      router.refresh();
+    }
     if (returnApp && initialUser && appRedirectUrl) {
       window.location.href = appRedirectUrl;
     }
-  }, [returnApp, initialUser, appRedirectUrl]);
+  }, [returnApp, initialUser, appRedirectUrl, router]);
 
   return (
     <main className="flex min-h-[75vh] items-center justify-center bg-[#fbf6ee] px-4 py-12">

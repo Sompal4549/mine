@@ -74,8 +74,7 @@ const COMPLEMENTARY_CATEGORIES: Record<string, string[]> = {
 };
 
 export async function generateStaticParams() {
-  const catalog = await getMergedCatalog(false);
-  return catalog.items.map((item) => ({ id: item.id }));
+  return galleryData.items.map((item) => ({ id: item.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {

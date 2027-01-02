@@ -5,15 +5,15 @@ import Link from "next/link";
 export function BrandLogo({ inverted = false }: { inverted?: boolean }) {
   return (
     <Link href="/" aria-label="Shri Swami Jewellers home" className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2">
-      <Image src="/brand-mark.svg" alt="" width={48} height={54} unoptimized priority className="w-9 sm:w-12 h-auto" />
-      <span className="flex flex-col items-center whitespace-nowrap gap-1">
-        <span className={`font-serif text-[20px] sm:text-[26px] font-semibold leading-none tracking-tight ${inverted ? "text-[#ffebc7]" : "text-[#650d1b]"}`}>
+      <Image src="/brand-mark.svg" alt="" width={48} height={54} unoptimized priority className="h-auto w-8 sm:w-12" />
+      <span className="flex flex-col items-center gap-0.5 whitespace-nowrap sm:gap-1">
+        <span className={`font-serif text-[18px] font-semibold leading-none tracking-tight sm:text-[26px] ${inverted ? "text-[#ffebc7]" : "text-[#650d1b]"}`}>
           Shri Swami
         </span>
-        <span className={`flex items-center gap-1.5 text-[9px] sm:text-[10px] font-semibold uppercase leading-none tracking-[.24em] ${inverted ? "text-[#e4b871]" : "text-[#865716]"}`}>
-          <span className="w-2 sm:w-3 h-px bg-current" />
+        <span className={`flex items-center gap-1 text-[8px] font-semibold uppercase leading-none tracking-[.18em] sm:gap-1.5 sm:text-[10px] sm:tracking-[.24em] ${inverted ? "text-[#e4b871]" : "text-[#865716]"}`}>
+          <span className="h-px w-1.5 bg-current sm:w-3" />
           Jewellers
-          <span className="w-2 sm:w-3 h-px bg-current" />
+          <span className="h-px w-1.5 bg-current sm:w-3" />
         </span>
       </span>
     </Link>
