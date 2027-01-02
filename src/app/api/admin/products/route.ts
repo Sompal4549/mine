@@ -7,6 +7,15 @@ import {
   type CatalogItem,
 } from "@/lib/ecommerce-store";
 import { sanitizeString } from "@/lib/validation";
+import { saveAndPushNotification } from "@/lib/fcm";
+
+function isAllowedProductImage(src: string): boolean {
+  if (src.startsWith("/") || src.startsWith("https://")) return true;
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(src) && src.length <= 1_400_000) {
+    return true;
+  }
+  return false;
+}
 
 function sanitizeSlug(raw: string): string {
   return raw
@@ -56,8 +65,11 @@ export async function POST(request: Request) {
     if (!title || !image) {
       return NextResponse.json({ error: "Title and image URL are required." }, { status: 400 });
     }
-    if (!image.startsWith("/") && !image.startsWith("https://")) {
-      return NextResponse.json({ error: "Image must be a relative /path or https:// URL." }, { status: 400 });
+    if (!isAllowedProductImage(image)) {
+      return NextResponse.json(
+        { error: "Image must be a relative /path, https:// URL, or uploaded photo (< 1 MB)." },
+        { status: 400 }
+      );
     }
 
     const stockQty = Math.max(0, Math.min(999, Math.round(Number(body.stockQty ?? 1))));
@@ -81,6 +93,17 @@ export async function POST(request: Request) {
       },
       true
     );
+    // Notify customers automatically when a new product is launched.
+    if (saved.isActive !== false) {
+      await saveAndPushNotification({
+        title: `New Arrival: ${saved.title}`,
+        body: `Explore our latest handcrafted ${saved.category} design at Shri Swami Jewellers.`,
+        kind: "broadcast",
+        targetRole: "customer",
+        deepLink: `/product/${saved.id}`,
+      }).catch(() => undefined);
+    }
+
     return NextResponse.json({ success: true, item: saved }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Could not create product." }, { status: 500 });
@@ -109,7 +132,7 @@ export async function PATCH(request: Request) {
       ...(typeof body.title === "string" && body.title.trim() ? { title: sanitizeString(body.title, 120) } : {}),
       ...(typeof body.category === "string" && body.category.trim() ? { category: sanitizeSlug(body.category) } : {}),
       ...(typeof body.description === "string" ? { description: sanitizeString(body.description, 600) } : {}),
-      ...(typeof body.image === "string" && (body.image.startsWith("/") || body.image.startsWith("https://"))
+      ...(typeof body.image === "string" && isAllowedProductImage(body.image.trim())
         ? { image: body.image.trim() }
         : {}),
       ...(typeof body.stockQty === "number" && Number.isFinite(body.stockQty)

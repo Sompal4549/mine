@@ -1,8 +1,10 @@
 import fs from "fs/promises";
 import path from "path";
 import type { AdminRole } from "@/lib/admin-auth";
+import { prisma as sharedPrisma } from "@/lib/prisma";
 
 const ALLOWLIST_FILE = path.join(process.cwd(), ".local-data", "admin-emails.json");
+const USE_PRISMA = Boolean(process.env.DATABASE_URL?.trim());
 
 export const DEFAULT_SUPER_ADMIN_EMAIL = "somfrontenddeveloper@gmail.com";
 
@@ -89,6 +91,27 @@ export async function listAllowedAdmins(): Promise<AllowedAdminEntry[]> {
     if (!byEmail.has(entry.email)) byEmail.set(entry.email, entry);
   }
 
+  if (USE_PRISMA) {
+    try {
+      const dbRows = await sharedPrisma.adminUser.findMany({ orderBy: { createdAt: "asc" } });
+      for (const row of dbRows) {
+        const email = normalizeEmail(row.email);
+        if (email === superEmail) continue;
+        byEmail.set(email, {
+          email,
+          role: VALID_ROLES.includes(row.role as AdminRole)
+            ? (row.role as AdminRole)
+            : "store_manager",
+          addedBy: row.addedBy || undefined,
+          addedAt: row.createdAt.toISOString(),
+        });
+      }
+      return Array.from(byEmail.values());
+    } catch {
+      // Fall back to local JSON if DB table isn't pushed or reachable yet.
+    }
+  }
+
   for (const entry of await readLocalAllowlist()) {
     const email = normalizeEmail(entry.email);
     if (email === superEmail) continue;
@@ -126,15 +149,33 @@ export async function addAllowedAdmin(params: {
         ? params.role
         : "store_manager";
 
-  const existing = await readLocalAllowlist();
-  const next: AllowedAdminEntry[] = existing.filter((e) => normalizeEmail(e.email) !== email);
   const entry: AllowedAdminEntry = {
     email,
     role,
     addedBy: params.addedBy || getSuperAdminEmail(),
     addedAt: new Date().toISOString(),
   };
+
   if (email !== getSuperAdminEmail()) {
+    if (USE_PRISMA) {
+      try {
+        const saved = await sharedPrisma.adminUser.upsert({
+          where: { email },
+          create: { email, role, addedBy: entry.addedBy },
+          update: { role, addedBy: entry.addedBy },
+        });
+        return {
+          email: saved.email,
+          role: saved.role as AdminRole,
+          addedBy: saved.addedBy || undefined,
+          addedAt: saved.createdAt.toISOString(),
+        };
+      } catch {
+        // Fall through to local JSON backup when offline / table not pushed yet.
+      }
+    }
+    const existing = await readLocalAllowlist();
+    const next = existing.filter((e) => normalizeEmail(e.email) !== email);
     next.push(entry);
     await writeLocalAllowlist(next);
   }
@@ -146,10 +187,21 @@ export async function removeAllowedAdmin(rawEmail: string): Promise<{ removed: b
   if (email === getSuperAdminEmail()) {
     return { removed: false, reason: "The Super Admin email cannot be removed." };
   }
+  if (USE_PRISMA) {
+    try {
+      const deleted = await sharedPrisma.adminUser.deleteMany({ where: { email } });
+      if (deleted.count > 0) return { removed: true };
+    } catch {
+      // Fall through to local JSON fallback.
+    }
+  }
   const existing = await readLocalAllowlist();
   const next = existing.filter((e) => normalizeEmail(e.email) !== email);
   if (next.length === existing.length) {
-    return { removed: false, reason: "Email not found in removable allowlist (env-configured emails must be removed in Vercel env)." };
+    return {
+      removed: false,
+      reason: "Email not found in removable allowlist (env-configured emails must be removed in Vercel env).",
+    };
   }
   await writeLocalAllowlist(next);
   return { removed: true };

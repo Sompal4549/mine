@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthorized } from "@/lib/admin-auth";
+import { authorizeMinRole, isAdminAuthorized } from "@/lib/admin-auth";
 import {
   createPartner,
   deletePartner,
@@ -34,8 +34,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!isAdminAuthorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!authorizeMinRole(request, "super_admin")) {
+    return NextResponse.json({ error: "Super Admin access required to add partners." }, { status: 403 });
   }
 
   try {
@@ -88,8 +88,8 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isAdminAuthorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!authorizeMinRole(request, "super_admin")) {
+    return NextResponse.json({ error: "Super Admin access required to edit partners." }, { status: 403 });
   }
 
   try {
@@ -122,8 +122,8 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!isAdminAuthorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!authorizeMinRole(request, "super_admin")) {
+    return NextResponse.json({ error: "Super Admin access required to delete partners." }, { status: 403 });
   }
 
   try {
