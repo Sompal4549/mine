@@ -89,6 +89,7 @@ export async function POST(request: Request) {
       token,
       email,
       name: info.name || email.split("@")[0],
+      avatarUrl: info.picture || null,
       role,
     });
 

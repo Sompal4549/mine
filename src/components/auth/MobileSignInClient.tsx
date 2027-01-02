@@ -39,6 +39,16 @@ export default function MobileSignInClient({ googleConfigured, returnApp, initia
 
         {initialUser ? (
           <div className="mt-6 space-y-4 text-center">
+            {initialUser.image ? (
+              <div className="flex justify-center">
+                <img
+                  src={initialUser.image}
+                  alt={initialUser.name}
+                  referrerPolicy="no-referrer"
+                  className="h-16 w-16 rounded-full object-cover ring-2 ring-[#C18A32] shadow-sm"
+                />
+              </div>
+            ) : null}
             <div className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
               <CheckCircle2 className="h-5 w-5" /> Signed in as {initialUser.name}
             </div>
@@ -59,7 +69,11 @@ export default function MobileSignInClient({ googleConfigured, returnApp, initia
             </Link>
             <button
               type="button"
-              onClick={() => signOut()}
+              onClick={() => {
+                if (window.confirm("Are you sure you want to logout?")) {
+                  signOut();
+                }
+              }}
               className="text-xs font-semibold text-red-700 hover:underline"
             >
               Sign out

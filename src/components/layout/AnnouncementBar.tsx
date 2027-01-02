@@ -8,6 +8,7 @@ import site from "@/data/site.json";
 export default function AnnouncementBar() {
   const { data: session, status } = useSession();
   const signedIn = status === "authenticated" && Boolean(session?.user);
+  const userImage = session?.user?.image || "";
   const accountName =
     session?.user?.name?.trim().split(/\s+/)[0] ||
     session?.user?.email?.split("@")[0] ||
@@ -44,7 +45,16 @@ export default function AnnouncementBar() {
             aria-label={signedIn ? `Open account for ${accountName}` : "Sign in"}
             className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap text-[#fff6e8] hover:text-[#ecc889] sm:gap-1.5"
           >
-            <User size={14} className={signedIn ? "text-[#ecc889]" : ""} />
+            {signedIn && userImage ? (
+              <img
+                src={userImage}
+                alt={accountName}
+                referrerPolicy="no-referrer"
+                className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-[#ecc889]"
+              />
+            ) : (
+              <User size={14} className={signedIn ? "text-[#ecc889]" : ""} />
+            )}
             <span className={signedIn ? "max-w-[68px] truncate sm:max-w-none" : "hidden sm:inline"}>
               {signedIn ? accountName : "Sign In"}
             </span>
