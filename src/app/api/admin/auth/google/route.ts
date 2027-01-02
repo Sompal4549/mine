@@ -3,13 +3,11 @@ import { ADMIN_COOKIE_NAME, createGoogleAdminToken } from "@/lib/admin-auth";
 import { getAdminRoleByEmail } from "@/lib/admin-allowlist";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
 
-interface TokenInfoResponse {
+interface GoogleUserInfo {
   email?: string;
   email_verified?: string | boolean;
   name?: string;
   picture?: string;
-  aud?: string;
-  exp?: string;
 }
 
 export async function POST(request: Request) {
@@ -22,21 +20,48 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as { idToken?: string };
+    const body = (await request.json()) as { idToken?: string; accessToken?: string };
     const idToken = typeof body?.idToken === "string" ? body.idToken.trim() : "";
-    if (!idToken) {
-      return NextResponse.json({ success: false, error: "Google ID token is required." }, { status: 400 });
+    const accessToken = typeof body?.accessToken === "string" ? body.accessToken.trim() : "";
+
+    if (!idToken && !accessToken) {
+      return NextResponse.json(
+        { success: false, error: "Google token (idToken or accessToken) is required." },
+        { status: 400 }
+      );
     }
 
-    const verifyRes = await fetch(
-      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`,
-      { signal: AbortSignal.timeout(6000) }
-    );
-    if (!verifyRes.ok) {
-      return NextResponse.json({ success: false, error: "Invalid or expired Google token." }, { status: 401 });
+    let info: GoogleUserInfo | null = null;
+
+    if (idToken) {
+      const verifyRes = await fetch(
+        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`,
+        { signal: AbortSignal.timeout(6000) }
+      );
+      if (verifyRes.ok) {
+        info = (await verifyRes.json()) as GoogleUserInfo;
+      }
     }
 
-    const info = (await verifyRes.json()) as TokenInfoResponse;
+    // Android GoogleSignIn often omits idToken when no Web serverClientId is set,
+    // while always returning a valid OAuth accessToken we can verify server-side.
+    if (!info && accessToken) {
+      const userInfoRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        signal: AbortSignal.timeout(6000),
+      });
+      if (userInfoRes.ok) {
+        info = (await userInfoRes.json()) as GoogleUserInfo;
+      }
+    }
+
+    if (!info) {
+      return NextResponse.json(
+        { success: false, error: "Invalid or expired Google token." },
+        { status: 401 }
+      );
+    }
+
     const email = (info.email || "").trim().toLowerCase();
     const verified = info.email_verified === true || info.email_verified === "true";
 
